@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PICKING SHOP 피킹샵">
+  <!-- PICKING SHOP · 피킹샵 오리지널 앱 아이콘 (역대가 태그 + 다운 화살표) -->
+  <rect width="512" height="512" rx="112" fill="#6B1D2A"/>
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="4"/>
+  <path d="M150 176 H300 L396 256 L300 336 H150 A30 30 0 0 1 120 306 V206 A30 30 0 0 1 150 176 Z" fill="#FFFFFF"/>
+  <circle cx="160" cy="256" r="17" fill="#6B1D2A"/>
+  <path d="M262 212 V300 M224 266 L262 304 L300 266" fill="none" stroke="#6B1D2A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M408 78 l15 31 34 5 -25 24 6 34 -30 -16 -30 16 6 -34 -25 -24 34 -5 z" fill="#C9A65C"/>
+</svg>
