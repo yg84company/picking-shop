@@ -41,16 +41,23 @@ REQUIRED_FIELDS = [
     "category",
     "originalPrice",
     "salePrice",
-    "isAllTimeLow",
+    "verifiedToday",
     "isToday",
     "collectedAt",
     "art",
     "tone",
     "note",
-    "priceHistory",
+    "affiliateUrl",
 ]
 
-OPTIONAL_FIELDS = ["affiliateUrl"]
+OPTIONAL_FIELDS = ["priceHistory", "priceSource"]
+
+# 실제 제휴 링크만 허용 (링크프라이스 / 오늘의집 큐레이터)
+AFFILIATE_PREFIXES = (
+    "https://click.linkprice.com/click.php?",
+    "https://ozip.me/",
+)
+FORBIDDEN_WORDS = ("okdol", "richsaju", "옥돌", "리치사주")
 
 KNOWN_ARTS = {
     "waterbottle", "oilbottle", "tissue", "meat", "towel", "pouch",
@@ -347,6 +354,7 @@ def validate(items: list, cfg: dict, strict_mix: bool = False):
         return errors, warnings, {}
 
     seen = {}
+    seen_aff = {}
     cat_counts = {}
     recalculated = {}
 
@@ -401,23 +409,32 @@ def validate(items: list, cfg: dict, strict_mix: bool = False):
                         f"[{label}] saveAmount 불일치: 입력 {it['saveAmount']} ≠ 재계산 {save}"
                     )
 
-        # 가격 추이 · 역대가 정합성
-        hist = it.get("priceHistory") or []
-        if not isinstance(hist, list) or len(hist) < 2:
-            errors.append(f"[{label}] priceHistory 는 2개 이상의 숫자 배열이어야 합니다.")
-        elif any(not isinstance(x, (int, float)) or x <= 0 for x in hist):
-            errors.append(f"[{label}] priceHistory 에 유효하지 않은 값이 있습니다.")
-        else:
-            hist_min = min(hist)
-            if isinstance(sp, (int, float)):
-                if it.get("isAllTimeLow") and sp != hist_min:
-                    errors.append(
-                        f"[{label}] isAllTimeLow=true 이지만 salePrice({sp}) ≠ 90일 최저({hist_min})"
-                    )
-                if not it.get("isAllTimeLow") and sp < hist_min:
-                    warnings.append(
-                        f"[{label}] isAllTimeLow=false 이지만 salePrice({sp}) < 90일 최저({hist_min})"
-                    )
+        # 가격 추이 (있는 상품만 검증 — 추이는 실제로 수집된 상품에만 넣는다)
+        hist = it.get("priceHistory")
+        if hist is not None:
+            if not isinstance(hist, list) or len(hist) < 2:
+                errors.append(f"[{label}] priceHistory 는 2개 이상의 숫자 배열이어야 합니다.")
+            elif any(not isinstance(x, (int, float)) or x <= 0 for x in hist):
+                errors.append(f"[{label}] priceHistory 에 유효하지 않은 값이 있습니다.")
+
+        # 실제 제휴 트래킹 링크 검증
+        au = it.get("affiliateUrl") or ""
+        if au:
+            if not str(au).startswith(AFFILIATE_PREFIXES):
+                errors.append(f"[{label}] affiliateUrl 이 허용된 제휴 링크 형식이 아닙니다: {au[:60]}")
+            if "click.linkprice.com" in str(au) and "a=A100713321" not in str(au):
+                errors.append(f"[{label}] 링크프라이스 링크에 계정 코드(a=A100713321)가 없습니다.")
+            if au in seen_aff:
+                errors.append(f"[{label}] 중복 affiliateUrl (index {seen_aff[au]} & {i})")
+            seen_aff[au] = i
+        if it.get("verifiedToday") is not True:
+            errors.append(f"[{label}] verifiedToday 가 true 가 아닙니다.")
+
+        # 5개 사업 분리 — 옥돌·리치사주 문자열 혼입 금지
+        blob = json.dumps(it, ensure_ascii=False).lower()
+        for bad in FORBIDDEN_WORDS:
+            if bad.lower() in blob:
+                errors.append(f"[{label}] 5개 사업 분리 위반 문자열 포함: {bad}")
 
         # 수집 시각
         ca = it.get("collectedAt") or ""

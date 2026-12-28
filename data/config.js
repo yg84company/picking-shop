@@ -10,16 +10,16 @@ window.PICKING_CONFIG = {
     catchphrase: "현명한 쇼핑의 기준, 역대가 셀렉션",
     catchphraseEm: "역대가 셀렉션",
     catchphraseEn: "The Art of Picking All-Time Lows",
-    updateSchedule: "매일 07:30 · 12:00 · 18:00 업데이트",
+    updateSchedule: "실시간 확인 제휴 상품 · 2026.12.29 첫 배치",
     searchPlaceholder: "찾으시는 상품·브랜드를 검색하세요!",
     editTitle: "오늘의 에디트",
-    editNote: "10개 플랫폼의 오늘 가격을 한곳에서 · 역대가와 깊은 할인만 골랐습니다",
-    top100Title: "오늘의 역대가 TOP 100",
-    top100Note: "최근 90일 최저가를 갱신한 상품만 · 할인율 높은순",
+    editNote: "실제 제휴 상품의 오늘 확인 가격을 한곳에서 · 할인율 높은순으로 골랐습니다",
+    top100Title: "오늘의 실시간 특가 TOP 100",
+    top100Note: "오늘 확인한 실시간 제휴 상품 · 할인율 높은순",
     top100Limit: 100,
-    dataBadge: "시범 데이터",
+    dataBadge: "실시간 확인",
     sampleNote:
-      "현재 상품·가격·수집 시각·가격 추이는 서비스 준비를 위한 시범 데이터입니다. 상품 이미지는 직접 제작한 오리지널 일러스트를 사용했습니다.",
+      "상품명·판매가·제휴 링크는 2026년 12월 29일 실제 상품 페이지와 제휴 프로그램에서 확인한 값입니다. 표시 가격은 확인 시점 기준이며, 쿠폰·타임딜·재고에 따라 각 쇼핑몰에서 달라질 수 있습니다. 상품 이미지는 오리지널 일러스트입니다.",
   },
 
   /* 고지 문구 — 문구를 바꿀 때 이곳만 수정하면 상단바·푸터·모달에 모두 반영된다. */
@@ -31,26 +31,23 @@ window.PICKING_CONFIG = {
     noRebate:
       "어떠한 페이백·리워드도 제공하지 않는 순수 가격 정보 큐레이션 서비스입니다.",
     sample:
-      "현재 표시되는 상품·가격·수집 시각·가격 추이는 서비스 준비를 위한 시범 데이터이며, 실제 판매 가격·재고와 다를 수 있습니다. 상품 이미지는 직접 제작한 오리지널 일러스트로 구성했습니다.",
+      "표시되는 상품명·가격·수집 시각은 2026년 12월 29일 실제 상품 페이지와 제휴 프로그램에서 확인한 값입니다. 쇼핑몰 사정(쿠폰·타임딜·재고)에 따라 실제 판매 가격과 다를 수 있습니다. 상품 이미지는 직접 제작한 오리지널 일러스트로 구성했습니다.",
     sampleSub:
-      "정식 오픈 시 제휴 피드와 연결되어 실제 수집 가격으로 자동 전환됩니다. 플랫폼 명칭은 중립적인 텍스트 라벨로만 표기하며, 특정 플랫폼의 로고·도형을 사용하지 않습니다.",
+      "제휴 링크는 링크프라이스(계정 A100713321)와 오늘의집 큐레이터(회원번호 23311886)에서 실제 발급받은 트래킹 링크입니다. 플랫폼 명칭은 중립적인 텍스트 라벨로만 표기하며, 특정 플랫폼의 로고·도형을 사용하지 않습니다.",
     history:
-      "최근 90일 대비 최저가 · 시범 데이터",
+      "90일 가격 추이 데이터는 아직 수집 전입니다 · 확인 시점 실시간 확인가 기준",
+    ctaNote:
+      "제휴 링크를 통해 해당 쇼핑몰로 이동합니다. 구매 시 피킹샵이 일정 수수료를 받을 수 있으며, 상품 가격에는 영향을 주지 않습니다.",
   },
 
   /* 플랫폼 필터 — 이름은 중립적 텍스트 라벨로만 표기(로고·도형 사용 안 함). */
   platforms: [
     { id: "all", label: "전체" },
-    { id: "coupang", label: "쿠팡" },
-    { id: "toss", label: "토스쇼핑" },
-    { id: "naver", label: "네이버" },
-    { id: "29cm", label: "29CM" },
-    { id: "musinsa", label: "무신사" },
-    { id: "oliveyoung", label: "올리브영" },
-    { id: "ssg", label: "SSG" },
-    { id: "emart", label: "이마트몰" },
     { id: "gmarket", label: "G마켓" },
-    { id: "global", label: "해외직구" },
+    { id: "lotteon", label: "롯데온" },
+    { id: "himart", label: "하이마트" },
+    { id: "newper", label: "뉴퍼마켓" },
+    { id: "ohou", label: "오늘의집" },
   ],
 
   categories: [
@@ -66,7 +63,7 @@ window.PICKING_CONFIG = {
   quickMenu: [
     { id: "all", label: "전체" },
     { id: "top100", label: "TOP 100" },
-    { id: "atl", label: "역대가" },
+    { id: "atl", label: "오늘 확인" },
     { id: "food", label: "식품" },
     { id: "beauty", label: "뷰티" },
     { id: "fashion", label: "의류" },
@@ -152,11 +149,11 @@ window.PICKING_CONFIG = {
   /* 매일 역대가 TOP 10 알림 받기 — 채널 URL은 오픈 시 이곳에 입력 */
   notify: {
     enabled: true,
-    stripText: "매일 역대가 TOP 10 알림 받기",
+    stripText: "매일 실시간 특가 TOP 10 알림 받기",
     stripFree: "(무료)",
     stripAction: "알림 받기",
-    title: "매일 역대가 TOP 10 알림 받기",
-    sub: "매일 아침 07:30, 90일 최저가를 갱신한 TOP 10을 한눈에 알려 드립니다. 앱 설치 없이 무료로 받아 보세요.",
+    title: "매일 실시간 특가 TOP 10 알림 받기",
+    sub: "매일 아침, 오늘 확인한 실시간 특가 TOP 10을 한눈에 알려 드립니다. 앱 설치 없이 무료로 받아 보세요.",
     comingSoon: "채널 오픈 준비 중",
     comingSoonToast: "채널 오픈 준비 중입니다",
     homeGuideToast: "브라우저 메뉴의 ‘홈 화면에 추가’를 선택하면 앱처럼 열 수 있습니다",
@@ -194,7 +191,7 @@ window.PICKING_CONFIG = {
     linkBuilder: null,
     apiEndpoint: null,
     deeplinkToast: () =>
-      "제휴 링크 연결 준비 중입니다 (제휴 키 등록 후 해당 쇼핑몰로 바로 연결됩니다)",
+      "이 상품의 제휴 링크가 아직 없습니다. 잠시 후 다시 확인해 주세요.",
     shareToast: "링크가 복사됐어요! 카톡으로 편하게 공유하세요",
     shareUrlBuilder: null,
     providers: {

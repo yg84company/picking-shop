@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PICKING SHOP · 피킹샵 — 현명한 쇼핑의 기준, 역대가 셀렉션</title>
-  <meta name="description" content="현명한 쇼핑의 기준, 역대가 셀렉션 — PICKING SHOP(피킹샵). The Art of Picking All-Time Lows. 쿠팡·토스쇼핑·네이버·29CM·무신사·올리브영·SSG·이마트몰·G마켓·해외직구의 역대가와 깊은 할인만 선별한 멀티 플랫폼 가격 큐레이션 편집숍.">
+  <meta name="description" content="현명한 쇼핑의 기준, 역대가 셀렉션 — PICKING SHOP(피킹샵). The Art of Picking All-Time Lows. G마켓·롯데온·하이마트·뉴퍼마켓·오늘의집의 실제 제휴 상품을 오늘 확인한 가격으로 선별한 멀티 플랫폼 가격 큐레이션 편집숍.">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PICKING SHOP · 피킹샵">
   <meta property="og:title" content="PICKING SHOP · 피킹샵 — 현명한 쇼핑의 기준, 역대가 셀렉션">
-  <meta property="og:description" content="쿠팡·토스쇼핑·네이버·29CM·무신사·올리브영·SSG·이마트몰·G마켓·해외직구의 역대가와 깊은 할인만 선별한 멀티 플랫폼 가격 큐레이션 편집숍.">
+  <meta property="og:description" content="G마켓·롯데온·하이마트·뉴퍼마켓·오늘의집의 실제 제휴 상품을 오늘 확인한 가격으로 선별한 멀티 플랫폼 가격 큐레이션 편집숍.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="PICKING SHOP · 피킹샵">
   <meta name="twitter:description" content="현명한 쇼핑의 기준, 역대가 셀렉션 — The Art of Picking All-Time Lows">
@@ -46,7 +46,7 @@
 
       <nav class="site-nav" aria-label="주요 메뉴">
         <button type="button" class="site-nav__btn" data-view-link="edit" aria-pressed="false">오늘의 에디트</button>
-        <button type="button" class="site-nav__btn site-nav__btn--top100" data-view-link="top100" aria-pressed="true">오늘의 역대가 TOP 100</button>
+        <button type="button" class="site-nav__btn site-nav__btn--top100" data-view-link="top100" aria-pressed="true">오늘의 실시간 특가 TOP 100</button>
         <button type="button" class="site-nav__btn" data-open-disclosure>제휴·면책 안내</button>
       </nav>
 
@@ -102,8 +102,8 @@
         <span class="metabar__en" id="metabarEn">The Art of Picking All-Time Lows</span>
       </p>
       <div class="metabar__right">
-        <span class="metabar__beta" id="metabarBeta">시범 데이터</span>
-        <p class="metabar__update" id="metabarUpdate">매일 07:30 · 12:00 · 18:00 업데이트</p>
+        <span class="metabar__beta" id="metabarBeta">실시간 확인</span>
+        <p class="metabar__update" id="metabarUpdate">실시간 확인 제휴 상품 · 2026.12.29 첫 배치</p>
       </div>
     </div>
   </div>
@@ -119,14 +119,14 @@
     <section class="edit" id="edit" aria-labelledby="editTitle">
       <div class="listhead">
         <div class="listhead__title">
-          <h1 class="section-title" id="editTitle">오늘의 역대가 TOP 100</h1>
-          <p class="section-note" id="editNote">최근 90일 최저가를 갱신한 상품만 · 할인율 높은순</p>
+          <h1 class="section-title" id="editTitle">오늘의 실시간 특가 TOP 100</h1>
+          <p class="section-note" id="editNote">오늘 확인한 실시간 제휴 상품 · 할인율 높은순</p>
         </div>
 
         <!-- 정렬 바 + 보기 전환 -->
         <div class="toolbar">
           <div class="toolbar__left">
-            <p class="result-count" id="resultCount" aria-live="polite">역대가 <b>10</b>개 상품 · 할인율 높은순</p>
+            <p class="result-count" id="resultCount" aria-live="polite">오늘 확인 <b>15</b>개 상품 · 할인율 높은순</p>
             <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterBody">
               <span class="filter-toggle__strong">필터</span>
               <span class="filter-toggle__summary" id="filterSummary">전체 플랫폼 · 전체 카테고리</span>
@@ -173,7 +173,7 @@
             <span class="filter-label">할인율</span>
             <div class="chips chips--scroll" id="discountChips" role="group" aria-label="할인율 필터"></div>
             <button type="button" class="toggle-chip" id="allTimeToggle" aria-pressed="false">
-              <span class="toggle-chip__dot" aria-hidden="true"></span>역대가만 보기
+              <span class="toggle-chip__dot" aria-hidden="true"></span>오늘 확인 상품만
             </button>
             <button type="button" class="reset-btn" id="resetBtn">필터 초기화</button>
           </div>
@@ -194,11 +194,11 @@
         <span class="notify-strip__bell" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" stroke-linecap="round"/></svg>
         </span>
-        <span class="notify-strip__text">매일 역대가 TOP 10 알림 받기 <b>(무료)</b></span>
+        <span class="notify-strip__text">매일 실시간 특가 TOP 10 알림 받기 <b>(무료)</b></span>
         <span class="notify-strip__go">알림 받기 →</span>
       </button>
 
-      <p class="sample-note" id="sampleNote">현재 상품·가격·수집 시각·가격 추이는 서비스 준비를 위한 시범 데이터입니다. 상품 이미지는 직접 제작한 오리지널 일러스트를 사용했습니다.</p>
+      <p class="sample-note" id="sampleNote">상품명·판매가·제휴 링크는 2026년 12월 29일 실제 상품 페이지와 제휴 프로그램에서 확인한 값입니다. 표시 가격은 확인 시점 기준이며, 쿠폰·타임딜·재고에 따라 각 쇼핑몰에서 달라질 수 있습니다. 상품 이미지는 오리지널 일러스트입니다.</p>
     </section>
   </main>
 
@@ -210,7 +210,7 @@
           <p class="footer__logo">PICKING SHOP <span>피킹샵</span></p>
           <p class="footer__tagline">현명한 쇼핑의 기준, 역대가 셀렉션</p>
           <p class="footer__tagline-en">The Art of Picking All-Time Lows</p>
-          <p class="footer__intro">피킹샵은 쿠팡·토스쇼핑·네이버·29CM·무신사·올리브영·SSG·이마트몰·G마켓·해외직구를 매일 살피며, 역대 가장 낮은 가격만 선별하는 멀티 플랫폼 가격 큐레이션 편집숍입니다. 어떠한 페이백·리워드도 제공하지 않는 순수 가격 정보 큐레이션 서비스입니다.</p>
+          <p class="footer__intro">피킹샵은 G마켓·롯데온·하이마트·뉴퍼마켓·오늘의집의 실제 제휴 상품을 매일 살피며, 오늘 확인한 가격과 깊은 할인을 선별하는 멀티 플랫폼 가격 큐레이션 편집숍입니다. 어떠한 페이백·리워드도 제공하지 않는 순수 가격 정보 큐레이션 서비스입니다.</p>
         </div>
         <div class="footer__col">
           <h3 class="footer__col-title">플랫폼</h3>
@@ -230,7 +230,7 @@
       </div>
       <div class="footer__bottom">
         <span>© 2026 PICKING SHOP · 피킹샵</span>
-        <span>시범 데이터 운영 중 · 오리지널 일러스트 사용 · 타사 로고 미사용</span>
+        <span>실시간 확인 제휴 상품 · 오리지널 일러스트 사용 · 타사 로고 미사용</span>
       </div>
     </div>
   </footer>
@@ -297,8 +297,8 @@
       <button type="button" class="modal__close" id="notifyClose" aria-label="알림 안내 닫기">×</button>
       <div class="notify-panel">
         <span class="notify-panel__badge">무료 알림</span>
-        <h2 class="notify-panel__title" id="notifyTitle">매일 역대가 TOP 10 알림 받기</h2>
-        <p class="notify-panel__sub" id="notifySub">매일 아침 07:30, 90일 최저가를 갱신한 TOP 10을 한눈에 알려 드립니다.</p>
+        <h2 class="notify-panel__title" id="notifyTitle">매일 실시간 특가 TOP 10 알림 받기</h2>
+        <p class="notify-panel__sub" id="notifySub">매일 아침, 오늘 확인한 실시간 특가 TOP 10을 한눈에 알려 드립니다.</p>
         <div class="notify-channels" id="notifyChannels"></div>
         <p class="notify-panel__note">알림은 무료이며, 어떤 페이백·리워드도 제공하지 않습니다. 원치 않으시면 언제든 나갈 수 있습니다.</p>
       </div>
@@ -320,7 +320,7 @@
         <div class="notice__block">
           <h3>가격·재고 안내</h3>
           <p id="noticePrice">표시 가격은 수집 시점 기준 참고가이며, 실시간 가격·할인율·재고·배송 조건은 각 쇼핑몰에서 확인해 주세요.</p>
-          <p class="notice__sub">표시된 할인율은 정가와 수집 시점의 판매가를 기준으로 자동 계산됩니다. 가격 추이 그래프는 최근 90일을 약 일주일 간격으로 요약한 참고용 데이터입니다.</p>
+          <p class="notice__sub">표시된 할인율은 상품 페이지에 표기된 정가와 확인 시점의 판매가를 기준으로 자동 계산됩니다. 90일 가격 추이 그래프는 추이 데이터가 확보된 상품에만 표시합니다.</p>
         </div>
         <div class="notice__block">
           <h3>페이백·리워드 없음</h3>
@@ -328,9 +328,9 @@
           <p class="notice__sub">피킹샵은 구매자에게 대가를 지급하는 리워드·페이백 프로그램을 운영하지 않습니다.</p>
         </div>
         <div class="notice__block">
-          <h3>시범 데이터 안내</h3>
-          <p id="noticeSample">현재 표시되는 상품·가격·수집 시각·가격 추이는 서비스 준비를 위한 시범 데이터이며, 실제 판매 가격·재고와 다를 수 있습니다. 상품 이미지는 직접 제작한 오리지널 일러스트로 구성했습니다.</p>
-          <p class="notice__sub" id="noticeSampleSub">정식 오픈 시 제휴 피드와 연결되어 실제 수집 가격으로 자동 전환됩니다. 플랫폼 명칭은 중립적인 텍스트 라벨로만 표기하며, 특정 플랫폼의 로고·도형을 사용하지 않습니다.</p>
+          <h3>실시간 확인 데이터 안내</h3>
+          <p id="noticeSample">표시되는 상품명·가격·수집 시각은 2026년 12월 29일 실제 상품 페이지와 제휴 프로그램에서 확인한 값입니다. 쇼핑몰 사정(쿠폰·타임딜·재고)에 따라 실제 판매 가격과 다를 수 있습니다. 상품 이미지는 직접 제작한 오리지널 일러스트로 구성했습니다.</p>
+          <p class="notice__sub" id="noticeSampleSub">제휴 링크는 링크프라이스(계정 A100713321)와 오늘의집 큐레이터(회원번호 23311886)에서 실제 발급받은 트래킹 링크입니다. 플랫폼 명칭은 중립적인 텍스트 라벨로만 표기하며, 특정 플랫폼의 로고·도형을 사용하지 않습니다.</p>
         </div>
       </div>
     </div>

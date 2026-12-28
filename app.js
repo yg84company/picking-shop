@@ -51,8 +51,9 @@
   }
 
   const items = RAW.map((it, idx) => {
-    const discountPct = Math.round((1 - it.salePrice / it.originalPrice) * 100);
-    const saveAmount = it.originalPrice - it.salePrice;
+    const hasDiscount = it.originalPrice && it.originalPrice > it.salePrice;
+    const discountPct = hasDiscount ? Math.round((1 - it.salePrice / it.originalPrice) * 100) : 0;
+    const saveAmount = hasDiscount ? it.originalPrice - it.salePrice : 0;
     const hist = it.priceHistory || [];
     const histMin = hist.length ? Math.min(...hist) : it.salePrice;
     return {
@@ -68,7 +69,7 @@
     };
   });
   const byId = new Map(items.map((i) => [i.id, i]));
-  const atlTotal = items.filter((i) => i.isAllTimeLow).length;
+  const atlTotal = items.filter((i) => i.verifiedToday).length;
 
   /* ============================================================
      버튼용 미니 아이콘 (오리지널 선 아이콘)
@@ -557,13 +558,13 @@
     const priceRange = priceRangeMap.get(state.price) || { min: 0, max: null };
     const isTop = state.view === 'top100';
     const list = items.filter((it) => {
-      if (isTop && !it.isAllTimeLow) return false;
+      if (isTop && !it.verifiedToday) return false;
       if (state.platform !== 'all' && it.platform !== state.platform) return false;
       if (state.category !== 'all' && it.category !== state.category) return false;
       if (it.salePrice < priceRange.min) return false;
       if (priceRange.max != null && it.salePrice > priceRange.max) return false;
       if (it.discountPct < minPct) return false;
-      if (state.allTimeLow && !it.isAllTimeLow) return false;
+      if (state.allTimeLow && !it.verifiedToday) return false;
       if (state.todayNew && !it.isToday) return false;
       if (q) {
         const hay = `${it.brand} ${it.name} ${it.spec} ${it.platformLabel} ${it.categoryLabel} ${it.note}`.toLowerCase();
@@ -603,7 +604,7 @@
             <span class="card__badges">
               ${showRank ? `<span class="rank-badge">${pad2(idx + 1)}</span>` : ''}
               <span class="badge badge--discount">-${it.discountPct}%</span>
-              ${it.isAllTimeLow ? '<span class="badge badge--low">역대가</span>' : ''}
+              ${it.verifiedToday ? '<span class="badge badge--low">오늘 확인</span>' : ''}
             </span>
             <span class="card__art">${artSvg(it)}</span>
             <span class="card__go" aria-hidden="true">최저가 보기 →</span>
@@ -652,7 +653,7 @@
           <div class="rank-row__meta">
             <span class="platform-tag">${esc(it.platformLabel)}</span>
             <span class="card__cat">${esc(it.categoryLabel)}</span>
-            ${it.isAllTimeLow ? '<span class="badge badge--low">역대가</span>' : ''}
+            ${it.verifiedToday ? '<span class="badge badge--low">오늘 확인</span>' : ''}
             ${it.isToday ? '<span class="card__today">오늘 등록</span>' : ''}
           </div>
           <p class="rank-row__brand">${esc(it.brand)}</p>
@@ -695,11 +696,11 @@
     // 결과 개수
     if (isDefaultFilter()) {
       resultCount.innerHTML = isTop
-        ? `역대가 <b>${atlTotal}</b>개 상품 · ${esc(sortLabel())}`
+        ? `오늘 확인 <b>${atlTotal}</b>개 상품 · ${esc(sortLabel())}`
         : `전체 <b>${items.length}</b>개 상품 · ${esc(sortLabel())}`;
     } else {
       resultCount.innerHTML = `조건에 맞는 <b>${list.length}</b>개 상품 <span class="result-total">/ ${
-        isTop ? `역대가 ${atlTotal}개 중` : `전체 ${items.length}개`
+        isTop ? `오늘 확인 ${atlTotal}개 중` : `전체 ${items.length}개`
       }</span>`;
     }
   }
@@ -708,13 +709,13 @@
     const isTop = state.view === 'top100';
     editTitle.textContent = isTop ? CFG.brand.top100Title : CFG.brand.editTitle;
     if (isTop) {
-      editNote.textContent = `최근 90일 최저가를 갱신한 상품만 · ${sortLabel()} 정렬`;
+      editNote.textContent = `${CFG.brand.top100Note} · ${sortLabel()} 정렬`;
     } else if (state.category !== 'all') {
       editNote.textContent = `${categoryMap.get(state.category)} 카테고리 · ${sortLabel()} 정렬`;
     } else if (state.todayNew) {
       editNote.textContent = `오늘 새로 등록된 상품 · ${sortLabel()} 정렬`;
     } else if (state.allTimeLow) {
-      editNote.textContent = `최근 90일 최저가를 갱신한 상품만 · ${sortLabel()} 정렬`;
+      editNote.textContent = `${CFG.brand.top100Note} · ${sortLabel()} 정렬`;
     } else {
       editNote.textContent = CFG.brand.editNote;
     }
@@ -727,7 +728,7 @@
     parts.push(state.category === 'all' ? '전체 카테고리' : categoryMap.get(state.category));
     if (state.price !== 'all') parts.push(priceRangeMap.get(state.price).label);
     if (state.discount !== 'all') parts.push(`${rangeMap.get(state.discount).label}`);
-    if (state.allTimeLow && !isTop) parts.push('역대가만');
+    if (state.allTimeLow && !isTop) parts.push('오늘 확인만');
     if (state.todayNew) parts.push('오늘 등록');
     filterSummary.textContent = parts.join(' · ');
     const dirty =
@@ -1270,13 +1271,41 @@
     trendArt.innerHTML = artSvg(it);
     trendBadges.innerHTML = `
       <span class="badge badge--discount">-${it.discountPct}%</span>
-      ${it.isAllTimeLow ? '<span class="badge badge--low">역대가</span>' : ''}`;
+      ${it.verifiedToday ? '<span class="badge badge--low">오늘 확인</span>' : ''}`;
 
     const hist = it.priceHistory || [];
-    const minV = Math.min(...hist);
-    const maxV = Math.max(...hist);
-    const curIsMin = it.salePrice <= minV;
-    const gap = it.salePrice - minV;
+    const hasHist = hist.length >= 2;
+    const minV = hasHist ? Math.min(...hist) : it.salePrice;
+    const maxV = hasHist ? Math.max(...hist) : it.salePrice;
+    const curIsMin = hasHist && it.salePrice <= minV;
+    const gap = hasHist ? it.salePrice - minV : 0;
+
+    const historyBlock = hasHist
+      ? `
+      <div class="history">
+        <div class="history__head">
+          <h3 class="history__title">최근 90일 가격 추이</h3>
+          <span class="history__status ${curIsMin ? 'is-low' : 'is-above'}">${
+            curIsMin ? '90일 최저가 갱신 · 현재가 = 최저가' : `90일 최저가 대비 +${fmt(gap)}원`
+          }</span>
+        </div>
+        <p class="history__sub">${esc(CFG.disclosures.history)}</p>
+        <div class="history__chart">${sparkline(it)}</div>
+        <div class="history__legend">
+          <span>90일 최고 ${fmt(maxV)}원</span>
+          <span>90일 최저 ${fmt(minV)}원</span>
+          <span>현재 ${fmt(it.salePrice)}원</span>
+        </div>
+      </div>`
+      : `
+      <div class="history">
+        <div class="history__head">
+          <h3 class="history__title">가격 정보</h3>
+          <span class="history__status is-low">실시간 확인가</span>
+        </div>
+        <p class="history__sub">${esc(CFG.disclosures.history)}</p>
+        <p class="history__sub">이 상품은 90일 가격 추이 데이터가 아직 없습니다. 표시 가격은 ${esc(it.dateLabel)}에 확인한 판매가입니다.</p>
+      </div>`;
 
     trendBody.innerHTML = `
       <div class="modal__head">
@@ -1298,26 +1327,12 @@
         </div>
         <div class="modal__price-sub">
           <span class="badge badge--discount">-${it.discountPct}%</span>
-          ${it.isAllTimeLow ? '<span class="badge badge--low">역대가</span>' : ''}
+          ${it.verifiedToday ? '<span class="badge badge--low">오늘 확인</span>' : ''}
           <span class="modal__save">정가 대비 ${fmt(it.saveAmount)}원 절약</span>
         </div>
       </div>
 
-      <div class="history">
-        <div class="history__head">
-          <h3 class="history__title">최근 90일 가격 추이</h3>
-          <span class="history__status ${curIsMin ? 'is-low' : 'is-above'}">${
-            curIsMin ? '90일 최저가 갱신 · 현재가 = 최저가' : `90일 최저가 대비 +${fmt(gap)}원`
-          }</span>
-        </div>
-        <p class="history__sub">${esc(CFG.disclosures.history)}</p>
-        <div class="history__chart">${sparkline(it)}</div>
-        <div class="history__legend">
-          <span>90일 최고 ${fmt(maxV)}원</span>
-          <span>90일 최저 ${fmt(minV)}원</span>
-          <span>현재 ${fmt(it.salePrice)}원</span>
-        </div>
-      </div>
+      ${historyBlock}
 
       <dl class="modal__facts">
         <div><dt>플랫폼</dt><dd>${esc(it.platformLabel)}</dd></div>
@@ -1327,7 +1342,11 @@
         <div><dt>할인율</dt><dd>${it.discountPct}%</dd></div>
         <div><dt>할인 금액</dt><dd>${fmt(it.saveAmount)}원</dd></div>
         <div><dt>수집 시각</dt><dd>${esc(it.dateLabel)}</dd></div>
-        <div><dt>최근 90일 최저</dt><dd class="${curIsMin ? 'is-low' : ''}">${fmt(minV)}원</dd></div>
+        ${
+          hasHist
+            ? `<div><dt>최근 90일 최저</dt><dd class="${curIsMin ? 'is-low' : ''}">${fmt(minV)}원</dd></div>`
+            : `<div><dt>가격 확인 출처</dt><dd>${esc(it.priceSource || '상품 페이지 확인')}</dd></div>`
+        }
       </dl>
 
       <div class="modal__disclosure">
@@ -1336,7 +1355,7 @@
       </div>
 
       <button type="button" class="btn btn--ink modal__cta" data-affiliate="${esc(it.id)}">해당 쇼핑몰에서 구매하기 <span aria-hidden="true">→</span></button>
-      <p class="modal__cta-note">현재는 제휴 링크 연결 준비 중이며, 제휴 키 등록 후 ‘${esc(it.platformLabel)}’ 제휴 딥링크로 바로 연결됩니다.</p>
+      <p class="modal__cta-note">${esc(CFG.disclosures.ctaNote || '')}</p>
     `;
   }
 
@@ -1391,6 +1410,7 @@
      즉시 이동 · 공유 · 토스트
      ============================================================ */
   function resolveDeeplink(it) {
+    if (it.affiliateUrl) return it.affiliateUrl;
     const aff = CFG.affiliate || {};
     if (typeof aff.linkBuilder === 'function') {
       const u = aff.linkBuilder(it);
