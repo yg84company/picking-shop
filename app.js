@@ -607,7 +607,7 @@
               ${it.verifiedToday ? '<span class="badge badge--low">오늘 확인</span>' : ''}
             </span>
             <span class="card__art">${artSvg(it)}</span>
-            <span class="card__go" aria-hidden="true">최저가 보기 →</span>
+            <span class="card__go" aria-hidden="true">상품 보러 가기 →</span>
           </button>
           ${heartBtnHtml(it)}
         </div>

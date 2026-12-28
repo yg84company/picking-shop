@@ -15,7 +15,7 @@ window.PICKING_CONFIG = {
     editTitle: "오늘의 에디트",
     editNote: "실제 제휴 상품의 오늘 확인 가격을 한곳에서 · 할인율 높은순으로 골랐습니다",
     top100Title: "오늘의 실시간 특가 TOP 100",
-    top100Note: "오늘 확인한 실시간 제휴 상품 · 할인율 높은순",
+    top100Note: "오늘 확인한 실시간 제휴 상품",
     top100Limit: 100,
     dataBadge: "실시간 확인",
     sampleNote:
@@ -168,7 +168,7 @@ window.PICKING_CONFIG = {
       {
         id: "telegram",
         name: "텔레그램 채널",
-        desc: "텔레그램 채널에 가입하면 새 역대가가 올라올 때 바로 알려 드립니다.",
+        desc: "텔레그램 채널에 가입하면 새 특가가 올라올 때 바로 알려 드립니다.",
         url: null,
         ready: false,
       },
