@@ -460,6 +460,7 @@
   const notifyChannels = $('notifyChannels');
   const notifyTitle = $('notifyTitle');
   const notifySub = $('notifySub');
+  const homeGuide = $('homeGuide');
   const toast = $('toast');
   const toTop = $('toTop');
 
@@ -552,55 +553,279 @@
       .join('');
   }
 
-  /* 히어로 배너 · 가운데 띠 배너 — 실제 최대 할인 상품 기준으로 생성 */
-  let heroTopItem = null;
-  function buildHeroStrip() {
-    const ranked = [...items].sort((a, b) => b.discountPct - a.discountPct || b.saveAmount - a.saveAmount);
-    const top = ranked[0];
-    if (!top) return;
-    heroTopItem = top;
-    const second = ranked.find((x) => x.id !== top.id) || top;
-    const h1 = $('heroImg1'),
-      h2 = $('heroImg2');
-    if (h1) h1.src = top.image;
-    if (h2) h2.src = second.image;
-    $('heroTitle').textContent = `최대 ${top.discountPct}% 할인`;
-    $('heroSub').textContent = `${top.platformLabel} · ${top.name}`;
-    const top4 = ranked.slice(0, 4);
-    ['stripImg1', 'stripImg2', 'stripImg3', 'stripImg4'].forEach((id, i) => {
-      const el = $(id);
-      if (el) el.src = (top4[i] || top).image;
+  /* ============================================================
+     히어로 캐러셀 — 1~5위 인기 상품 (이 브라우저 클릭 수 기반 · localStorage)
+     · 아직 클릭한 상품이 5개 미만이면 할인율(인기) 상위 상품으로 빈 자리를 채우고
+       라벨을 정직하게 구분한다: '오늘의 인기 특가 TOP 5' / '클릭 기반 실시간 인기 TOP 5'
+     · 공용 서버(KV) 집계 전까지는 이 브라우저의 실제 클릭 수만 사용한다 (허위 숫자 표시 없음)
+     ============================================================ */
+  const HERO = CFG.hero || {};
+  const CLICK_KEY = HERO.clickStorageKey || 'picking_shop_click_counts_v1';
+  const heroCarousel = $('heroCarousel');
+  const heroTrack = $('heroTrack');
+  const heroDots = $('heroDots');
+  const HERO_GRADIENTS = [
+    'linear-gradient(115deg, #4A0E1A 0%, #C2185B 48%, #FF7043 100%)',
+    'linear-gradient(115deg, #0B3D91 0%, #0064FF 55%, #00B8D4 100%)',
+    'linear-gradient(115deg, #7A2E0E 0%, #E64A19 52%, #FFB300 100%)',
+    'linear-gradient(115deg, #1B5E20 0%, #00897B 55%, #7CB342 100%)',
+    'linear-gradient(115deg, #4A148C 0%, #8E24AA 52%, #EC407A 100%)',
+  ];
+  let heroList = [];
+  let heroMode = 'fallback';
+  let heroIndex = 0;
+  let heroTimer = null;
+  let heroPaused = false;
+  let heroSig = '';
+
+  function loadClicks() {
+    try {
+      const raw = localStorage.getItem(CLICK_KEY);
+      const obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === 'object' ? obj : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function saveClicks(c) {
+    try {
+      localStorage.setItem(CLICK_KEY, JSON.stringify(c));
+    } catch (e) {}
+  }
+  function recordAffiliateClick(id) {
+    if (!byId.has(id)) return;
+    const c = loadClicks();
+    c[id] = (Number(c[id]) || 0) + 1;
+    saveClicks(c);
+    buildHeroCarousel(true);
+  }
+
+  function computeHeroList() {
+    const clicks = loadClicks();
+    const clicked = Object.keys(clicks)
+      .filter((id) => byId.has(id) && Number(clicks[id]) > 0)
+      .sort((a, b) => Number(clicks[b]) - Number(clicks[a]) || byId.get(a).order - byId.get(b).order);
+    const topN = HERO.topN || 5;
+    const mode = clicked.length >= topN ? 'click' : 'fallback';
+    const picked = [];
+    clicked.forEach((id) => {
+      if (picked.length < topN) picked.push(byId.get(id));
     });
-    $('stripTitle').textContent = `최대 ${top.discountPct}% 할인`;
-    $('stripSub').textContent = `${top.platformLabel} · ${top.name}`;
+    const ranked = [...items].sort((a, b) => b.discountPct - a.discountPct || b.saveAmount - a.saveAmount || a.order - b.order);
+    for (const it of ranked) {
+      if (picked.length >= topN) break;
+      if (!picked.includes(it)) picked.push(it);
+    }
+    return { mode, list: picked, clicks };
   }
 
-  function goHeroDeal() {
-    if (!heroTopItem) return;
-    state.platform = heroTopItem.platform;
-    state.category = 'all';
-    state.discount = 'all';
-    state.price = 'all';
-    state.query = '';
-    searchInput.value = '';
-    state.view = 'top100';
-    state.limit = 12;
-    applyAll();
-    scrollToEdit();
+  function shortName(name) {
+    return name.length > 24 ? name.slice(0, 24).trim() + '…' : name;
   }
 
-  function goStripDeal() {
-    if (!heroTopItem) return;
-    const pct = heroTopItem.discountPct;
+  function heroSlideHtml(it, rank, mode, clicks) {
+    const n = Number(clicks[it.id]) || 0;
+    const countChip = mode === 'click' && n > 0 ? `<span class="hero-slide__cnt">이 브라우저 클릭 ${n}회</span>` : '';
+    const label = mode === 'click' ? HERO.labelClick || '클릭 기반 실시간 인기 TOP 5' : HERO.labelFallback || '오늘의 인기 특가 TOP 5';
+    return `
+      <article class="hero-slide" data-hero-id="${esc(it.id)}" style="background:${HERO_GRADIENTS[(rank - 1) % HERO_GRADIENTS.length]}" aria-hidden="${rank === 1 ? 'false' : 'true'}">
+        <span class="hero-slide__rank" aria-label="${rank}위"><b>${rank}</b><i>위</i></span>
+        <span class="hero-slide__thumb">
+          <img src="${esc(it.image)}" alt="${esc(it.name)}" loading="${rank === 1 ? 'eager' : 'lazy'}" referrerpolicy="no-referrer" onerror="this.classList.add('is-failed')">
+        </span>
+        <span class="hero-slide__copy">
+          <span class="hero__kicker">${esc(label)}</span>
+          <span class="hero-slide__meta">${esc(it.platformLabel)} · ${esc(it.categoryLabel)}</span>
+          <strong class="hero-slide__name">${esc(shortName(it.name))}</strong>
+          <span class="hero-slide__price">
+            <b class="hero-slide__pct">${it.discountPct}%</b>
+            <span class="hero-slide__sale">${fmt(it.salePrice)}<small>원</small></span>
+            <s class="hero-slide__was">${fmt(it.originalPrice)}원</s>
+          </span>
+          <span class="hero-slide__ctarow">
+            <button type="button" class="hero__cta" data-affiliate="${esc(it.id)}">상품 보러 가기 →</button>
+            ${countChip}
+          </span>
+        </span>
+      </article>`;
+  }
+
+  function buildHeroCarousel(keepIndex) {
+    if (!heroTrack) return;
+    const { mode, list, clicks } = computeHeroList();
+    if (!list.length) return;
+    const sig = mode + '|' + list.map((x) => x.id + ':' + (Number(clicks[x.id]) || 0)).join(',');
+    const changed = sig !== heroSig;
+    if (!changed && keepIndex) return;
+    heroList = list;
+    heroMode = mode;
+    heroSig = sig;
+    if (!keepIndex) heroIndex = 0;
+    heroIndex = Math.max(0, Math.min(typeof heroIndex === 'number' ? heroIndex : 0, list.length - 1));
+    heroTrack.innerHTML = list.map((it, i) => heroSlideHtml(it, i + 1, mode, clicks)).join('');
+    if (heroDots) {
+      heroDots.innerHTML = list
+        .map((it, i) => `<button type="button" class="hero__dot${i === heroIndex ? ' is-active' : ''}" data-hero-dot="${i}" role="tab" aria-selected="${i === heroIndex}" aria-label="${i + 1}위 ${esc(shortName(it.name))}">${i + 1}</button>`)
+        .join('');
+    }
+    applyHeroIndex();
+  }
+
+  function applyHeroIndex() {
+    if (!heroTrack) return;
+    heroTrack.style.transform = `translateX(-${heroIndex * 100}%)`;
+    heroTrack.querySelectorAll('.hero-slide').forEach((el, i) => el.setAttribute('aria-hidden', String(i !== heroIndex)));
+    if (heroDots) {
+      heroDots.querySelectorAll('.hero__dot').forEach((d, i) => {
+        d.classList.toggle('is-active', i === heroIndex);
+        d.setAttribute('aria-selected', String(i === heroIndex));
+      });
+    }
+  }
+  function heroGo(delta) {
+    if (!heroList.length) return;
+    heroIndex = (heroIndex + delta + heroList.length) % heroList.length;
+    applyHeroIndex();
+    restartHeroTimer();
+  }
+  function heroGoTo(i) {
+    if (!heroList.length) return;
+    heroIndex = ((i % heroList.length) + heroList.length) % heroList.length;
+    applyHeroIndex();
+    restartHeroTimer();
+  }
+  function restartHeroTimer() {
+    if (heroTimer) clearInterval(heroTimer);
+    heroTimer = setInterval(() => {
+      if (heroPaused || document.hidden || !heroList.length) return;
+      heroIndex = (heroIndex + 1) % heroList.length;
+      applyHeroIndex();
+    }, HERO.autoplayMs || 3800);
+  }
+  function initHeroEvents() {
+    if (!heroCarousel) return;
+    heroCarousel.addEventListener('mouseenter', () => { heroPaused = true; });
+    heroCarousel.addEventListener('mouseleave', () => { heroPaused = false; });
+    heroCarousel.addEventListener('focusin', () => { heroPaused = true; });
+    heroCarousel.addEventListener('focusout', () => { heroPaused = false; });
+    let sx = 0, sy = 0, tracking = false;
+    heroCarousel.addEventListener('touchstart', (e) => {
+      heroPaused = true;
+      const t = e.touches[0]; sx = t.clientX; sy = t.clientY; tracking = true;
+    }, { passive: true });
+    heroCarousel.addEventListener('touchend', (e) => {
+      setTimeout(() => { heroPaused = false; }, 1600);
+      if (!tracking) return;
+      tracking = false;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - sx;
+      const dy = t.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) heroGo(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  /* ============================================================
+     가운데 띠 배너 — 3종 로테이션 (1만원 이하 · 토스쇼핑 · 쿠팡)
+     ============================================================ */
+  const stripRotator = $('stripRotator');
+  const stripTrack = $('stripTrack');
+  const stripDots = $('stripDots');
+  let stripIndex = 0;
+  let stripTimer = null;
+  let stripPaused = false;
+  let stripSlides = [];
+
+  function buildStripSlides() {
+    if (!stripTrack) return;
+    const byDiscount = [...items].sort((a, b) => b.discountPct - a.discountPct || b.saveAmount - a.saveAmount || a.order - b.order);
+    const under = byDiscount.filter((it) => it.salePrice <= 10000);
+    const underHalf = under.filter((it) => it.discountPct >= 50);
+    const underPick = (underHalf.length >= 3 ? underHalf : under).slice(0, 4);
+    const tossPick = byDiscount.filter((it) => it.platform === 'toss').slice(0, 4);
+    const coupangPick = byDiscount.filter((it) => it.platform === 'coupang').slice(0, 4);
+    stripSlides = [
+      { id: 'under10k', kicker: '가성비 모음', title: '1만 원 이하 · 반값 꿀템 모음 →', sub: '1만 원 이하 할인율 상위 상품만 모았어요', thumbs: underPick, action: { price: 'under10k', sort: 'discount' } },
+      { id: 'toss', kicker: '토스쇼핑 초특가', title: '토스쇼핑 초특가전 →', sub: '토스쇼핑 할인율 상위 특가 모음', thumbs: tossPick, action: { platform: 'toss', sort: 'recommend' } },
+      { id: 'coupang', kicker: '쿠팡 특가', title: '쿠팡 특가 모음 →', sub: '쿠팡 파트너스 특가 상품 모음', thumbs: coupangPick, action: { platform: 'coupang', sort: 'recommend' } },
+    ];
+    stripTrack.innerHTML = stripSlides
+      .map((s, i) => {
+        const img = (it) => `<img class="strip__img" src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.classList.add('is-failed')">`;
+        return `
+        <button type="button" class="strip__inner strip__slide" data-strip-slide="${i}" aria-label="${esc(s.title.replace(' →', ''))}">
+          <span class="strip__thumbs" aria-hidden="true">${s.thumbs.slice(0, 2).map(img).join('')}</span>
+          <span class="strip__copy">
+            <span class="strip__kicker">${esc(s.kicker)}</span>
+            <strong class="strip__title">${esc(s.title)}</strong>
+            <span class="strip__sub">${esc(s.sub)}</span>
+          </span>
+          <span class="strip__thumbs" aria-hidden="true">${s.thumbs.slice(2, 4).map(img).join('')}</span>
+        </button>`;
+      })
+      .join('');
+    if (stripDots) {
+      stripDots.innerHTML = stripSlides
+        .map((s, i) => `<button type="button" class="strip__dot${i === 0 ? ' is-active' : ''}" data-strip-dot="${i}" role="tab" aria-selected="${i === 0}" aria-label="${esc(s.kicker)} 슬라이드"></button>`)
+        .join('');
+    }
+    applyStripIndex();
+  }
+  function applyStripIndex() {
+    if (!stripTrack) return;
+    stripTrack.style.transform = `translateX(-${stripIndex * 100}%)`;
+    if (stripDots) {
+      stripDots.querySelectorAll('.strip__dot').forEach((d, i) => {
+        d.classList.toggle('is-active', i === stripIndex);
+        d.setAttribute('aria-selected', String(i === stripIndex));
+      });
+    }
+  }
+  function restartStripTimer() {
+    if (stripTimer) clearInterval(stripTimer);
+    stripTimer = setInterval(() => {
+      if (stripPaused || document.hidden || !stripSlides.length) return;
+      stripIndex = (stripIndex + 1) % stripSlides.length;
+      applyStripIndex();
+    }, (CFG.strip && CFG.strip.autoplayMs) || 3800);
+  }
+  function initStripEvents() {
+    if (!stripRotator) return;
+    stripRotator.addEventListener('mouseenter', () => { stripPaused = true; });
+    stripRotator.addEventListener('mouseleave', () => { stripPaused = false; });
+    let sx = 0, tracking = false;
+    stripRotator.addEventListener('touchstart', (e) => {
+      stripPaused = true;
+      sx = e.touches[0].clientX; tracking = true;
+    }, { passive: true });
+    stripRotator.addEventListener('touchend', (e) => {
+      setTimeout(() => { stripPaused = false; }, 1600);
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) {
+        stripIndex = (stripIndex + (dx < 0 ? 1 : -1) + stripSlides.length) % stripSlides.length;
+        applyStripIndex();
+        restartStripTimer();
+      }
+    }, { passive: true });
+  }
+  function applyStripAction(i) {
+    const s = stripSlides[i];
+    if (!s) return;
     state.platform = 'all';
     state.category = 'all';
     state.price = 'all';
-    state.discount = pct >= 70 ? '70' : pct >= 50 ? '50' : '30';
+    state.discount = 'all';
+    state.allTimeLow = false;
+    state.todayNew = false;
     state.query = '';
     searchInput.value = '';
     state.view = 'top100';
-    state.sort = 'discount';
     state.limit = 12;
+    if (s.action.platform) state.platform = s.action.platform;
+    if (s.action.price) state.price = s.action.price;
+    state.sort = s.action.sort || 'recommend';
+    searchPrevView = null;
     applyAll();
     scrollToEdit();
   }
@@ -1264,22 +1489,21 @@
     const chs = CFG.notify.channels || [];
     notifyChannels.innerHTML = chs
       .map((ch) => {
-        const hasUrl = ch.ready && ch.url;
-        const btnLabel = ch.ready ? (ch.url ? '바로가기 →' : '방법 보기') : CFG.notify.comingSoon;
-        const btnClass = ch.ready ? 'notify-ch__btn notify-ch__btn--on' : 'notify-ch__btn';
+        const stateLabel = ch.state || (ch.ready ? '이용 가능' : '준비 중');
+        const cta = ch.cta || (ch.ready ? (ch.url ? '바로가기 →' : '방법 보기') : CFG.notify.comingSoon);
+        const themeCls = ch.theme ? ` notify-ch__btn--${ch.theme}` : '';
         let action;
-        if (hasUrl) {
-          action = `<a class="${btnClass}" href="${esc(ch.url)}" target="_blank" rel="noopener">${btnLabel}</a>`;
+        if (ch.ready && ch.url) {
+          action = `<a class="notify-ch__btn notify-ch__btn--on${themeCls}" href="${esc(ch.url)}" target="_blank" rel="noopener noreferrer">${esc(cta)}</a>`;
+        } else if (ch.ready) {
+          action = `<button type="button" class="notify-ch__btn notify-ch__btn--on${themeCls}" data-notify-channel="${esc(ch.id)}" aria-expanded="false">${esc(cta)}</button>`;
         } else {
-          const soonClass = ch.ready ? btnClass : `${btnClass} notify-ch__btn--soon`;
-          action = `<button type="button" class="${soonClass}" data-notify-channel="${esc(ch.id)}">${esc(btnLabel)}</button>`;
+          action = `<button type="button" class="notify-ch__btn notify-ch__btn--soon" data-notify-channel="${esc(ch.id)}">${esc(cta)}</button>`;
         }
         return `
-        <div class="notify-ch" data-channel="${esc(ch.id)}">
+        <div class="notify-ch notify-ch--${esc(ch.id)}" data-channel="${esc(ch.id)}">
           <div class="notify-ch__info">
-            <p class="notify-ch__name">${esc(ch.name)} <span class="notify-ch__state${ch.ready ? ' is-ready' : ''}">${
-              ch.ready ? '이용 가능' : '준비 중'
-            }</span></p>
+            <p class="notify-ch__name">${esc(ch.name)} <span class="notify-ch__state${ch.ready ? ' is-ready' : ''}">${esc(stateLabel)}</span></p>
             <p class="notify-ch__desc">${esc(ch.desc)}</p>
           </div>
           ${action}
@@ -1288,8 +1512,145 @@
       .join('');
   }
 
+  /* ---------- 홈 화면에 추가 — iPhone(Safari) / Android·삼성 탭 가이드 ---------- */
+  const HOME_GUIDE = {
+    ios: {
+      label: 'iPhone (Safari)',
+      steps: [
+        { title: '하단의 공유 버튼(□↑)을 탭하세요', desc: '사파리 화면 아래 가운데의 공유 아이콘을 누릅니다.', art: 'ios1' },
+        { title: '‘홈 화면에 추가’를 탭하세요', desc: '공유 메뉴를 조금 내리면 ‘홈 화면에 추가’가 보여요.', art: 'ios2' },
+        { title: '오른쪽 위 ‘추가’를 탭하면 완료!', desc: '홈 화면에 피킹샵 아이콘이 생깁니다.', art: 'ios3' },
+      ],
+    },
+    android: {
+      label: 'Android / 삼성',
+      steps: [
+        { title: '브라우저 메뉴 버튼을 탭하세요', desc: 'Chrome은 오른쪽 위 ⋮, 삼성 인터넷은 아래쪽 ≡ 버튼이에요.', art: 'and1' },
+        { title: '‘홈 화면에 추가’를 탭하세요', desc: '메뉴 목록에서 ‘홈 화면에 추가’를 찾아 누릅니다.', art: 'and2' },
+        { title: '‘추가’를 탭하면 완료!', desc: '홈 화면에 피킹샵 아이콘이 생깁니다.', art: 'and3' },
+      ],
+    },
+  };
+  let homeGuideTab = 'ios';
+
+  function hgArt(kind) {
+    const A = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 70" class="hg__svg" role="img" aria-hidden="true"';
+    if (kind === 'ios1') {
+      return `<svg ${A}>
+        <rect x="2" y="6" width="236" height="58" rx="16" fill="#F1F4F9" stroke="#D9DEE7"/>
+        <path d="M28 28 l-8 8 8 8" fill="none" stroke="#8A93A0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M52 28 l8 8 -8 8" fill="none" stroke="#C5CBD5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="100" cy="35" r="20" fill="#E3EEFF" stroke="#0064FF" stroke-width="2.5"/>
+        <path d="M100 23 v14 M93 30 l7 -7 7 7" fill="none" stroke="#0064FF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M91 36 v8 a2 2 0 0 0 2 2 h14 a2 2 0 0 0 2 -2 v-8" fill="none" stroke="#0064FF" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="128" y="40" font-size="12.5" font-weight="800" fill="#0064FF">공유 버튼</text>
+        <path d="M184 27 v16 M184 27 a4 4 0 0 1 4 4" fill="none" stroke="#B7C0CC" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="194" y="24" width="16" height="22" rx="3" fill="none" stroke="#B7C0CC" stroke-width="2.4"/>
+        <rect x="214" y="24" width="14" height="22" rx="3" fill="none" stroke="#B7C0CC" stroke-width="2.4"/>
+      </svg>`;
+    }
+    if (kind === 'ios2') {
+      return `<svg ${A}>
+        <rect x="2" y="4" width="236" height="62" rx="14" fill="#FFFFFF" stroke="#D9DEE7"/>
+        <rect x="10" y="26" width="220" height="24" rx="8" fill="#E3EEFF" stroke="#0064FF" stroke-width="1.6"/>
+        <rect x="18" y="31" width="14" height="14" rx="3.5" fill="none" stroke="#0064FF" stroke-width="1.8"/>
+        <path d="M25 34 v8 M21 38 h8" stroke="#0064FF" stroke-width="1.8" stroke-linecap="round"/>
+        <text x="42" y="43" font-size="12.5" font-weight="800" fill="#0064FF">홈 화면에 추가</text>
+        <text x="42" y="19" font-size="11" fill="#8A93A0">링크 복사</text>
+        <text x="42" y="62" font-size="11" fill="#8A93A0">즐겨찾기에 추가</text>
+      </svg>`;
+    }
+    if (kind === 'ios3') {
+      return `<svg ${A}>
+        <rect x="2" y="6" width="236" height="58" rx="16" fill="#F1F4F9" stroke="#D9DEE7"/>
+        <text x="20" y="41" font-size="13" fill="#8A93A0">취소</text>
+        <text x="86" y="41" font-size="12" font-weight="700" fill="#8A93A0">피킹샵 홈 화면 추가</text>
+        <rect x="170" y="19" width="58" height="32" rx="16" fill="#0064FF"/>
+        <text x="199" y="40" font-size="13.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">추가</text>
+      </svg>`;
+    }
+    if (kind === 'and1') {
+      return `<svg ${A}>
+        <rect x="2" y="6" width="236" height="58" rx="16" fill="#F1F4F9" stroke="#D9DEE7"/>
+        <rect x="12" y="17" width="150" height="36" rx="18" fill="#FFFFFF" stroke="#D9DEE7"/>
+        <text x="26" y="40" font-size="11.5" fill="#555555">picking-shop.pages.dev</text>
+        <circle cx="186" cy="35" r="19" fill="#E3EEFF" stroke="#0064FF" stroke-width="2.4"/>
+        <circle cx="186" cy="27" r="2.2" fill="#0064FF"/><circle cx="186" cy="35" r="2.2" fill="#0064FF"/><circle cx="186" cy="43" r="2.2" fill="#0064FF"/>
+        <rect x="210" y="18" width="24" height="34" rx="9" fill="#FFF3C4" stroke="#F2A600" stroke-width="1.8"/>
+        <path d="M216 28 h12 M216 35 h12 M216 42 h12" stroke="#B26B00" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`;
+    }
+    if (kind === 'and2') {
+      return `<svg ${A}>
+        <rect x="2" y="4" width="236" height="62" rx="14" fill="#FFFFFF" stroke="#D9DEE7"/>
+        <rect x="10" y="27" width="220" height="24" rx="8" fill="#E3EEFF" stroke="#0064FF" stroke-width="1.6"/>
+        <rect x="18" y="32" width="14" height="14" rx="3.5" fill="none" stroke="#0064FF" stroke-width="1.8"/>
+        <path d="M25 35 v8 M21 39 h8" stroke="#0064FF" stroke-width="1.8" stroke-linecap="round"/>
+        <text x="42" y="44" font-size="12.5" font-weight="800" fill="#0064FF">홈 화면에 추가</text>
+        <text x="42" y="20" font-size="11" fill="#8A93A0">새 탭</text>
+        <text x="42" y="63" font-size="11" fill="#8A93A0">북마크</text>
+      </svg>`;
+    }
+    return `<svg ${A}>
+      <rect x="30" y="4" width="180" height="62" rx="14" fill="#FFFFFF" stroke="#D9DEE7"/>
+      <text x="120" y="28" font-size="12" font-weight="800" fill="#222222" text-anchor="middle">홈 화면에 추가</text>
+      <text x="80" y="53" font-size="12" fill="#8A93A0" text-anchor="middle">취소</text>
+      <rect x="126" y="37" width="66" height="26" rx="13" fill="#0064FF"/>
+      <text x="159" y="54" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">추가</text>
+    </svg>`;
+  }
+
+  function renderHomeGuide(tab) {
+    if (!homeGuide) return;
+    homeGuideTab = tab === 'android' ? 'android' : 'ios';
+    const g = HOME_GUIDE[homeGuideTab];
+    homeGuide.innerHTML = `
+      <div class="hg">
+        <div class="hg__tabs" role="tablist" aria-label="기기별 홈 화면 추가 방법">
+          <button type="button" class="hg__tab${homeGuideTab === 'ios' ? ' is-active' : ''}" role="tab" aria-selected="${homeGuideTab === 'ios'}" data-hg-tab="ios">iPhone (Safari)</button>
+          <button type="button" class="hg__tab${homeGuideTab === 'android' ? ' is-active' : ''}" role="tab" aria-selected="${homeGuideTab === 'android'}" data-hg-tab="android">Android / 삼성</button>
+        </div>
+        <ol class="hg__steps">
+          ${g.steps
+            .map(
+              (s, i) => `
+            <li class="hg__step">
+              <span class="hg__num">${i + 1}</span>
+              <div class="hg__text">
+                <b class="hg__stitle">${esc(s.title)}</b>
+                <span class="hg__sdesc">${esc(s.desc)}</span>
+              </div>
+              <div class="hg__art">${hgArt(s.art)}</div>
+            </li>`
+            )
+            .join('')}
+        </ol>
+        <p class="hg__note">홈 화면에 추가하면 앱처럼 전체 화면으로 열려요. (별도 앱 설치·다운로드 없음)</p>
+      </div>`;
+  }
+
+  function toggleHomeGuide(btn) {
+    if (!homeGuide) return;
+    const willOpen = homeGuide.hidden;
+    homeGuide.hidden = !willOpen;
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(willOpen));
+      btn.textContent = willOpen ? '가이드 닫기' : '방법 보기';
+    }
+    if (willOpen) {
+      renderHomeGuide(homeGuideTab);
+      requestAnimationFrame(() => {
+        try { homeGuide.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      });
+    }
+  }
+
   function openNotify() {
     renderNotifyChannels();
+    if (homeGuide) {
+      homeGuide.hidden = true;
+      homeGuide.innerHTML = '';
+    }
     lastFocused = document.activeElement;
     notifyModal.hidden = false;
     updateLock();
@@ -1525,6 +1886,7 @@
     const it = byId.get(id);
     if (!it) return;
     recordRecent(id);
+    recordAffiliateClick(id);
     const url = resolveDeeplink(it);
     if (url) {
       window.open(url, '_blank', 'noopener');
@@ -1616,8 +1978,17 @@
     const notifyChBtn = t.closest('[data-notify-channel]');
     if (notifyChBtn) {
       const ch = (CFG.notify.channels || []).find((c) => c.id === notifyChBtn.dataset.notifyChannel);
+      if (ch && ch.action === 'guide') {
+        toggleHomeGuide(notifyChBtn);
+        return;
+      }
       if (ch && ch.ready) showToast(CFG.notify.homeGuideToast);
       else showToast(CFG.notify.comingSoonToast);
+      return;
+    }
+    const hgTab = t.closest('[data-hg-tab]');
+    if (hgTab) {
+      renderHomeGuide(hgTab.dataset.hgTab);
       return;
     }
     const aff = t.closest('[data-affiliate]');
@@ -1640,12 +2011,29 @@
       applyQuick(quick.dataset.quick);
       return;
     }
-    if (t.closest('#heroBtn')) {
-      goHeroDeal();
+    const heroDot = t.closest('[data-hero-dot]');
+    if (heroDot) {
+      heroGoTo(Number(heroDot.dataset.heroDot));
       return;
     }
-    if (t.closest('#stripBtn')) {
-      goStripDeal();
+    if (t.closest('#heroPrev')) {
+      heroGo(-1);
+      return;
+    }
+    if (t.closest('#heroNext')) {
+      heroGo(1);
+      return;
+    }
+    const stripSlide = t.closest('[data-strip-slide]');
+    if (stripSlide) {
+      applyStripAction(Number(stripSlide.dataset.stripSlide));
+      return;
+    }
+    const stripDot = t.closest('[data-strip-dot]');
+    if (stripDot) {
+      stripIndex = Number(stripDot.dataset.stripDot);
+      applyStripIndex();
+      restartStripTimer();
       return;
     }
     if (t.closest('#moreBtn')) {
@@ -1876,7 +2264,12 @@
      ============================================================ */
   fillStaticText();
   buildQuickMenu();
-  buildHeroStrip();
+  buildHeroCarousel();
+  initHeroEvents();
+  restartHeroTimer();
+  buildStripSlides();
+  initStripEvents();
+  restartStripTimer();
   buildChips(platformChips, CFG.platforms, 'platform');
   buildChips(categoryChips, CFG.categories, 'category');
   buildChips(priceChips, CFG.priceRanges, 'price');

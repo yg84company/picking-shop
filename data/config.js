@@ -10,7 +10,7 @@ window.PICKING_CONFIG = {
     catchphrase: "현명한 쇼핑의 기준, 역대가 셀렉션",
     catchphraseEm: "역대가 셀렉션",
     catchphraseEn: "The Art of Picking All-Time Lows",
-    updateSchedule: "실시간 확인 제휴 상품 · 2026.12.29 2차 배치 (쿠팡·토스쇼핑 추가)",
+    updateSchedule: "실시간 확인 제휴 상품 · 2026.12.29 3차 배치 · 총 300개 (토스쇼핑 100 · 링크프라이스 인기상품)",
     searchPlaceholder: "피킹샵에서 검색하세요! — 상품·브랜드·쇼핑몰 (예: 쿠팡, 토스, 운동화)",
     editTitle: "오늘의 에디트",
     editNote: "실제 제휴 상품의 오늘 확인 가격을 한곳에서 · 추천순으로 골랐습니다",
@@ -60,6 +60,20 @@ window.PICKING_CONFIG = {
     { id: "tech", label: "가전" },
     { id: "living", label: "리빙·생활" },
   ],
+
+  /* 히어로 캐러셀 — 1~5위 인기 상품 (이 브라우저 클릭 수 기반 · localStorage) */
+  hero: {
+    topN: 5,
+    autoplayMs: 3800,
+    clickStorageKey: "picking_shop_click_counts_v1",
+    labelFallback: "오늘의 인기 특가 TOP 5",
+    labelClick: "클릭 기반 실시간 인기 TOP 5",
+  },
+
+  /* 가운데 띠 배너 — 3종 로테이션 */
+  strip: {
+    autoplayMs: 3800,
+  },
 
   /* 2행 × 5열 퀵 아이콘 그리드 — 1행: 쇼핑몰, 2행: 카테고리. 탭 한 번으로 즉시 필터링 */
   quickMenu: [
@@ -164,23 +178,23 @@ window.PICKING_CONFIG = {
       {
         id: "kakao",
         name: "오픈카톡방",
-        desc: "카카오톡 채널을 추가하고 매일 아침 알림을 받아 보세요.",
-        url: null,
-        ready: false,
-      },
-      {
-        id: "telegram",
-        name: "텔레그램 채널",
-        desc: "텔레그램 채널에 가입하면 새 특가가 올라올 때 바로 알려 드립니다.",
-        url: null,
-        ready: false,
+        state: "운영 중",
+        desc: "카카오톡 오픈채팅방에 참여하고 매일 아침 실시간 특가 알림을 받아 보세요.",
+        cta: "오픈카톡방 참여하기 →",
+        url: "https://open.kakao.com/o/gctMSv3i",
+        ready: true,
+        theme: "kakao",
       },
       {
         id: "home",
         name: "홈 화면에 추가",
-        desc: "iPhone: 공유 버튼 → ‘홈 화면에 추가’ · Android: 브라우저 메뉴 → ‘홈 화면에 추가’.",
+        state: "이용 가능",
+        desc: "iPhone(사파리)·Android 모두 3단계면 끝! 홈 화면에 추가하고 앱처럼 열어 보세요.",
+        cta: "방법 보기",
+        action: "guide",
         url: null,
         ready: true,
+        theme: "home",
       },
     ],
   },
