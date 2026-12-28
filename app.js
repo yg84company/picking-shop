@@ -17,6 +17,7 @@
 
   const CFG = window.PICKING_CONFIG;
   const RAW = window.PICKING_ITEMS || [];
+  const PAGE_SIZE = 24; // 무한 스크롤 한 번에 이어 붙이는 개수
 
   const platformMap = new Map(CFG.platforms.map((p) => [p.id, p.label]));
   const categoryMap = new Map(CFG.categories.map((c) => [c.id, c.label]));
@@ -24,7 +25,7 @@
   const priceRangeMap = new Map(CFG.priceRanges.map((r) => [r.id, r]));
 
   const state = {
-    view: 'top100',   // 'top100' = 오늘의 역대가 TOP 100 (기본) | 'edit' = 오늘의 에디트
+    view: 'top100',   // 'top100' = 홈(전체 300개) | 'rank100' = 인기·판매순위 TOP 100 | 'edit' = 오늘의 에디트
     mode: 'grid',     // 'grid' = 바둑판형 (기본) | 'list' = 리스트형
     platform: 'all',
     category: 'all',
@@ -34,7 +35,7 @@
     todayNew: false,
     sort: 'recommend',
     query: '',
-    limit: 12,
+    limit: PAGE_SIZE,
   };
 
   /* ---------- helpers ---------- */
@@ -71,6 +72,46 @@
   });
   const byId = new Map(items.map((i) => [i.id, i]));
   const atlTotal = items.filter((i) => i.verifiedToday).length;
+
+  /* ============================================================
+     인기·판매순위 TOP 100
+     — selectionBasis의 판매·인기 랭킹(소스별 상대 순위 0~100점) 45%
+       + 할인율(%) 55%를 합산해 전체 300개를 1~300위로 정렬
+     ============================================================ */
+  (function buildPopularRanking() {
+    const groups = new Map();
+    for (const it of items) {
+      const m = /(\d+)\s*위/.exec(it.selectionBasis || '');
+      it.sourceRank = m ? Number(m[1]) : null;
+      it.rankPoint = null;
+      if (it.sourceRank != null) {
+        const key = (it.selectionBasis || '').replace(/\s*\d+\s*위.*$/, '');
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(it);
+      }
+    }
+    for (const arr of groups.values()) {
+      arr.sort((a, b) => a.sourceRank - b.sourceRank || a.order - b.order);
+      arr.forEach((it, i) => {
+        it.rankPoint = arr.length > 1 ? 100 * (1 - i / (arr.length - 1)) : 100;
+      });
+    }
+    for (const it of items) {
+      if (it.rankPoint == null) it.rankPoint = 60; // 랭킹 표기가 없는 초기 확인 상품
+      it.popularity = it.rankPoint * 0.45 + Math.min(it.discountPct, 100) * 0.55;
+    }
+  })();
+  const TOP100_LIMIT = CFG.brand.top100Limit || 100;
+  const top100Ranked = [...items]
+    .sort(
+      (a, b) =>
+        b.popularity - a.popularity ||
+        b.discountPct - a.discountPct ||
+        b.saveAmount - a.saveAmount ||
+        a.order - b.order
+    )
+    .slice(0, TOP100_LIMIT);
+  const top100Index = new Map(top100Ranked.map((it, i) => [it.id, i]));
 
   /* ============================================================
      버튼용 미니 아이콘 (오리지널 선 아이콘)
@@ -447,7 +488,10 @@
   const savedClear = $('savedClear');
   const searchSuggest = $('searchSuggest');
   const searchStatus = $('searchStatus');
-  const moreBtn = $('moreBtn');
+  const showingBadge = $('showingBadge');
+  const loadMore = $('loadMore');
+  const loadMoreText = $('loadMoreText');
+  const loadMoreBtn = $('loadMoreBtn');
   const emptyTitleEl = document.querySelector('.empty__title');
   const emptyDescEl = document.querySelector('.empty__desc');
   const tabbar = document.querySelector('.tabbar');
@@ -821,13 +865,14 @@
     state.query = '';
     searchInput.value = '';
     state.view = 'top100';
-    state.limit = 12;
+    state.limit = PAGE_SIZE;
     if (s.action.platform) state.platform = s.action.platform;
     if (s.action.price) state.price = s.action.price;
     state.sort = s.action.sort || 'recommend';
     searchPrevView = null;
     applyAll();
-    scrollToEdit();
+    setActiveTab('home');
+    scrollToEdit(true);
   }
 
   /* ============================================================
@@ -864,7 +909,9 @@
     const minPct = (rangeMap.get(state.discount) || { min: 0 }).min;
     const priceRange = priceRangeMap.get(state.price) || { min: 0, max: null };
     const isTop = state.view === 'top100';
-    const list = items.filter((it) => {
+    const isRank = state.view === 'rank100';
+    const base = isRank ? top100Ranked : items;
+    const list = base.filter((it) => {
       if (isTop && !it.verifiedToday) return false;
       if (state.platform !== 'all' && it.platform !== state.platform) return false;
       if (state.category !== 'all' && it.category !== state.category) return false;
@@ -879,7 +926,12 @@
       }
       return true;
     });
-    list.sort(SORTERS[state.sort] || SORTERS.discount);
+    if (isRank && state.sort === 'recommend') {
+      // TOP 100 기본 정렬 = 인기·판매순위 1~100위 순서 그대로
+      list.sort((a, b) => top100Index.get(a.id) - top100Index.get(b.id));
+    } else {
+      list.sort(SORTERS[state.sort] || SORTERS.discount);
+    }
     return list;
   }
 
@@ -902,14 +954,14 @@
       aria-label="${esc(it.brand)} ${esc(it.name)} 찜하기">${ICON.heart}</button>`;
   }
 
-  function cardHtml(it, idx, showRank) {
+  function cardHtml(it, idx, rankNo) {
     return `
       <article class="card" data-item="${esc(it.id)}">
         <div class="card__thumb">
           <button type="button" class="card__media tone--${esc(it.tone)}${it.image ? ' has-photo' : ''}" data-affiliate="${esc(it.id)}"
             aria-label="${esc(it.brand)} ${esc(it.name)} — ${esc(it.platformLabel)} 제휴 링크로 바로 이동">
             <span class="card__badges">
-              ${showRank ? `<span class="rank-badge">${pad2(idx + 1)}</span>` : ''}
+              ${rankNo ? `<span class="rank-badge">${pad2(rankNo)}</span>` : ''}
               <span class="badge badge--discount">-${it.discountPct}%</span>
               ${it.verifiedToday ? '<span class="badge badge--low">오늘 확인</span>' : ''}
             </span>
@@ -938,13 +990,13 @@
       </article>`;
   }
 
-  function rankRowHtml(it, idx, total, showRank) {
+  function rankRowHtml(it, idx, total, rankNo) {
     return `
-      <article class="rank-row${showRank ? '' : ' rank-row--norank'}" data-item="${esc(it.id)}">
+      <article class="rank-row${rankNo ? '' : ' rank-row--norank'}" data-item="${esc(it.id)}">
         ${
-          showRank
+          rankNo
             ? `<div class="rank-row__rank">
-                <span class="rank-row__no">${pad2(idx + 1)}</span>
+                <span class="rank-row__no">${pad2(rankNo)}</span>
                 <span class="rank-row__of">/ ${pad2(total)}</span>
               </div>`
             : ''
@@ -981,13 +1033,22 @@
   }
 
   function sortLabel() {
+    if (state.view === 'rank100' && state.sort === 'recommend') return '인기·판매순위';
     return (CFG.sortOptions.find((o) => o.id === state.sort) || CFG.sortOptions[0]).label;
+  }
+
+  // 카드·리스트형에 붙는 순위 배지 번호 (TOP 100 = 인기 순위 고정 · 홈 = 현재 목록 순번)
+  function rankNoFor(it, idx) {
+    if (state.view === 'rank100') return top100Index.has(it.id) ? top100Index.get(it.id) + 1 : idx + 1;
+    if (state.view === 'top100') return idx + 1;
+    return null;
   }
 
   function renderList() {
     const full = filteredItems();
     const hasQuery = state.query.trim() !== '';
     const isTop = state.view === 'top100';
+    const isRank = state.view === 'rank100';
     const isGrid = state.mode === 'grid';
     const list = full.slice(0, state.limit);
 
@@ -995,12 +1056,14 @@
       rankList.hidden = true;
       rankList.innerHTML = '';
       grid.hidden = full.length === 0;
-      grid.innerHTML = list.map((it, idx) => cardHtml(it, idx, isTop)).join('');
+      grid.innerHTML = list.map((it, idx) => cardHtml(it, idx, rankNoFor(it, idx))).join('');
     } else {
       grid.hidden = true;
       grid.innerHTML = '';
       rankList.hidden = full.length === 0;
-      rankList.innerHTML = list.map((it, idx) => rankRowHtml(it, idx, full.length, isTop)).join('');
+      rankList.innerHTML = list
+        .map((it, idx) => rankRowHtml(it, idx, isRank ? top100Ranked.length : full.length, rankNoFor(it, idx)))
+        .join('');
     }
     emptyState.hidden = full.length !== 0;
     if (emptyTitleEl) emptyTitleEl.textContent = hasQuery ? '검색 결과가 없어요' : '조건에 맞는 상품이 없습니다';
@@ -1020,28 +1083,94 @@
       }
     }
     if (isDefaultFilter()) {
-      resultCount.innerHTML = isTop
+      resultCount.innerHTML = isRank
+        ? `인기 순위 <b>${top100Ranked.length}</b>개 상품 · ${esc(sortLabel())}`
+        : isTop
         ? `오늘 확인 <b>${atlTotal}</b>개 상품 · ${esc(sortLabel())}`
         : `전체 <b>${items.length}</b>개 상품 · ${esc(sortLabel())}`;
     } else if (hasQuery) {
       resultCount.innerHTML = `‘${esc(state.query.trim())}’ 검색 결과 <b>${full.length}</b>개 <span class="result-total">/ 전체 ${items.length}개</span>`;
     } else {
       resultCount.innerHTML = `조건에 맞는 <b>${full.length}</b>개 상품 <span class="result-total">/ ${
-        isTop ? `오늘 확인 ${atlTotal}개 중` : `전체 ${items.length}개`
+        isRank ? `인기 TOP ${top100Ranked.length} 중` : isTop ? `오늘 확인 ${atlTotal}개 중` : `전체 ${items.length}개`
       }</span>`;
     }
-    // 더보기 버튼 (남은 상품이 있을 때만)
-    if (moreBtn) {
-      const remain = full.length - list.length;
-      moreBtn.hidden = remain <= 0;
-      moreBtn.textContent = remain > 0 ? `더보기 (${remain}+) >` : '더보기 >';
+    // 노출 배지 + 무한 스크롤 상태 표시
+    updateLoadMore(full.length, list.length);
+  }
+
+  /* ============================================================
+     무한 스크롤 (IntersectionObserver · 24개씩 자동 이어 붙임)
+     ============================================================ */
+  const LOAD_DELAY = 120; // '불러오는 중...' 상태를 잠깐 보여 주고 이어 붙임
+  let loadObserver = null;
+  let loadTimer = null;
+  let loadBusy = false;
+
+  function updateLoadMore(total, shown) {
+    const remain = total - shown;
+    if (showingBadge) {
+      showingBadge.hidden = total === 0;
+      showingBadge.textContent = `${fmt(shown)}개 표시 중`;
     }
+    if (!loadMore) return;
+    loadMore.hidden = total === 0;
+    loadMore.classList.toggle('is-done', remain <= 0);
+    if (loadMoreText) {
+      loadMoreText.textContent = remain > 0 ? '불러오는 중...' : `조건에 맞는 ${fmt(total)}개 상품을 모두 봤어요!`;
+    }
+    if (loadMoreBtn) loadMoreBtn.hidden = remain <= 0 || 'IntersectionObserver' in window;
+  }
+
+  function loadNextPage() {
+    if (loadBusy) return;
+    const total = filteredItems().length;
+    if (state.limit >= total) return;
+    loadBusy = true;
+    if (loadMore) loadMore.classList.remove('is-done');
+    if (loadMoreText) loadMoreText.textContent = '불러오는 중...';
+    loadTimer = window.setTimeout(() => {
+      loadTimer = null;
+      loadBusy = false;
+      state.limit += PAGE_SIZE;
+      renderList();
+    }, LOAD_DELAY);
+  }
+
+  function resetInfiniteScroll() {
+    if (loadTimer) {
+      window.clearTimeout(loadTimer);
+      loadTimer = null;
+    }
+    loadBusy = false;
+    if (loadObserver && loadMore) {
+      loadObserver.disconnect();
+      loadObserver.observe(loadMore);
+    }
+  }
+
+  function initInfiniteScroll() {
+    if (!loadMore) return;
+    if (!('IntersectionObserver' in window)) {
+      if (loadMoreBtn) loadMoreBtn.hidden = false;
+      return;
+    }
+    loadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) loadNextPage();
+      },
+      { root: null, rootMargin: '0px 0px 400px 0px', threshold: 0 }
+    );
+    loadObserver.observe(loadMore);
   }
 
   function renderViewLabels() {
     const isTop = state.view === 'top100';
-    editTitle.textContent = isTop ? CFG.brand.top100Title : CFG.brand.editTitle;
-    if (isTop) {
+    const isRank = state.view === 'rank100';
+    editTitle.textContent = isRank ? '인기 순위 TOP 100' : isTop ? CFG.brand.top100Title : CFG.brand.editTitle;
+    if (isRank) {
+      editNote.textContent = `할인율 + 판매·인기 랭킹 기준 인기 순위 1~${top100Ranked.length}위 · ${sortLabel()} 정렬`;
+    } else if (isTop) {
       editNote.textContent = `${CFG.brand.top100Note} · ${sortLabel()} 정렬`;
     } else if (state.category !== 'all') {
       editNote.textContent = `${categoryMap.get(state.category)} 카테고리 · ${sortLabel()} 정렬`;
@@ -1052,8 +1181,11 @@
     } else {
       editNote.textContent = CFG.brand.editNote;
     }
-    // TOP 100에서는 '역대가만 보기' 토글이 중복이므로 숨긴다
-    allTimeToggle.hidden = isTop;
+    // TOP 100·홈에서는 '역대가만 보기' 토글이 중복이므로 숨긴다
+    allTimeToggle.hidden = isTop || isRank;
+    // 정렬 셀렉트의 'recommend' 라벨을 뷰에 맞게
+    const recOpt = sortSelect.querySelector('option[value="recommend"]');
+    if (recOpt) recOpt.textContent = isRank ? '인기·판매순위' : CFG.sortOptions[0].label;
 
     // 모바일 필터 요약
     const parts = [];
@@ -1111,6 +1243,7 @@
 
   function applyAll() {
     syncControls();
+    resetInfiniteScroll();
     renderList();
   }
 
@@ -1123,7 +1256,7 @@
     state.todayNew = false;
     state.sort = 'recommend';
     state.query = '';
-    state.limit = 12;
+    state.limit = PAGE_SIZE;
     searchInput.value = '';
     searchPrevView = null;
     applyAll();
@@ -1141,7 +1274,7 @@
       todayNew: false,
       sort: 'recommend',
       query: '',
-      limit: 12,
+      limit: PAGE_SIZE,
       view: 'top100',
     };
     const wasOn = q.type === 'platform' ? state.platform === q.value && state.category === 'all' : state.category === q.value && state.platform === 'all';
@@ -1154,7 +1287,8 @@
     controls.classList.remove('is-open');
     filterToggle.setAttribute('aria-expanded', 'false');
     applyAll();
-    scrollToEdit();
+    setActiveTab('home');
+    scrollToEdit(true);
   }
 
   /* ============================================================
@@ -1475,7 +1609,7 @@
     if (!val) return;
     searchInput.value = val;
     state.query = val;
-    state.limit = 12;
+    state.limit = PAGE_SIZE;
     recordRecentQuery(val);
     closeSuggest();
     applyAll();
@@ -1543,10 +1677,10 @@
         <circle cx="100" cy="35" r="20" fill="#E3EEFF" stroke="#0064FF" stroke-width="2.5"/>
         <path d="M100 23 v14 M93 30 l7 -7 7 7" fill="none" stroke="#0064FF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M91 36 v8 a2 2 0 0 0 2 2 h14 a2 2 0 0 0 2 -2 v-8" fill="none" stroke="#0064FF" stroke-width="2.4" stroke-linecap="round"/>
-        <text x="128" y="40" font-size="12.5" font-weight="800" fill="#0064FF">공유 버튼</text>
-        <path d="M184 27 v16 M184 27 a4 4 0 0 1 4 4" fill="none" stroke="#B7C0CC" stroke-width="2.6" stroke-linecap="round"/>
-        <rect x="194" y="24" width="16" height="22" rx="3" fill="none" stroke="#B7C0CC" stroke-width="2.4"/>
-        <rect x="214" y="24" width="14" height="22" rx="3" fill="none" stroke="#B7C0CC" stroke-width="2.4"/>
+        <text x="128" y="40" font-size="11.5" font-weight="800" fill="#0064FF">공유 버튼</text>
+        <path d="M190 27 v16 M190 27 a4 4 0 0 1 4 4" fill="none" stroke="#B7C0CC" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="199" y="24" width="15" height="22" rx="3" fill="none" stroke="#B7C0CC" stroke-width="2.4"/>
+        <rect x="218" y="24" width="13" height="22" rx="3" fill="none" stroke="#B7C0CC" stroke-width="2.4"/>
       </svg>`;
     }
     if (kind === 'ios2') {
@@ -1563,10 +1697,10 @@
     if (kind === 'ios3') {
       return `<svg ${A}>
         <rect x="2" y="6" width="236" height="58" rx="16" fill="#F1F4F9" stroke="#D9DEE7"/>
-        <text x="20" y="41" font-size="13" fill="#8A93A0">취소</text>
-        <text x="86" y="41" font-size="12" font-weight="700" fill="#8A93A0">피킹샵 홈 화면 추가</text>
-        <rect x="170" y="19" width="58" height="32" rx="16" fill="#0064FF"/>
-        <text x="199" y="40" font-size="13.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">추가</text>
+        <text x="18" y="41" font-size="12.5" fill="#8A93A0">취소</text>
+        <text x="52" y="41" font-size="11.5" font-weight="700" fill="#8A93A0">피킹샵 홈 화면 추가</text>
+        <rect x="172" y="19" width="54" height="32" rx="16" fill="#0064FF"/>
+        <text x="199" y="40" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">추가</text>
       </svg>`;
     }
     if (kind === 'and1') {
@@ -2036,31 +2170,55 @@
       restartStripTimer();
       return;
     }
-    if (t.closest('#moreBtn')) {
-      state.limit += 12;
-      renderList();
+    if (t.closest('#loadMoreBtn')) {
+      loadNextPage();
       return;
     }
     const tabBtn = t.closest('.tabbar__btn');
     if (tabBtn) {
       const tab = tabBtn.dataset.tab;
-      if (tabbar) tabbar.querySelectorAll('.tabbar__btn').forEach((b) => b.classList.toggle('is-active', b === tabBtn));
+      // '알림받기'는 페이지가 아니라 모달이라 활성 표시를 옮기지 않는다
+      if (tabbar && tab !== 'notify') {
+        tabbar.querySelectorAll('.tabbar__btn').forEach((b) => b.classList.toggle('is-active', b === tabBtn));
+      }
       if (tab === 'home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (tab === 'deals') {
-        state.view = 'top100';
+        // TOP 100 등 다른 뷰에서 홈으로 돌아오면 전체 300개 기본 목록으로 복귀
+        if (state.view !== 'top100') {
+          state.view = 'top100';
+          state.platform = 'all';
+          state.category = 'all';
+          state.price = 'all';
+          state.discount = 'all';
+          state.allTimeLow = false;
+          state.todayNew = false;
+          state.query = '';
+          searchInput.value = '';
+          state.sort = 'recommend';
+          state.limit = PAGE_SIZE;
+          applyAll();
+          // 깊은 스크롤 위치에서 재렌더하면 하단 센티널이 보여 자동으로 더 불러오므로 맨 위로 즉시 이동
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else if (tab === 'rank100') {
+        // 인기·판매순위 1~100위만 모아 보여주는 TOP 100 뷰
+        state.view = 'rank100';
         state.platform = 'all';
         state.category = 'all';
+        state.price = 'all';
         state.discount = 'all';
+        state.allTimeLow = false;
+        state.todayNew = false;
         state.query = '';
         searchInput.value = '';
-        state.sort = 'discount';
-        state.limit = 12;
+        state.sort = 'recommend';
+        state.limit = PAGE_SIZE;
         applyAll();
-        scrollToEdit();
-      } else if (tab === 'search') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        setTimeout(() => searchInput.focus(), 250);
+        scrollToEdit(true);
+      } else if (tab === 'notify') {
+        if (notifyModal.hidden) openNotify();
+        else closeNotify();
       } else if (tab === 'saved') {
         openSaved();
       } else if (tab === 'notice') {
@@ -2102,7 +2260,7 @@
       showToast(CFG.saved.clearToast);
       return;
     }
-    if (t.closest('#notifyOpen')) {
+    if (t.closest('#notifyOpen') || t.closest('#notifyFab')) {
       openNotify();
       return;
     }
@@ -2115,7 +2273,7 @@
       const key = chip.dataset.chip; // platform | category | discount
       if (key in state) {
         state[key] = chip.dataset.value;
-        state.limit = 12;
+        state.limit = PAGE_SIZE;
         applyAll();
       }
       return;
@@ -2123,6 +2281,18 @@
     const viewLink = t.closest('[data-view-link]');
     if (viewLink) {
       state.view = viewLink.dataset.viewLink;
+      state.limit = PAGE_SIZE;
+      if (state.view === 'rank100') {
+        state.platform = 'all';
+        state.category = 'all';
+        state.price = 'all';
+        state.discount = 'all';
+        state.allTimeLow = false;
+        state.todayNew = false;
+        state.query = '';
+        searchInput.value = '';
+        state.sort = 'recommend';
+      }
       searchPrevView = null;
       applyAll();
       return;
@@ -2135,6 +2305,7 @@
     }
     if (t.closest('#allTimeToggle')) {
       state.allTimeLow = !state.allTimeLow;
+      state.limit = PAGE_SIZE;
       applyAll();
       return;
     }
@@ -2173,15 +2344,17 @@
     const fp = t.closest('[data-footer-platform]');
     if (fp) {
       state.platform = fp.dataset.footerPlatform;
+      state.limit = PAGE_SIZE;
       applyAll();
-      scrollToEdit();
+      scrollToEdit(true);
       return;
     }
     const fc = t.closest('[data-footer-category]');
     if (fc) {
       state.category = fc.dataset.footerCategory;
+      state.limit = PAGE_SIZE;
       applyAll();
-      scrollToEdit();
+      scrollToEdit(true);
       return;
     }
     if (t.closest('#toTop')) {
@@ -2198,9 +2371,22 @@
     });
   }
 
-  function scrollToEdit() {
+  function scrollToEdit(instant) {
     const el = document.getElementById('edit');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    if (instant) {
+      // 뷰 전환 시에는 애니메이션 없이 바로 이동 (재렌더 도중 무한 스크롤이 끼어들지 않게)
+      // html { scroll-behavior: smooth } 를 무시하도록 behavior: 'instant' 사용
+      const y = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'instant' });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function setActiveTab(tab) {
+    if (!tabbar) return;
+    tabbar.querySelectorAll('.tabbar__btn').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === tab));
   }
 
   document.addEventListener('keydown', (e) => {
@@ -2240,13 +2426,14 @@
   searchInput.addEventListener('input', () => {
     const q = searchInput.value;
     state.query = q;
-    state.limit = 12;
+    state.limit = PAGE_SIZE;
     closeSuggest();
     applyAll();
   });
 
   sortSelect.addEventListener('change', () => {
     state.sort = sortSelect.value;
+    state.limit = PAGE_SIZE;
     applyAll();
   });
 
@@ -2283,5 +2470,6 @@
   renderRecentQueries();
   renderSuggestedKeywords();
   renderNotifyChannels();
+  initInfiniteScroll();
   applyAll();
 })();
