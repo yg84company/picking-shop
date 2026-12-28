@@ -32,8 +32,9 @@
     discount: 'all',
     allTimeLow: false,
     todayNew: false,
-    sort: 'discount',
+    sort: 'recommend',
     query: '',
+    limit: 12,
   };
 
   /* ---------- helpers ---------- */
@@ -445,6 +446,12 @@
   const savedClose = $('savedClose');
   const savedClear = $('savedClear');
   const searchSuggest = $('searchSuggest');
+  const searchStatus = $('searchStatus');
+  const moreBtn = $('moreBtn');
+  const emptyTitleEl = document.querySelector('.empty__title');
+  const emptyDescEl = document.querySelector('.empty__desc');
+  const tabbar = document.querySelector('.tabbar');
+  const tabSavedCount = $('tabSavedCount');
   const recentQueriesEl = $('recentQueries');
   const recentQueryClear = $('recentQueryClear');
   const suggestedKeywordsEl = $('suggestedKeywords');
@@ -455,6 +462,12 @@
   const notifySub = $('notifySub');
   const toast = $('toast');
   const toTop = $('toTop');
+
+  function applySearchPlaceholder() {
+    const narrow = window.matchMedia('(max-width: 768px)').matches;
+    searchInput.placeholder = narrow ? '피킹샵에서 검색하세요! — 상품·브랜드·쇼핑몰' : CFG.brand.searchPlaceholder;
+  }
+  window.addEventListener('resize', applySearchPlaceholder);
 
   /* ============================================================
      Static fills
@@ -472,11 +485,7 @@
     const footerStrong = document.querySelector('.footer__notice--strong');
     if (footerStrong) footerStrong.textContent = d.noRebate;
 
-    searchInput.placeholder = CFG.brand.searchPlaceholder;
-    $('metabarKo').innerHTML = `현명한 쇼핑의 기준, <em>${esc(CFG.brand.catchphraseEm)}</em>`;
-    $('metabarEn').textContent = CFG.brand.catchphraseEn;
-    $('metabarBeta').textContent = CFG.brand.dataBadge;
-    $('metabarUpdate').textContent = CFG.brand.updateSchedule;
+    applySearchPlaceholder();
     $('sampleNote').textContent = CFG.brand.sampleNote;
 
     // 검색 도우미 · 알림 모달 문구
@@ -522,21 +531,88 @@
   }
 
   function buildQuickMenu() {
+    const maxPct = (q) => {
+      const key = q.type === 'platform' ? 'platform' : 'category';
+      const xs = items.filter((it) => it[key] === q.value);
+      return xs.length ? Math.max(...xs.map((it) => it.discountPct)) : 0;
+    };
     quickMenu.innerHTML = CFG.quickMenu
-      .map(
-        (q) => `
+      .map((q) => {
+        const pct = maxPct(q);
+        const badge = pct >= 10 ? `최대 ${pct}%` : q.type === 'platform' ? '추천' : '특가';
+        return `
         <button type="button" class="quick" data-quick="${esc(q.id)}" aria-pressed="false">
-          <span class="quick__thumb quick__thumb--${esc(q.id)}">${QUICK_ART[q.id] || ''}</span>
+          <span class="quick__tile" style="background:${esc(q.color)}1A;color:${esc(q.color)}">
+            <span class="quick__emoji" aria-hidden="true">${q.emoji}</span>
+          </span>
           <span class="quick__label">${esc(q.label)}</span>
-        </button>`
-      )
+          <span class="quick__badge" style="background:${esc(q.color)}">${esc(badge)}</span>
+        </button>`;
+      })
       .join('');
+  }
+
+  /* 히어로 배너 · 가운데 띠 배너 — 실제 최대 할인 상품 기준으로 생성 */
+  let heroTopItem = null;
+  function buildHeroStrip() {
+    const ranked = [...items].sort((a, b) => b.discountPct - a.discountPct || b.saveAmount - a.saveAmount);
+    const top = ranked[0];
+    if (!top) return;
+    heroTopItem = top;
+    const second = ranked.find((x) => x.id !== top.id) || top;
+    const h1 = $('heroImg1'),
+      h2 = $('heroImg2');
+    if (h1) h1.src = top.image;
+    if (h2) h2.src = second.image;
+    $('heroTitle').textContent = `최대 ${top.discountPct}% 할인`;
+    $('heroSub').textContent = `${top.platformLabel} · ${top.name}`;
+    const top4 = ranked.slice(0, 4);
+    ['stripImg1', 'stripImg2', 'stripImg3', 'stripImg4'].forEach((id, i) => {
+      const el = $(id);
+      if (el) el.src = (top4[i] || top).image;
+    });
+    $('stripTitle').textContent = `최대 ${top.discountPct}% 할인`;
+    $('stripSub').textContent = `${top.platformLabel} · ${top.name}`;
+  }
+
+  function goHeroDeal() {
+    if (!heroTopItem) return;
+    state.platform = heroTopItem.platform;
+    state.category = 'all';
+    state.discount = 'all';
+    state.price = 'all';
+    state.query = '';
+    searchInput.value = '';
+    state.view = 'top100';
+    state.limit = 12;
+    applyAll();
+    scrollToEdit();
+  }
+
+  function goStripDeal() {
+    if (!heroTopItem) return;
+    const pct = heroTopItem.discountPct;
+    state.platform = 'all';
+    state.category = 'all';
+    state.price = 'all';
+    state.discount = pct >= 70 ? '70' : pct >= 50 ? '50' : '30';
+    state.query = '';
+    searchInput.value = '';
+    state.view = 'top100';
+    state.sort = 'discount';
+    state.limit = 12;
+    applyAll();
+    scrollToEdit();
   }
 
   /* ============================================================
      Filtering / sorting
      ============================================================ */
   const SORTERS = {
+    recommend: (a, b) => {
+      const rank = (it) => (it.platform === 'coupang' ? 0 : it.platform === 'toss' ? 1 : 2);
+      return rank(a) - rank(b) || b.discountPct - a.discountPct || b.saveAmount - a.saveAmount || a.order - b.order;
+    },
     discount: (a, b) =>
       b.discountPct - a.discountPct ||
       b.saveAmount - a.saveAmount ||
@@ -684,32 +760,56 @@
   }
 
   function renderList() {
-    const list = filteredItems();
+    const full = filteredItems();
+    const hasQuery = state.query.trim() !== '';
     const isTop = state.view === 'top100';
     const isGrid = state.mode === 'grid';
+    const list = full.slice(0, state.limit);
 
     if (isGrid) {
       rankList.hidden = true;
       rankList.innerHTML = '';
-      grid.hidden = list.length === 0;
+      grid.hidden = full.length === 0;
       grid.innerHTML = list.map((it, idx) => cardHtml(it, idx, isTop)).join('');
     } else {
       grid.hidden = true;
       grid.innerHTML = '';
-      rankList.hidden = list.length === 0;
-      rankList.innerHTML = list.map((it, idx) => rankRowHtml(it, idx, list.length, isTop)).join('');
+      rankList.hidden = full.length === 0;
+      rankList.innerHTML = list.map((it, idx) => rankRowHtml(it, idx, full.length, isTop)).join('');
     }
-    emptyState.hidden = list.length !== 0;
+    emptyState.hidden = full.length !== 0;
+    if (emptyTitleEl) emptyTitleEl.textContent = hasQuery ? '검색 결과가 없어요' : '조건에 맞는 상품이 없습니다';
+    if (emptyDescEl)
+      emptyDescEl.textContent = hasQuery
+        ? '다른 검색어로 다시 찾아보시거나, 검색어를 지우고 전체 상품을 확인해 보세요.'
+        : '검색어나 필터를 바꿔 보시거나, 필터를 초기화해 주세요.';
 
-    // 결과 개수
+    // 검색 결과 안내 (검색창 아래) + 결과 개수
+    if (searchStatus) {
+      const qLabel = state.query.trim();
+      searchStatus.hidden = !hasQuery;
+      if (hasQuery) {
+        searchStatus.textContent = full.length
+          ? `‘${qLabel}’ 검색 결과 ${full.length}개`
+          : `‘${qLabel}’ 검색 결과가 없어요`;
+      }
+    }
     if (isDefaultFilter()) {
       resultCount.innerHTML = isTop
         ? `오늘 확인 <b>${atlTotal}</b>개 상품 · ${esc(sortLabel())}`
         : `전체 <b>${items.length}</b>개 상품 · ${esc(sortLabel())}`;
+    } else if (hasQuery) {
+      resultCount.innerHTML = `‘${esc(state.query.trim())}’ 검색 결과 <b>${full.length}</b>개 <span class="result-total">/ 전체 ${items.length}개</span>`;
     } else {
-      resultCount.innerHTML = `조건에 맞는 <b>${list.length}</b>개 상품 <span class="result-total">/ ${
+      resultCount.innerHTML = `조건에 맞는 <b>${full.length}</b>개 상품 <span class="result-total">/ ${
         isTop ? `오늘 확인 ${atlTotal}개 중` : `전체 ${items.length}개`
       }</span>`;
+    }
+    // 더보기 버튼 (남은 상품이 있을 때만)
+    if (moreBtn) {
+      const remain = full.length - list.length;
+      moreBtn.hidden = remain <= 0;
+      moreBtn.textContent = remain > 0 ? `더보기 (${remain}+) >` : '더보기 >';
     }
   }
 
@@ -750,29 +850,10 @@
   }
 
   function quickActive(id) {
-    switch (id) {
-      case 'all':
-        return (
-          state.view === 'edit' &&
-          state.platform === 'all' &&
-          state.category === 'all' &&
-          state.price === 'all' &&
-          state.discount === 'all' &&
-          !state.allTimeLow &&
-          !state.todayNew &&
-          state.query.trim() === ''
-        );
-      case 'top100':
-        return state.view === 'top100';
-      case 'atl':
-        return state.view !== 'top100' && state.allTimeLow && state.category === 'all' && state.price === 'all' && state.discount === 'all';
-      case '70':
-        return state.discount === '70';
-      case 'today':
-        return state.todayNew;
-      default:
-        return state.category === id;
-    }
+    const q = (CFG.quickMenu || []).find((x) => x.id === id);
+    if (!q) return false;
+    if (q.type === 'platform') return state.platform === q.value && state.category === 'all';
+    return state.category === q.value && state.platform === 'all';
   }
 
   function syncControls() {
@@ -815,14 +896,17 @@
     state.discount = 'all';
     state.allTimeLow = false;
     state.todayNew = false;
-    state.sort = 'discount';
+    state.sort = 'recommend';
     state.query = '';
+    state.limit = 12;
     searchInput.value = '';
     searchPrevView = null;
     applyAll();
   }
 
   function applyQuick(id) {
+    const q = (CFG.quickMenu || []).find((x) => x.id === id);
+    if (!q) return;
     const base = {
       platform: 'all',
       category: 'all',
@@ -830,28 +914,22 @@
       discount: 'all',
       allTimeLow: false,
       todayNew: false,
-      sort: 'discount',
+      sort: 'recommend',
       query: '',
+      limit: 12,
+      view: 'top100',
     };
+    const wasOn = q.type === 'platform' ? state.platform === q.value && state.category === 'all' : state.category === q.value && state.platform === 'all';
+    Object.assign(state, base);
     searchInput.value = '';
     searchPrevView = null;
-    if (id === 'top100') {
-      Object.assign(state, base, { view: 'top100' });
-    } else if (id === 'all') {
-      Object.assign(state, base, { view: 'edit' });
-    } else if (id === 'atl') {
-      Object.assign(state, base, { view: 'edit', allTimeLow: true });
-    } else if (id === '70') {
-      Object.assign(state, base, { view: 'edit', discount: '70' });
-    } else if (id === 'today') {
-      Object.assign(state, base, { view: 'edit', todayNew: true, sort: 'newest' });
-    } else {
-      Object.assign(state, base, { view: 'edit', category: id });
-    }
+    if (q.type === 'platform') state.platform = wasOn ? 'all' : q.value;
+    else state.category = wasOn ? 'all' : q.value;
     // 모바일 필터 패널은 닫아 결과가 바로 보이게
     controls.classList.remove('is-open');
     filterToggle.setAttribute('aria-expanded', 'false');
     applyAll();
+    scrollToEdit();
   }
 
   /* ============================================================
@@ -902,7 +980,7 @@
       recentThumb.innerHTML = latest.image
         ? photoHtml(latest, 'recent-box__photo') + `<span class="recent-box__mini is-fallback">${artSvg(latest)}</span>`
         : `<span class="recent-box__mini">${artSvg(latest)}</span>`;
-      recentLabel.textContent = CFG.recent.label;
+      recentLabel.textContent = CFG.recent.compactLabel;
       recentCount.hidden = false;
       recentCount.textContent = String(n);
     }
@@ -997,6 +1075,10 @@
     savedCount.textContent = String(n);
     savedBtn.setAttribute('aria-label', n ? `찜한 상품 (${n}개)` : '찜한 상품');
     savedBtn.classList.toggle('has-items', n > 0);
+    if (tabSavedCount) {
+      tabSavedCount.hidden = n === 0;
+      tabSavedCount.textContent = String(n);
+    }
   }
 
   function syncHeartButtons(id) {
@@ -1561,6 +1643,46 @@
       applyQuick(quick.dataset.quick);
       return;
     }
+    if (t.closest('#heroBtn')) {
+      goHeroDeal();
+      return;
+    }
+    if (t.closest('#stripBtn')) {
+      goStripDeal();
+      return;
+    }
+    if (t.closest('#moreBtn')) {
+      state.limit += 12;
+      renderList();
+      return;
+    }
+    const tabBtn = t.closest('.tabbar__btn');
+    if (tabBtn) {
+      const tab = tabBtn.dataset.tab;
+      if (tabbar) tabbar.querySelectorAll('.tabbar__btn').forEach((b) => b.classList.toggle('is-active', b === tabBtn));
+      if (tab === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (tab === 'deals') {
+        state.view = 'top100';
+        state.platform = 'all';
+        state.category = 'all';
+        state.discount = 'all';
+        state.query = '';
+        searchInput.value = '';
+        state.sort = 'discount';
+        state.limit = 12;
+        applyAll();
+        scrollToEdit();
+      } else if (tab === 'search') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => searchInput.focus(), 250);
+      } else if (tab === 'saved') {
+        openSaved();
+      } else if (tab === 'notice') {
+        openNotice();
+      }
+      return;
+    }
     const disclosureEl = t.closest('[data-open-disclosure]');
     if (disclosureEl) {
       openNotice();
@@ -1608,6 +1730,7 @@
       const key = chip.dataset.chip; // platform | category | discount
       if (key in state) {
         state[key] = chip.dataset.value;
+        state.limit = 12;
         applyAll();
       }
       return;
@@ -1732,6 +1855,7 @@
   searchInput.addEventListener('input', () => {
     const q = searchInput.value;
     state.query = q;
+    state.limit = 12;
     if (q.trim() && state.view === 'top100') {
       searchPrevView = 'top100';
       state.view = 'edit';
@@ -1755,12 +1879,14 @@
     },
     { passive: true }
   );
+  applySearchPlaceholder();
 
   /* ============================================================
      Init
      ============================================================ */
   fillStaticText();
   buildQuickMenu();
+  buildHeroStrip();
   buildChips(platformChips, CFG.platforms, 'platform');
   buildChips(categoryChips, CFG.categories, 'category');
   buildChips(priceChips, CFG.priceRanges, 'price');

@@ -21,7 +21,7 @@
 | `styles.css` | 디자인 시스템 (순백 `#FFFFFF` / 딥 블랙 `#111` / 딥 버건디 `#6B1D2A`, **Noto Sans KR 단일 서체**, `tabular-nums` 숫자 정렬, 모바일 2열·태블릿 3열·데스크톱 4열) |
 | `app.js` | 퀵메뉴 · 필터·정렬·검색 · 바둑판형/리스트형 · 쇼핑몰 공식 상품 사진(item.image) + 로드 실패 시 오리지널 SVG 일러스트 폴백 · 가격추이 스파크라인 · 최근 본 상품 · 찜하기 · 최근 검색어 · 알림 모달 · 제휴 딥링크 연결 · 공유(링크 복사) |
 | `data/config.js` | 브랜드 문구, 고지 문구, 플랫폼·카테고리·가격대·할인율·정렬, 퀵메뉴, 목표 500+ 상품 비중(`targetMix`), 최근 본·찜·검색·알림 설정, 제휴 연동 지점(`affiliate.providers`) |
-| `data/items.js` | 실제 제휴 상품 15개 (G마켓 · 롯데온 · 하이마트 · 뉴퍼마켓 · 오늘의집 · 5개 카테고리 · 실제 제휴 트래킹 링크 · 쇼핑몰 공식 상품 사진 URL) |
+| `data/items.js` | 실제 제휴 상품 45개 (쿠팡 11 · 토스쇼핑 19 · G마켓 · 롯데온 · 하이마트 · 뉴퍼마켓 · 오늘의집 · 5개 카테고리 · 실제 제휴 링크 · 쇼핑몰 공식 상품 사진 URL) |
 | `scripts/validate_items.py` | 제휴 CSV/JSON 피드를 `data/items.js`로 검증·변환하는 파이프라인 스크립트 |
 | `manifest.json` · `assets/icon.svg` · `assets/icon-192.png` · `assets/icon-512.png` · `assets/apple-touch-icon.png` | PWA 메타(홈 화면에 추가) 및 오리지널 앱 아이콘 |
 | `assets/fonts/` | Noto Sans KR 셀프호스팅 (`notosanskr.css` + 서브셋 woff2) |
@@ -108,7 +108,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 ### 상품 데이터 — `data/items.js`
 `window.PICKING_ITEMS` 배열을 제휴 피드 JSON으로 교체하면 그대로 동작합니다.
-- 필수 필드: `id, brand, name, spec, platform, category, originalPrice, salePrice, isAllTimeLow, isToday, collectedAt, art, tone, image, note, priceHistory`
+- 필수 필드: `id, brand, name, spec, platform, category, originalPrice, salePrice, verifiedToday, isToday, collectedAt, art, tone, image, note, affiliateUrl`
+- 허용 제휴 링크: 쿠팡 파트너스 간편링크(`https://link.coupang.com/a/…` 원문 그대로 보존) · 링크프라이스(`click.linkprice.com/click.php?…a=A100713321`, 토스쇼핑은 `m=tossshop`) · 오늘의집(`ozip.me/…`)
 - `image`: 쇼핑몰 공식 상품 사진 URL (링크프라이스 제휴 피드 `image_link` / 오늘의집 상품 페이지 `og:image`). `scripts/validate_items.py`가 https 형식과 허용 이미지 호스트를 검사합니다. 로드에 실패하면 같은 상품의 `art`·`tone` 일러스트로 자동 폴백합니다.
 - 선택 필드: `affiliateUrl` (제휴 상품 URL — 키 등록 시 딥링크 생성에 사용)
 - 할인율(`discountPct`) · 할인 금액(`saveAmount`) · 수집 시각 표시는 `app.js`가 자동 계산합니다.

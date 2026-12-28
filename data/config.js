@@ -10,12 +10,12 @@ window.PICKING_CONFIG = {
     catchphrase: "현명한 쇼핑의 기준, 역대가 셀렉션",
     catchphraseEm: "역대가 셀렉션",
     catchphraseEn: "The Art of Picking All-Time Lows",
-    updateSchedule: "실시간 확인 제휴 상품 · 2026.12.29 첫 배치",
-    searchPlaceholder: "찾으시는 상품·브랜드를 검색하세요!",
+    updateSchedule: "실시간 확인 제휴 상품 · 2026.12.29 2차 배치 (쿠팡·토스쇼핑 추가)",
+    searchPlaceholder: "피킹샵에서 검색하세요! — 상품·브랜드·쇼핑몰 (예: 쿠팡, 토스, 운동화)",
     editTitle: "오늘의 에디트",
-    editNote: "실제 제휴 상품의 오늘 확인 가격을 한곳에서 · 할인율 높은순으로 골랐습니다",
-    top100Title: "오늘의 실시간 특가 TOP 100",
-    top100Note: "오늘 확인한 실시간 제휴 상품",
+    editNote: "실제 제휴 상품의 오늘 확인 가격을 한곳에서 · 추천순으로 골랐습니다",
+    top100Title: "이 상품 놓치지 마세요!",
+    top100Note: "쿠팡·토스쇼핑 우선 · 오늘 확인한 실시간 특가",
     top100Limit: 100,
     dataBadge: "실시간 확인",
     sampleNote:
@@ -43,45 +43,47 @@ window.PICKING_CONFIG = {
   /* 플랫폼 필터 — 이름은 중립적 텍스트 라벨로만 표기(로고·도형 사용 안 함). */
   platforms: [
     { id: "all", label: "전체" },
+    { id: "coupang", label: "쿠팡" },
+    { id: "toss", label: "토스쇼핑" },
+    { id: "ohou", label: "오늘의집" },
     { id: "gmarket", label: "G마켓" },
     { id: "lotteon", label: "롯데온" },
     { id: "himart", label: "하이마트" },
     { id: "newper", label: "뉴퍼마켓" },
-    { id: "ohou", label: "오늘의집" },
   ],
 
   categories: [
     { id: "all", label: "전체" },
     { id: "food", label: "식품" },
     { id: "beauty", label: "뷰티" },
-    { id: "fashion", label: "의류" },
+    { id: "fashion", label: "의류·잡화" },
     { id: "tech", label: "가전" },
     { id: "living", label: "리빙·생활" },
   ],
 
-  /* 2행 × 5열 카테고리 아이콘 빠른 메뉴 — 클릭 시 해당 필터/뷰로 즉시 동작 */
+  /* 2행 × 5열 퀵 아이콘 그리드 — 1행: 쇼핑몰, 2행: 카테고리. 탭 한 번으로 즉시 필터링 */
   quickMenu: [
-    { id: "all", label: "전체" },
-    { id: "top100", label: "TOP 100" },
-    { id: "atl", label: "오늘 확인" },
-    { id: "food", label: "식품" },
-    { id: "beauty", label: "뷰티" },
-    { id: "fashion", label: "의류" },
-    { id: "tech", label: "가전" },
-    { id: "living", label: "리빙·생활" },
-    { id: "70", label: "70% 이상" },
-    { id: "today", label: "오늘 등록" },
+    { id: "pl-coupang", type: "platform", value: "coupang", label: "쿠팡", emoji: "🛒", color: "#E53935" },
+    { id: "pl-toss", type: "platform", value: "toss", label: "토스쇼핑", emoji: "💙", color: "#0064FF" },
+    { id: "pl-ohou", type: "platform", value: "ohou", label: "오늘의집", emoji: "🏠", color: "#35C5F0" },
+    { id: "pl-gmarket", type: "platform", value: "gmarket", label: "G마켓", emoji: "🛍️", color: "#2E7D32" },
+    { id: "pl-lotteon", type: "platform", value: "lotteon", label: "롯데온", emoji: "🏬", color: "#EF2A23" },
+    { id: "cat-food", type: "category", value: "food", label: "식품", emoji: "🍎", color: "#FB8C00" },
+    { id: "cat-living", type: "category", value: "living", label: "리빙", emoji: "🛋️", color: "#00897B" },
+    { id: "cat-tech", type: "category", value: "tech", label: "가전", emoji: "📱", color: "#1E88E5" },
+    { id: "cat-beauty", type: "category", value: "beauty", label: "뷰티", emoji: "💄", color: "#E91E63" },
+    { id: "cat-fashion", type: "category", value: "fashion", label: "의류·잡화", emoji: "👟", color: "#8E24AA" },
   ],
 
   /* 목표 500+ 상품 구성 비중 (식품 중심 + 뷰티·의류·가전·리빙·생활) */
   targetMix: {
     total: 500,
     label: "목표 500+ 상품 구성 비중",
-    note: "식품 200 · 뷰티 50 · 의류 50 · 가전 30 · 리빙·생활 170+",
+    note: "식품 200 · 뷰티 50 · 의류·잡화 50 · 가전 30 · 리빙·생활 170+",
     categories: [
       { id: "food", label: "식품", target: 200 },
       { id: "beauty", label: "뷰티", target: 50 },
-      { id: "fashion", label: "의류", target: 50 },
+      { id: "fashion", label: "의류·잡화", target: 50 },
       { id: "tech", label: "가전", target: 30 },
       { id: "living", label: "리빙·생활", target: 170 },
     ],
@@ -104,6 +106,7 @@ window.PICKING_CONFIG = {
   ],
 
   sortOptions: [
+    { id: "recommend", label: "추천순 (쿠팡·토스 우선)" },
     { id: "discount", label: "할인율 높은순" },
     { id: "priceAsc", label: "가격 낮은순" },
     { id: "saveDesc", label: "할인 금액 큰순" },
@@ -115,7 +118,7 @@ window.PICKING_CONFIG = {
     storageKey: "picking_shop_recent_ids_v1",
     max: 10,
     label: "최근 본 상품",
-    compactLabel: "최근 본",
+    compactLabel: "최근",
     emptyTitle: "아직 최근 본 상품이 없습니다",
     emptyDesc: "상품 사진이나 상품명을 누르면 여기에 자동으로 모아 드립니다.",
     clearToast: "최근 본 상품을 모두 비웠습니다",
@@ -142,7 +145,7 @@ window.PICKING_CONFIG = {
     clearAllLabel: "전체 삭제",
     emptyRecent: "최근 검색어가 없습니다",
     suggestedTitle: "추천 인기 키워드",
-    suggestedKeywords: ["올리브오일", "영양제", "생수", "선크림", "무선이어폰", "화장지"],
+    suggestedKeywords: ["쿠팡", "토스쇼핑", "생수", "닭가슴살", "크림", "화장지", "이어폰"],
     clearToast: "최근 검색어를 모두 삭제했습니다",
   },
 
