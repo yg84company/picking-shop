@@ -1250,10 +1250,7 @@
     if (!val) return;
     searchInput.value = val;
     state.query = val;
-    if (state.view === 'top100') {
-      searchPrevView = 'top100';
-      state.view = 'edit';
-    }
+    state.limit = 12;
     recordRecentQuery(val);
     closeSuggest();
     applyAll();
@@ -1856,13 +1853,6 @@
     const q = searchInput.value;
     state.query = q;
     state.limit = 12;
-    if (q.trim() && state.view === 'top100') {
-      searchPrevView = 'top100';
-      state.view = 'edit';
-    } else if (!q.trim() && searchPrevView === 'top100') {
-      state.view = 'top100';
-      searchPrevView = null;
-    }
     closeSuggest();
     applyAll();
   });
