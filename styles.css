@@ -221,6 +221,19 @@ img, svg { display: block; }
 }
 .recent-box__mini { display: block; width: 100%; height: 100%; }
 .recent-box__mini svg { width: 100%; height: 100%; }
+/* 실제 상품 사진 (item.image) — 로드 실패 시 아래 일러스트로 자동 폴백 */
+.is-failed { display: none !important; }
+.recent-box__thumb.has-photo { background: #FFFFFF; }
+.recent-box__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #FFFFFF;
+  display: block;
+}
 .recent-box__count {
   position: absolute;
   top: -3px;
@@ -703,6 +716,20 @@ img, svg { display: block; }
 .card__art { position: relative; width: 86%; height: 86%; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .card__art svg { width: 100%; height: 100%; }
 .card__media:hover .card__art { transform: scale(1.035); }
+.card__media.has-photo { background: #FFFFFF; }
+.card__media.has-photo::after { display: none; }
+.card__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #FFFFFF;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card__media:hover .card__photo { transform: scale(1.035); }
 .card__badges {
   position: absolute;
   top: 8px;
@@ -964,6 +991,19 @@ img, svg { display: block; }
 .rank-row__art { width: 88%; height: 88%; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .rank-row__art svg { width: 100%; height: 100%; }
 .rank-row__media:hover .rank-row__art { transform: scale(1.04); }
+.rank-row__media.has-photo { background: #FFFFFF; }
+.rank-row__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #FFFFFF;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rank-row__media:hover .rank-row__photo { transform: scale(1.04); }
 .rank-row__badge { position: absolute; top: 5px; left: 5px; height: 24px; padding: 0 6px; font-size: 13px; }
 .rank-row__info { grid-area: info; min-width: 0; }
 .rank-row__meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -1246,6 +1286,17 @@ img, svg { display: block; }
 }
 .modal__media-art { position: relative; z-index: 1; width: 100%; height: 100%; max-height: 500px; display: flex; }
 .modal__media-art svg { width: 100%; height: 100%; }
+.modal__media.has-photo { background: #FFFFFF; }
+.modal__media.has-photo::after { display: none; }
+.modal__photo {
+  width: 100%;
+  height: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  display: block;
+}
+.modal__media.has-photo .modal__art-fallback { display: none; }
+.modal__art-fallback { width: 100%; height: 100%; display: flex; }
 .modal__media-badges { position: absolute; z-index: 2; top: 14px; left: 14px; display: flex; gap: 5px; flex-wrap: wrap; }
 .modal__body {
   padding: 26px 30px 24px;
@@ -1486,6 +1537,7 @@ img, svg { display: block; }
 }
 .recent-item:hover .recent-item__name { color: var(--burgundy); text-decoration: underline; text-underline-offset: 3px; }
 .recent-item__thumb {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1495,6 +1547,17 @@ img, svg { display: block; }
   border: 1px solid var(--line);
   background: linear-gradient(160deg, var(--t1) 0%, var(--t2) 100%);
   overflow: hidden;
+}
+.recent-item__thumb.has-photo { background: #FFFFFF; }
+.recent-item__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #FFFFFF;
+  display: block;
 }
 .recent-item__art { width: 88%; height: 88%; }
 .recent-item__art svg { width: 100%; height: 100%; }

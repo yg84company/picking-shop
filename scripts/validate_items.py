@@ -46,11 +46,24 @@ REQUIRED_FIELDS = [
     "collectedAt",
     "art",
     "tone",
+    "image",
     "note",
     "affiliateUrl",
 ]
 
 OPTIONAL_FIELDS = ["priceHistory", "priceSource"]
+
+# 쇼핑몰 공식 상품 사진 호스트 (링크프라이스 제휴 피드 image_link · 오늘의집 og:image)
+IMAGE_HOSTS = (
+    "gdimg.gmarket.co.kr",
+    "contents.lotteon.com",
+    "kr.object.ncloudstorage.com",
+    "prs.ohousecdn.com",
+    "image.ohousecdn.com",
+    "static1.e-himart.co.kr",
+    "static2.e-himart.co.kr",
+)
+IMAGE_URL_RE = re.compile(r"^https://[^\s\"'<>]+$")
 
 # 실제 제휴 링크만 허용 (링크프라이스 / 오늘의집 큐레이터)
 AFFILIATE_PREFIXES = (
@@ -286,6 +299,7 @@ def normalize_item(raw: dict) -> dict:
         "collectedAt": ["collectedAt", "수집시각", "수집일시"],
         "art": ["art", "일러스트"],
         "tone": ["tone", "색조"],
+        "image": ["image", "imageUrl", "image_link", "상품이미지", "이미지", "사진"],
         "note": ["note", "설명", "메모"],
         "priceHistory": ["priceHistory", "가격추이", "가격이력"],
         "affiliateUrl": ["affiliateUrl", "제휴링크", "제휴URL", "link"],
@@ -307,7 +321,7 @@ def normalize_item(raw: dict) -> dict:
             out[b] = _to_bool(out[b])
     if "priceHistory" in out:
         out["priceHistory"] = _to_history(out["priceHistory"])
-    for s in ("id", "brand", "name", "spec", "platform", "category", "collectedAt", "art", "tone", "note"):
+    for s in ("id", "brand", "name", "spec", "platform", "category", "collectedAt", "art", "tone", "image", "note"):
         if s in out and out[s] is not None:
             out[s] = str(out[s]).strip()
     if "platform" in out:
@@ -355,6 +369,7 @@ def validate(items: list, cfg: dict, strict_mix: bool = False):
 
     seen = {}
     seen_aff = {}
+    seen_img = {}
     cat_counts = {}
     recalculated = {}
 
@@ -417,6 +432,22 @@ def validate(items: list, cfg: dict, strict_mix: bool = False):
             elif any(not isinstance(x, (int, float)) or x <= 0 for x in hist):
                 errors.append(f"[{label}] priceHistory 에 유효하지 않은 값이 있습니다.")
 
+        # 상품 사진 URL (쇼핑몰 공식 이미지 호스트만 허용)
+        img = it.get("image") or ""
+        if img:
+            if not IMAGE_URL_RE.match(str(img)):
+                errors.append(f"[{label}] image 가 https URL 형식이 아닙니다: {str(img)[:80]}")
+            else:
+                from urllib.parse import urlparse
+
+                host = (urlparse(str(img)).hostname or "").lower()
+                if not any(host == h or host.endswith("." + h) for h in IMAGE_HOSTS):
+                    errors.append(f"[{label}] image 허용되지 않은 이미지 호스트: {host}")
+        if img:
+            if img in seen_img:
+                errors.append(f"[{label}] 중복 image (index {seen_img[img]} & {i})")
+            seen_img[img] = i
+
         # 실제 제휴 트래킹 링크 검증
         au = it.get("affiliateUrl") or ""
         if au:
@@ -457,6 +488,43 @@ def validate(items: list, cfg: dict, strict_mix: bool = False):
         "categoryCounts": cat_counts,
         "recalculated": recalculated,
     }
+
+
+def check_images_http(items: list, timeout: float = 12.0):
+    """--check-images: 각 상품 image URL을 실제로 요청해 200·이미지 응답인지 확인한다.
+    일부 호스트(롯데하이마트 static*.e-himart.co.kr)는 데이터센터 IP를 403으로 막으므로,
+    403·타임아웃은 오류가 아니라 경고로 보고한다."""
+    from urllib import request as _req
+    from urllib.error import HTTPError, URLError
+
+    warnings: list[str] = []
+    ok = 0
+    ua = (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+    )
+    for it in items:
+        url = it.get("image") or ""
+        label = it.get("id") or "?"
+        if not url:
+            continue
+        try:
+            req = _req.Request(url, headers={"User-Agent": ua})
+            with _req.urlopen(req, timeout=timeout) as res:
+                ctype = (res.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                if res.status == 200 and ctype.startswith("image/"):
+                    ok += 1
+                else:
+                    warnings.append(f"[{label}] image 응답 확인 필요: HTTP {res.status} {ctype or 'unknown'}")
+        except HTTPError as e:
+            if e.code in (403, 429):
+                warnings.append(f"[{label}] image HTTP {e.code} (데이터센터 IP 차단 가능성 — 브라우저 로드 확인 필요)")
+            else:
+                warnings.append(f"[{label}] image HTTP {e.code}")
+        except (URLError, TimeoutError, OSError) as e:
+            warnings.append(f"[{label}] image 요청 실패: {e}")
+    print(f"[이미지 HTTP 확인] 200 OK {ok}/{len(items)}건")
+    return warnings
 
 
 def build_mix_report(items: list, cfg: dict):
@@ -550,6 +618,7 @@ def main(argv=None):
     ap.add_argument("--strict-mix", action="store_true", help="카테고리 목표 비중 미달 시 실패 처리")
     ap.add_argument("--json", action="store_true", help="결과를 JSON으로 출력")
     ap.add_argument("--show-recalc", action="store_true", help="할인율 재계산 예시 출력")
+    ap.add_argument("--check-images", action="store_true", help="상품 사진 URL을 실제로 요청해 응답 확인(느림)")
     args = ap.parse_args(argv)
 
     cfg = load_config()
@@ -578,6 +647,8 @@ def main(argv=None):
         errors, warnings, stats = validate(items, cfg, args.strict_mix)
 
     mix_report = build_mix_report(items, cfg)
+    if args.check_images:
+        warnings.extend(check_images_http(items))
     mix_deficits = [r for r in mix_report if r["deficit"] > 0]
     if mix_deficits:
         warnings.append(

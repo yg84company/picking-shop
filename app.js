@@ -10,7 +10,7 @@
    - 찜하기(하트 + 보관함 드로어 · localStorage)
    - 최근 검색어(최대 8개) + 추천 인기 키워드 드롭다운
    - 매일 역대가 TOP 10 알림 받기 모달
-   - 오리지널 SVG 일러스트 (외부 이미지 0건)
+   - 상품 사진: 쇼핑몰 공식 상품 이미지 URL(item.image) — 로드 실패 시 오리지널 SVG 일러스트로 자동 폴백
    ============================================================ */
 (function () {
   'use strict';
@@ -262,6 +262,12 @@
   function artSvg(item) {
     const body = ART[item.art] || ART.box;
     return `<svg viewBox="0 0 400 500" aria-hidden="true" focusable="false">${FLOOR}${SHADOW}${body}</svg>`;
+  }
+
+  /* 쇼핑몰 공식 상품 사진 <img>. 로드 실패 시 is-failed 로 숨겨 아래 일러스트가 그대로 보인다. */
+  function photoHtml(item, cls) {
+    if (!item.image) return '';
+    return `<img class="${cls}" src="${esc(item.image)}" alt="${esc(item.brand)} ${esc(item.name)} 상품 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('is-failed');if(this.closest('.has-photo'))this.closest('.has-photo').classList.remove('has-photo')">`;
   }
 
   /* ============================================================
@@ -599,7 +605,7 @@
     return `
       <article class="card" data-item="${esc(it.id)}">
         <div class="card__thumb">
-          <button type="button" class="card__media tone--${esc(it.tone)}" data-affiliate="${esc(it.id)}"
+          <button type="button" class="card__media tone--${esc(it.tone)}${it.image ? ' has-photo' : ''}" data-affiliate="${esc(it.id)}"
             aria-label="${esc(it.brand)} ${esc(it.name)} — ${esc(it.platformLabel)} 제휴 링크로 바로 이동">
             <span class="card__badges">
               ${showRank ? `<span class="rank-badge">${pad2(idx + 1)}</span>` : ''}
@@ -607,6 +613,7 @@
               ${it.verifiedToday ? '<span class="badge badge--low">오늘 확인</span>' : ''}
             </span>
             <span class="card__art">${artSvg(it)}</span>
+            ${photoHtml(it, 'card__photo')}
             <span class="card__go" aria-hidden="true">상품 보러 가기 →</span>
           </button>
           ${heartBtnHtml(it)}
@@ -642,9 +649,10 @@
             : ''
         }
         <div class="rank-row__thumb">
-          <button type="button" class="rank-row__media tone--${esc(it.tone)}" data-affiliate="${esc(it.id)}"
+          <button type="button" class="rank-row__media tone--${esc(it.tone)}${it.image ? ' has-photo' : ''}" data-affiliate="${esc(it.id)}"
             aria-label="${esc(it.brand)} ${esc(it.name)} — ${esc(it.platformLabel)} 제휴 링크로 바로 이동">
             <span class="rank-row__art">${artSvg(it)}</span>
+            ${photoHtml(it, 'rank-row__photo')}
             <span class="badge badge--discount rank-row__badge">-${it.discountPct}%</span>
           </button>
           ${heartBtnHtml(it)}
@@ -890,8 +898,10 @@
     } else {
       const latest = byId.get(recentIds[0]);
       recentBtn.classList.add('has-items');
-      recentThumb.className = `recent-box__thumb tone--${latest.tone}`;
-      recentThumb.innerHTML = `<span class="recent-box__mini">${artSvg(latest)}</span>`;
+      recentThumb.className = `recent-box__thumb tone--${latest.tone}${latest.image ? ' has-photo' : ''}`;
+      recentThumb.innerHTML = latest.image
+        ? photoHtml(latest, 'recent-box__photo') + `<span class="recent-box__mini is-fallback">${artSvg(latest)}</span>`
+        : `<span class="recent-box__mini">${artSvg(latest)}</span>`;
       recentLabel.textContent = CFG.recent.label;
       recentCount.hidden = false;
       recentCount.textContent = String(n);
@@ -918,7 +928,7 @@
         return `
         <button type="button" class="recent-item" data-affiliate="${esc(it.id)}"
           aria-label="${esc(it.brand)} ${esc(it.name)} — ${esc(it.platformLabel)} 제휴 링크로 바로 이동">
-          <span class="recent-item__thumb tone--${esc(it.tone)}"><span class="recent-item__art">${artSvg(it)}</span></span>
+          <span class="recent-item__thumb tone--${esc(it.tone)}${it.image ? ' has-photo' : ''}"><span class="recent-item__art">${artSvg(it)}</span>${photoHtml(it, 'recent-item__photo')}</span>
           <span class="recent-item__info">
             <span class="recent-item__meta">
               <span class="platform-tag">${esc(it.platformLabel)}</span>
@@ -1044,7 +1054,7 @@
         <div class="saved-item" data-item="${esc(it.id)}">
           <button type="button" class="saved-item__link" data-affiliate="${esc(it.id)}"
             aria-label="${esc(it.brand)} ${esc(it.name)} — ${esc(it.platformLabel)} 제휴 링크로 바로 이동">
-            <span class="recent-item__thumb tone--${esc(it.tone)}"><span class="recent-item__art">${artSvg(it)}</span></span>
+            <span class="recent-item__thumb tone--${esc(it.tone)}${it.image ? ' has-photo' : ''}"><span class="recent-item__art">${artSvg(it)}</span>${photoHtml(it, 'recent-item__photo')}</span>
             <span class="recent-item__info">
               <span class="recent-item__meta">
                 <span class="platform-tag">${esc(it.platformLabel)}</span>
@@ -1267,8 +1277,8 @@
   }
 
   function renderTrend(it) {
-    trendMedia.className = `modal__media tone--${it.tone}`;
-    trendArt.innerHTML = artSvg(it);
+    trendMedia.className = `modal__media tone--${it.tone}${it.image ? ' has-photo' : ''}`;
+    trendArt.innerHTML = it.image ? photoHtml(it, 'modal__photo') + `<span class="modal__art-fallback">${artSvg(it)}</span>` : artSvg(it);
     trendBadges.innerHTML = `
       <span class="badge badge--discount">-${it.discountPct}%</span>
       ${it.verifiedToday ? '<span class="badge badge--low">오늘 확인</span>' : ''}`;
