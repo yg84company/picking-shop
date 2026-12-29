@@ -1,7 +1,7 @@
 # PICKING SHOP · 피킹샵 — v5 라이브 (총 300개 상품)
 
 > **현명한 쇼핑의 기준, 역대가 셀렉션** — *The Art of Picking All-Time Lows*
-> 멀티 플랫폼 통합 가격 큐레이션 편집숍 · 정적 사이트(GitHub Pages) 라이브 배포판
+> 멀티 플랫폼 통합 가격 큐레이션 편집숍 · 정적 사이트(Cloudflare Pages) 라이브 배포판 — 메인 도메인 **`https://pickingshop.com`**
 
 피킹샵은 쿠팡·토스쇼핑·네이버·29CM·무신사·올리브영·SSG·이마트몰·G마켓·해외직구를 매일 살피며,
 역대 가장 낮은 가격만 선별하는 멀티 플랫폼 가격 큐레이션 편집숍입니다.
@@ -128,15 +128,15 @@ python3 -m http.server 8765 --bind 127.0.0.1
    Source `Deploy from a branch` · Branch `main` · Folder `/ (root)`를 선택합니다.
 3. 잠시 후 `https://<계정>.github.io/<저장소>/` 주소로 서빙됩니다.
 
-### 사용자 도메인 연결 (예: `pickingshop.kr`)
-1. 저장소 루트에 `CNAME` 파일을 만들고 도메인 한 줄만 적습니다.
-   ```
-   pickingshop.kr
-   ```
-2. 도메인 DNS에서 `A` 레코드(또는 `CNAME`)를 GitHub Pages에 연결합니다.
-3. GitHub **Settings → Pages → Custom domain**에 `pickingshop.kr`을 입력하고
-   HTTPS(Enforce HTTPS)를 켜면 즉시 깔끔한 주소로 전환됩니다.
-   (페이지 본문·title·meta·footer에는 계정명·타 서비스 흔적이 전혀 없습니다.)
+### 메인 도메인 — `https://pickingshop.com` (Cloudflare Pages + Cloudflare DNS, 2026-12-29 연결)
+- **호스팅**: Cloudflare Pages 프로젝트 `picking-shop` (Git 연동 · `main` 푸시 시 자동 배포 · 무료 플랜)
+- **도메인**: 가비아 `okdolchicken` 계정 등록 (`pickingshop.com`, 2026-12-29 ~ 2027-12-29)
+- **네임서버**: `kara.ns.cloudflare.com` · `luke.ns.cloudflare.com` (Cloudflare zone `pickingshop.com`, Free 플랜)
+- **DNS**: `pickingshop.com` CNAME → `picking-shop.pages.dev` (Proxied) · `www.pickingshop.com` CNAME → `picking-shop.pages.dev` (Proxied)
+- **www 처리**: Redirect Rule `www.pickingshop.com → pickingshop.com (301)` (경로·쿼리 보존)
+- **백업 주소**: `https://picking-shop.pages.dev/` 그대로 유지
+- `index.html`의 `canonical`·`og:url`·`og:image`·`twitter:image`, `robots.txt`, `sitemap.xml` 모두 `https://pickingshop.com` 기준입니다.
+- 페이지 본문·title·meta·footer에는 계정명·타 서비스 흔적이 전혀 없습니다.
 
 ---
 

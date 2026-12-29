@@ -1707,7 +1707,7 @@
       return `<svg ${A}>
         <rect x="2" y="6" width="236" height="58" rx="16" fill="#F1F4F9" stroke="#D9DEE7"/>
         <rect x="12" y="17" width="150" height="36" rx="18" fill="#FFFFFF" stroke="#D9DEE7"/>
-        <text x="26" y="40" font-size="11.5" fill="#555555">picking-shop.pages.dev</text>
+        <text x="26" y="40" font-size="11.5" fill="#555555">pickingshop.com</text>
         <circle cx="186" cy="35" r="19" fill="#E3EEFF" stroke="#0064FF" stroke-width="2.4"/>
         <circle cx="186" cy="27" r="2.2" fill="#0064FF"/><circle cx="186" cy="35" r="2.2" fill="#0064FF"/><circle cx="186" cy="43" r="2.2" fill="#0064FF"/>
         <rect x="210" y="18" width="24" height="34" rx="9" fill="#FFF3C4" stroke="#F2A600" stroke-width="1.8"/>
