@@ -2447,6 +2447,54 @@
   applySearchPlaceholder();
 
   /* ============================================================
+     오늘 방문자 카운터 (/api/visit · Cloudflare Pages Function + 전용 KV PICKING_VISITS)
+     - 브라우저당 하루(KST) 1회만 POST로 +1 (localStorage `picking_shop_visit_day_v1`)
+     - 같은 날 재방문은 GET으로 현재 수만 표시 · 로딩 중/실패 시에는 조용히 숨김
+     ============================================================ */
+  function initVisitCounter() {
+    const badge = $('visitBadge');
+    const countEl = $('visitCount');
+    if (!badge || !countEl) return;
+
+    let day = '';
+    try {
+      day = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    } catch (e) {
+      return;
+    }
+    const KEY = 'picking_shop_visit_day_v1';
+    let countedToday = false;
+    try {
+      countedToday = localStorage.getItem(KEY) === day;
+    } catch (e) {
+      countedToday = false;
+    }
+
+    fetch('/api/visit', {
+      method: countedToday ? 'GET' : 'POST',
+      cache: 'no-store',
+      keepalive: true,
+      headers: { Accept: 'application/json' },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || data.ok !== true || typeof data.today !== 'number') return;
+        countEl.textContent = String(data.today);
+        badge.hidden = false;
+        if (!countedToday) {
+          try {
+            localStorage.setItem(KEY, String(data.date || day));
+          } catch (e) {
+            /* 저장 불가 환경(사생활 보호 모드 등)이면 다음 방문에 다시 +1 */
+          }
+        }
+      })
+      .catch(() => {
+        /* 실패 시 배지는 숨긴 채 유지 */
+      });
+  }
+
+  /* ============================================================
      Init
      ============================================================ */
   fillStaticText();
@@ -2471,5 +2519,6 @@
   renderSuggestedKeywords();
   renderNotifyChannels();
   initInfiniteScroll();
+  initVisitCounter();
   applyAll();
 })();

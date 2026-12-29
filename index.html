@@ -156,7 +156,10 @@
         <!-- 정렬 바 + 보기 전환 -->
         <div class="toolbar">
           <div class="toolbar__left">
-            <p class="result-count" id="resultCount" aria-live="polite">오늘 확인 <b>15</b>개 상품 · 할인율 높은순</p>
+            <div class="result-line">
+              <p class="result-count" id="resultCount" aria-live="polite">오늘 확인 <b>15</b>개 상품 · 할인율 높은순</p>
+              <span class="visit-badge" id="visitBadge" role="status" hidden>오늘 방문 <b id="visitCount">0</b>명</span>
+            </div>
             <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterBody">
               <span class="filter-toggle__strong">필터</span>
               <span class="filter-toggle__summary" id="filterSummary">전체 플랫폼 · 전체 카테고리</span>
