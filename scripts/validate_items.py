@@ -72,6 +72,7 @@ AFFILIATE_PREFIXES = (
     "https://click.linkprice.com/click.php?",
     "https://ozip.me/",
     "https://link.coupang.com/a/",
+    "https://link.ohou.se/@ohouse/affiliate?",
 )
 FORBIDDEN_WORDS = ("okdol", "richsaju", "옥돌", "리치사주")
 
@@ -458,6 +459,8 @@ def validate(items: list, cfg: dict, strict_mix: bool = False):
                 errors.append(f"[{label}] affiliateUrl 이 허용된 제휴 링크 형식이 아닙니다: {au[:60]}")
             if "click.linkprice.com" in str(au) and "a=A100713321" not in str(au):
                 errors.append(f"[{label}] 링크프라이스 링크에 계정 코드(a=A100713321)가 없습니다.")
+            if "link.ohou.se/@ohouse/affiliate" in str(au) and "ad_group=23311886" not in str(au):
+                errors.append(f"[{label}] 오늘의집 큐레이터 링크에 회원번호(ad_group=23311886)가 없습니다.")
             if "click.linkprice.com" in str(au) and "m=tossshop" in str(au) and "tu=https%3A%2F%2Ftoss.shopping%2Ft%2F" not in str(au):
                 errors.append(f"[{label}] 토스쇼핑 딥링크의 상품 URL(tu=)이 올바르지 않습니다.")
             if str(au).startswith("https://link.coupang.com/a/") and not re.match(r"^https://link\.coupang\.com/a/[A-Za-z0-9]+$", str(au)):
