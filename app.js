@@ -880,7 +880,7 @@
      ============================================================ */
   const SORTERS = {
     recommend: (a, b) => {
-      const rank = (it) => (it.platform === 'coupang' ? 0 : it.platform === 'toss' ? 1 : 2);
+      const rank = (it) => (it.platform === 'toss' ? 0 : it.platform === 'coupang' ? 1 : 2);
       return rank(a) - rank(b) || b.discountPct - a.discountPct || b.saveAmount - a.saveAmount || a.order - b.order;
     },
     discount: (a, b) =>
