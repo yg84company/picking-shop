@@ -16247,7 +16247,7 @@ window.PICKING_ITEMS = [
     tone: "sand",
     image: "https://shopping.toss.im/live/temp/2026-09-23/899de9fa-9ce1-4b24-9c77-477d22436a25.jpeg",
     note: "토스쇼핑 선착순 특가 (12월 31일 0시 오픈 · 한정수량) · 정가 대비 50% 할인 · 무료배송 · 토스회원 할인 적용 기준가 · 2026-12-31 14시 확인",
-    selectionBasis: "토스쇼핑 선착순 특가 — 투데모아 12월 31일 집계 (할인율 51%)",
+    selectionBasis: "토스쇼핑 선착순 특가 — 투데모아 12월 31일 집계 (할인율 50%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2674465701"
   },
   {
@@ -16267,7 +16267,7 @@ window.PICKING_ITEMS = [
     tone: "noir",
     image: "https://shopping.toss.im/live/temp/2025-12-17/9c353492-c0ac-4cd8-bb9d-991e11874bf7.jpeg",
     note: "토스쇼핑 선착순 특가 (12월 31일 0시 오픈 · 한정수량) · 정가 대비 50% 할인 · 무료배송 · 토스회원 할인 적용 기준가 · 2026-12-31 14시 확인",
-    selectionBasis: "토스쇼핑 선착순 특가 — 투데모아 12월 31일 집계 (할인율 51%)",
+    selectionBasis: "토스쇼핑 선착순 특가 — 투데모아 12월 31일 집계 (할인율 50%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2712627277"
   },
   {
