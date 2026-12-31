@@ -10,7 +10,7 @@ window.PICKING_CONFIG = {
     catchphrase: "현명한 쇼핑의 기준, 역대가 셀렉션",
     catchphraseEm: "역대가 셀렉션",
     catchphraseEn: "The Art of Picking All-Time Lows",
-    updateSchedule: "실시간 확인 제휴 상품 · 2026.12.31 10차 배치 · 총 820개 (토스쇼핑 528 · 오늘의집 67 · 쿠팡 23 · G마켓 83 · 롯데온 28 · 뉴퍼마켓 88 · 하이마트 3)",
+    updateSchedule: "실시간 확인 제휴 상품 · 2026.12.31 11차 배치 · 총 858개 (토스쇼핑 554 · 오늘의집 70 · 쿠팡 23 · G마켓 85 · 롯데온 28 · 뉴퍼마켓 92 · 하이마트 6)",
     searchPlaceholder: "피킹샵에서 검색하세요! — 상품·브랜드·쇼핑몰 (예: 쿠팡, 토스, 운동화)",
     editTitle: "오늘의 에디트",
     editNote: "실제 제휴 상품의 오늘 확인 가격을 한곳에서 · 추천순으로 골랐습니다",
