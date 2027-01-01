@@ -655,7 +655,10 @@
     clicked.forEach((id) => {
       if (picked.length < topN) picked.push(byId.get(id));
     });
-    const ranked = [...items].sort((a, b) => b.discountPct - a.discountPct || b.saveAmount - a.saveAmount || a.order - b.order);
+    // 빈 자리 채움 = 할인율 상위(인기) — 단 추천순과 같은 몰 우선순위를 먼저 적용해 롯데온·쿠팡은 뒤로
+    const ranked = [...items].sort(
+      (a, b) => recommendRank(a) - recommendRank(b) || b.discountPct - a.discountPct || b.saveAmount - a.saveAmount || a.order - b.order
+    );
     for (const it of ranked) {
       if (picked.length >= topN) break;
       if (!picked.includes(it)) picked.push(it);
@@ -878,10 +881,15 @@
   /* ============================================================
      Filtering / sorting
      ============================================================ */
+  /* 추천순 몰 우선순위 (2027-01-01 v19)
+     · 0 토스쇼핑 → 1 자동 가격·품절 확인이 되는 몰(G마켓·오늘의집·뉴퍼마켓·하이마트)
+     · 2 쿠팡 · 3 롯데온 — 가격·품절 자동 확인이 안 되는 몰은 묶음째 목록 하단으로 내린다.
+       (쿠팡이 롯데온보다 먼저, 각 묶음 안은 기존처럼 할인율→할인액→수집순서 순서 유지) */
+  const UNVERIFIED_MALL_RANK = { coupang: 2, lotteon: 3 };
+  const recommendRank = (it) => (it.platform === 'toss' ? 0 : UNVERIFIED_MALL_RANK[it.platform] || 1);
   const SORTERS = {
     recommend: (a, b) => {
-      const rank = (it) => (it.platform === 'toss' ? 0 : it.platform === 'coupang' ? 1 : 2);
-      return rank(a) - rank(b) || b.discountPct - a.discountPct || b.saveAmount - a.saveAmount || a.order - b.order;
+      return recommendRank(a) - recommendRank(b) || b.discountPct - a.discountPct || b.saveAmount - a.saveAmount || a.order - b.order;
     },
     discount: (a, b) =>
       b.discountPct - a.discountPct ||
