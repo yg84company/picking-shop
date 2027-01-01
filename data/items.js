@@ -1,5 +1,5 @@
 /* ============================================================
-   PICKING SHOP · 피킹샵 — 상품 데이터 (items.js) · 2027-01-01 10시 업데이트 (12차 배치 · 신규 141개 · 제거 3개 · 총 996개)
+   PICKING SHOP · 피킹샵 — 상품 데이터 (items.js) · 2027-01-01 14시 긴급 재점검 (13차 배치 · 신규 43개 · 총 1039개)
    ※ 실제 상품 페이지·제휴 프로그램에서 확인한 상품만 수록했습니다.
    ※ 상품명·판매가·정가·할인율은 확인 시점 기준이며, 쇼핑몰 사정(쿠폰·타임딜·재고)에 따라 달라질 수 있습니다.
    ※ affiliateUrl: 쿠팡 파트너스 간편링크(원문 그대로) / 링크프라이스(계정 A100713321) 딥링크 / 오늘의집 큐레이터(회원번호 23311886).
@@ -28,6 +28,12 @@
       가격 재확인·갱신: G마켓 62건 · 오늘의집 2건 · 하이마트 2건(PS5 프로모션 종료 88,900원 · LG 공기청정기 309,000원). 뉴퍼마켓 92개·하이마트 4개는 변동 없음.
       신규: 토스쇼핑 134개(애드리띵·투데모아·랭킹박스·샵100 2027-01-01 10시 공개 집계 · toss.shopping 상품 페이지에서 판매 여부·이미지 확인) · 뉴퍼마켓 7개(TODAY BEST).
       롯데온 28개는 상품 페이지 403 차단으로 가격 미확인(링크 302 정상) · 토스 688개 가격 미노출 · 쿠팡 23개 403 봇 차단.
+   ※ 13차 배치(2027-01-01 14시 긴급 재점검 · 신규 43개 · 총 1039개): 오전 12차 배치에서 신규 0건이던 G마켓·오늘의집·하이마트를
+      링크프라이스 인기상품 피드(popularProducts API · 전체 474개)에서 다시 뽑아 실제 상품 페이지에서 판매가·정가·재고를 직접 확인했습니다.
+      신규: G마켓 17개(web_fetch 상품 페이지 확인 · 기존가=정가, 쿠폰가=판매가) · 오늘의집 17개(store.ohou.se 판매가·정가 확인, 판매중지 6개 제외) ·
+      하이마트 9개(e-himart 페이지 총 합계금액·정상가 확인). 세 몰 모두 링크프라이스 실제 제휴 링크(계정 A100713321) · 오늘의집은 큐레이터 링크(회원번호 23311886).
+      제외: G마켓 SOLD OUT 1개(4655124012) · 할인 없는 0% 상품 2개(4879009951·4464361310) · 오늘의집 판매중지 6개(2735026·107338·3442316·3252639·3731174·1583552) · 기존 중복.
+      롯데온 28개: curl 403(Incapsula) · web_fetch 403 · 브라우저 400 Bad Request · Playwright 403으로 가격 미확인(제휴 링크 302 정상). 링크프라이스 인기상품 피드에 4개가 동일 가격으로 확인되어 변경 없음.
    ※ image: 쇼핑몰 공식 상품 사진 URL (쿠팡 CDN / 토스쇼핑 CDN / 오늘의집 CDN).
    ※ art / tone: 이미지 로드 실패 시 폴백으로 쓰는 오리지널 SVG 일러스트 종류와 색조.
    ============================================================ */
@@ -812,6 +818,7 @@ window.PICKING_ITEMS = [
     note: "뉴퍼마켓 페이지 확인가. 25% 즉시할인(10,000원) 적용.",
     affiliateUrl: "https://click.linkprice.com/click.php?m=newper&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.newpermarket.com%2FshopProduct%2F30058004"
   },
+
   {
     id: "logitech-mx-master-3s",
     brand: "로지텍",
@@ -2591,6 +2598,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매·인기순 — 랭킹박스 토스쇼핑 전체 베스트 랭킹 94위 (12월 29일)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2802428367"
   },
+
   {
     id: "gmarket-4586924865",
     brand: "내가아는 모든핏",
@@ -2611,6 +2619,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 1위 · 판매량 469건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4586924865"
   },
+
   {
     id: "gmarket-1893344509",
     brand: "국내산",
@@ -2631,6 +2640,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 6위 · 판매량 270건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D1893344509"
   },
+
   {
     id: "gmarket-3267983596",
     brand: "삼립호빵",
@@ -2651,6 +2661,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 10위 · 판매량 135건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3267983596"
   },
+
   {
     id: "gmarket-4930630873",
     brand: "쫄깃",
@@ -2671,6 +2682,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 13위 · 판매량 124건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4930630873"
   },
+
   {
     id: "gmarket-3094789285",
     brand: "시그니앙75",
@@ -2712,6 +2724,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 19위 · 판매량 108건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4796130679"
   },
+
   {
     id: "gmarket-2707100504",
     brand: "따봉프레시",
@@ -2753,6 +2766,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 74위 · 판매량 58건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=lotteon&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.lotteon.com%2Fp%2Fproduct%2FLO2845098011"
   },
+
   {
     id: "gmarket-4823233229",
     brand: "하리보",
@@ -2773,6 +2787,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 82위 · 판매량 56건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4823233229"
   },
+
   {
     id: "gmarket-160930616",
     brand: "찹쌀떡",
@@ -2793,6 +2808,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 83위 · 판매량 56건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D160930616"
   },
+
   {
     id: "gmarket-4095339131",
     brand: "파파네정육점",
@@ -2813,6 +2829,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 99위 · 판매량 50건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4095339131"
   },
+
   {
     id: "gmarket-2892058076",
     brand: "어사명품",
@@ -2833,6 +2850,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 106위 · 판매량 49건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D2892058076"
   },
+
   {
     id: "gmarket-4622629757",
     brand: "피치업",
@@ -2874,6 +2892,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 115위 · 판매량 47건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=lotteon&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.lotteon.com%2Fp%2Fproduct%2FLO2581920991"
   },
+
   {
     id: "gmarket-2240753013",
     brand: "제주농협",
@@ -2915,6 +2934,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 119위 · 판매량 37건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=lotteon&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.lotteon.com%2Fp%2Fproduct%2FLO2460590239"
   },
+
   {
     id: "gmarket-4947524550",
     brand: "제주",
@@ -2935,6 +2955,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 120위 · 판매량 37건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4947524550"
   },
+
   {
     id: "gmarket-4521887244",
     brand: "국내산",
@@ -2976,6 +2997,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 122위 · 판매량 37건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4816853673"
   },
+
   {
     id: "gmarket-1798110680",
     brand: "한상궁",
@@ -3017,6 +3039,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 124위 · 판매량 35건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=lotteon&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.lotteon.com%2Fp%2Fproduct%2FLO2793239161"
   },
+
   {
     id: "gmarket-3717877195",
     brand: "시그니앙",
@@ -3058,6 +3081,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 127위 · 판매량 32건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3481297434"
   },
+
   {
     id: "gmarket-4753671447",
     brand: "경북",
@@ -3078,6 +3102,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 129위 · 판매량 28건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4753671447"
   },
+
   {
     id: "gmarket-1510637585",
     brand: "스파클생수",
@@ -3098,6 +3123,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 130위 · 판매량 27건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D1510637585"
   },
+
   {
     id: "gmarket-4250354536",
     brand: "땅콩",
@@ -3118,6 +3144,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 131위 · 판매량 27건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4250354536"
   },
+
   {
     id: "gmarket-4868537353",
     brand: "쌀곳간",
@@ -3138,6 +3165,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 132위 · 판매량 26건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4868537353"
   },
+
   {
     id: "gmarket-3912444095",
     brand: "명장",
@@ -3158,6 +3186,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 133위 · 판매량 26건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3912444095"
   },
+
   {
     id: "gmarket-4622988764",
     brand: "통영",
@@ -3178,6 +3207,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 135위 · 판매량 25건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4622988764"
   },
+
   {
     id: "gmarket-2650388483",
     brand: "KF-94",
@@ -3198,6 +3228,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 136위 · 판매량 25건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D2650388483"
   },
+
   {
     id: "gmarket-4924227884",
     brand: "에디션",
@@ -3218,6 +3249,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 138위 · 판매량 23건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4924227884"
   },
+
   {
     id: "gmarket-4146227522",
     brand: "덕이네",
@@ -3259,6 +3291,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 140위 · 판매량 21건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=lotteon&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.lotteon.com%2Fp%2Fproduct%2FLO2459908171"
   },
+
   {
     id: "gmarket-3094794519",
     brand: "시그니앙",
@@ -3300,6 +3333,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 144위 · 판매량 18건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4913290888"
   },
+
   {
     id: "gmarket-1867772238",
     brand: "더빅토리아",
@@ -8444,6 +8478,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "오늘의딜(포텐터짐) 특가 — 12월 29일 오늘의딜 페이지 오늘만 22% 상품",
     affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_4199775&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F4199775&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F4199775"
   },
+
   {
     id: "ohou-3776667",
     brand: "삼성전자",
@@ -8737,6 +8772,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "오늘의딜(포텐터짐) 특가 — 12월 29일 오늘의딜 페이지 오늘만 29% 상품",
     affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_660028&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F660028&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F660028"
   },
+
   {
     id: "ohou-4302844",
     brand: "다우닝",
@@ -12012,6 +12048,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매·인기순 — 랭킹박스 토스쇼핑 유니섹스/남녀공용 패션 베스트 14위 (12월 29일)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2127502325"
   },
+
   {
     id: "gmarket-3520078509",
     brand: "삼양",
@@ -12031,6 +12068,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 1위 · 판매 1580건) · 할인율 30% · G마켓 · 2027-01-01 10시 상품 구성 변경 확인(나가사끼짬뽕 20개입)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3520078509"
   },
+
   {
     id: "gmarket-4938095930",
     brand: "오리온",
@@ -12050,6 +12088,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 11위 · 판매 159건) · 2027-01-01 10시 실제 판매가 14,900원 · 정가 22,900원(35% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4938095930"
   },
+
   {
     id: "gmarket-4774272099",
     brand: "조정숙농가",
@@ -12069,6 +12108,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 47위 · 판매 84건) · G마켓 · 2027-01-01 10시 실제 판매가 9,680원 · 정가 11,000원(12% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4774272099"
   },
+
   {
     id: "gmarket-4723615731",
     brand: "용가리치킨",
@@ -12088,6 +12128,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 65위 · 판매 74건) · G마켓 · 2027-01-01 10시 실제 판매가 19,320원 · 정가 23,900원(19% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4723615731"
   },
+
   {
     id: "gmarket-4765601611",
     brand: "농협한돈",
@@ -12107,6 +12148,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 124위 · 판매 34건) · G마켓 · 2027-01-01 10시 실제 판매가 21,040원 · 정가 23,900원(12% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4765601611"
   },
+
   {
     id: "gmarket-4901909647",
     brand: "한돈",
@@ -12126,6 +12168,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 127위 · 판매 32건) · G마켓 · 2027-01-01 10시 실제 판매가 16,440원 · 정가 19,100원(14% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4901909647"
   },
+
   {
     id: "gmarket-4609130046",
     brand: "자연치즈",
@@ -12145,6 +12188,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 128위 · 판매 32건) · G마켓 · 2027-01-01 10시 실제 판매가 13,200원 · 정가 15,000원(12% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4609130046"
   },
+
   {
     id: "gmarket-3795972703",
     brand: "동원",
@@ -12164,6 +12208,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 129위 · 판매 31건) · G마켓 · 2027-01-01 10시 실제 판매가 18,240원 · 정가 25,570원(29% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3795972703"
   },
+
   {
     id: "gmarket-4885590615",
     brand: "제주감귤",
@@ -12183,6 +12228,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 130위 · 판매 31건) · G마켓 · 2027-01-01 10시 실제 판매가 12,320원 · 정가 13,380원(8% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4885590615"
   },
+
   {
     id: "gmarket-628809631",
     brand: "감귤나라",
@@ -12242,6 +12288,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 133위 · 판매 30건) · G마켓 · 2026-12-31 03시 실제 판매가 17,790원 · 정가 23,400원(24% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4872565383"
   },
+
   {
     id: "gmarket-4270286268",
     brand: "알참참",
@@ -12261,6 +12308,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 139위 · 판매 28건) · G마켓 · 2027-01-01 10시 실제 판매가 21,480원 · 정가 24,400원(12% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4270286268"
   },
+
   {
     id: "gmarket-3242140960",
     brand: "켈로그",
@@ -12280,6 +12328,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 146위 · 판매 24건) · G마켓 · 2027-01-01 10시 실제 판매가 18,680원 · 정가 22,500원(17% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3242140960"
   },
+
   {
     id: "gmarket-4432543461",
     brand: "본가명인",
@@ -12359,6 +12408,7 @@ window.PICKING_ITEMS = [
     note: "링크프라이스 인기상품 피드 판매량 순 (전체 150위 · 판매 22건) · G마켓 · 2026-12-31 20시 실제 판매가 12,180원 · 정가 17,900원(32% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3565701551"
   },
+
   {
     id: "gmarket-4919595430",
     brand: "푸짐스",
@@ -12378,6 +12428,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 4위 (12월 29일) · 무료배송 · 2027-01-01 10시 실제 판매가 13,900원 · 정가 23,900원(42% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4919595430"
   },
+
   {
     id: "gmarket-2906514594",
     brand: "이혜정",
@@ -12397,6 +12448,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 5위 (12월 29일) · 무료배송 · 2027-01-01 10시 실제 판매가 42,270원 · 정가 50,900원(17% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D2906514594"
   },
+
   {
     id: "gmarket-4834937233",
     brand: "한우",
@@ -12436,6 +12488,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 8위 (12월 29일) · 무료배송 · 2026-12-31 03시 실제 판매가 26,900원 · 정가 38,000원(29% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3384154261"
   },
+
   {
     id: "gmarket-4907988709",
     brand: "노르웨이",
@@ -12455,6 +12508,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 16위 (12월 29일) · 무료배송 · 2027-01-01 10시 실제 판매가 33,880원 · 정가 38,500원(12% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4907988709"
   },
+
   {
     id: "gmarket-4554571507",
     brand: "지도표성경김",
@@ -12494,6 +12548,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 20위 (12월 29일) · 쿠폰적용가 · 할인율 20% · 무료배송 · 2026-12-31 10시 실제 판매가 30,980원 · 정가 38,710원(20% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4919756450"
   },
+
   {
     id: "gmarket-2315170237",
     brand: "제주삼다수",
@@ -12533,6 +12588,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 25위 (12월 29일) · 무료배송 · 2026-12-31 03시 실제 판매가 34,100원 · 정가 46,000원(26% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D2328254013"
   },
+
   {
     id: "gmarket-2584905546",
     brand: "스파클생수",
@@ -12592,6 +12648,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 35위 (12월 29일) · 무료배송 · 2026-12-31 03시 실제 판매가 22,900원 · 정가 30,000원(24% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D2260661525"
   },
+
   {
     id: "gmarket-4942611530",
     brand: "국내산",
@@ -12611,6 +12668,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 36위 (12월 29일) · 무료배송 · 2027-01-01 10시 실제 판매가 18,410원 · 정가 26,900원(32% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4942611530"
   },
+
   {
     id: "gmarket-1523542746",
     brand: "구룡포",
@@ -12630,6 +12688,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 42위 (12월 29일) · 무료배송 · 2027-01-01 10시 실제 판매가 19,900원 · 정가 22,610원(12% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D1523542746"
   },
+
   {
     id: "gmarket-1819951773",
     brand: "알티지",
@@ -12649,6 +12708,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 45위 (12월 29일) · 무료배송 · 2027-01-01 10시 실제 판매가 22,900원 · 정가 28,260원(19% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D1819951773"
   },
+
   {
     id: "gmarket-3722298509",
     brand: "믈레코비타",
@@ -12668,6 +12728,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 46위 (12월 29일) · 쿠폰적용가 · 2027-01-01 10시 실제 판매가 17,800원 · 정가 20,600원(14% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3722298509"
   },
+
   {
     id: "gmarket-2166820303",
     brand: "올반",
@@ -12687,6 +12748,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 48위 (12월 29일) · 무료배송 · 2027-01-01 10시 실제 판매가 23,410원 · 정가 28,200원(17% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D2166820303"
   },
+
   {
     id: "gmarket-2398716525",
     brand: "대한민국농수산",
@@ -12706,6 +12768,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 49위 (12월 29일) · 무료배송 · 2027-01-01 10시 실제 판매가 18,900원 · 정가 21,470원(12% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D2398716525"
   },
+
   {
     id: "gmarket-4891447599",
     brand: "국내산",
@@ -12745,6 +12808,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 62위 (12월 29일) · 무료배송 · 2026-12-31 03시 실제 판매가 20,160원 · 정가 30,000원(33% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4174542188"
   },
+
   {
     id: "gmarket-4494330685",
     brand: "농협안심한우",
@@ -12804,6 +12868,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 72위 (12월 29일) · 쿠폰적용가 · 할인율 34% · 무료배송",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4659466312"
   },
+
   {
     id: "gmarket-1589098023",
     brand: "비타민C",
@@ -12823,6 +12888,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 74위 (12월 29일) · 2027-01-01 10시 실제 판매가 46,900원 · 정가 57,380원(18% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D1589098023"
   },
+
   {
     id: "gmarket-4891671904",
     brand: "꿀세척사과",
@@ -12842,6 +12908,7 @@ window.PICKING_ITEMS = [
     note: "G마켓 베스트(식품) 87위 (12월 29일) · 무료배송 · 2027-01-01 10시 실제 판매가 16,290원 · 정가 18,700원(13% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4891671904"
   },
+
   {
     id: "gmarket-4896547586",
     brand: "벌교",
@@ -17502,6 +17569,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 1위 · 판매량 711건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3108637509"
   },
+
   {
     id: "gmarket-4596140387",
     brand: "건어물밥상",
@@ -17522,6 +17590,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 13위 · 판매량 173건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4596140387"
   },
+
   {
     id: "gmarket-4778495955",
     brand: "두쫀쿠",
@@ -17542,6 +17611,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 17위 · 판매량 156건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4778495955"
   },
+
   {
     id: "gmarket-4901181109",
     brand: "바다픽",
@@ -17562,6 +17632,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 32위 · 판매량 116건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4901181109"
   },
+
   {
     id: "gmarket-4379427366",
     brand: "인정푸드테크",
@@ -17771,6 +17842,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 391위",
     affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_2175733&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F2175733&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F2175733"
   },
+
   {
     id: "himart-0072550351",
     brand: "소니",
@@ -17812,6 +17884,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 189위",
     affiliateUrl: "https://click.linkprice.com/click.php?m=himart&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fgoods%2FgoodsDetail%3FgoodsNo%3D0072612900"
   },
+
   {
     id: "himart-0069647960",
     brand: "LG전자",
@@ -17832,6 +17905,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 190위",
     affiliateUrl: "https://click.linkprice.com/click.php?m=himart&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fgoods%2FgoodsDetail%3FgoodsNo%3D0069647960"
   },
+
   {
     id: "toss-33230541",
     brand: "헤밀레",
@@ -17852,6 +17926,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F33230541"
   },
+
   {
     id: "toss-10051801",
     brand: "릴렉서리",
@@ -17872,6 +17947,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F10051801"
   },
+
   {
     id: "toss-2665976139",
     brand: "미선이네",
@@ -17892,6 +17968,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2665976139"
   },
+
   {
     id: "toss-177734159",
     brand: "메디트리",
@@ -17912,6 +17989,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F177734159"
   },
+
   {
     id: "toss-2786242701",
     brand: "보라톡스",
@@ -17932,6 +18010,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2786242701"
   },
+
   {
     id: "toss-54176877",
     brand: "유한메디카",
@@ -17952,6 +18031,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F54176877"
   },
+
   {
     id: "toss-14049227",
     brand: "초록",
@@ -17972,6 +18052,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F14049227"
   },
+
   {
     id: "toss-2709493441",
     brand: "라이크밀",
@@ -17992,6 +18073,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2709493441"
   },
+
   {
     id: "toss-8203779",
     brand: "국내산",
@@ -18012,6 +18094,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F8203779"
   },
+
   {
     id: "toss-1074763273",
     brand: "국내산",
@@ -18032,6 +18115,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1074763273"
   },
+
   {
     id: "toss-2758931537",
     brand: "서해",
@@ -18052,6 +18136,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2758931537"
   },
+
   {
     id: "toss-2734445939",
     brand: "로로보아",
@@ -18072,6 +18157,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2734445939"
   },
+
   {
     id: "toss-2320601623",
     brand: "김치한상",
@@ -18092,6 +18178,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2320601623"
   },
+
   {
     id: "toss-2791117819",
     brand: "오늘부터",
@@ -18112,6 +18199,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2791117819"
   },
+
   {
     id: "toss-2694881541",
     brand: "보넬드",
@@ -18132,6 +18220,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2694881541"
   },
+
   {
     id: "toss-783103681",
     brand: "오네아",
@@ -18152,6 +18241,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F783103681"
   },
+
   {
     id: "toss-729166947",
     brand: "클래파",
@@ -18172,6 +18262,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F729166947"
   },
+
   {
     id: "toss-299711741",
     brand: "실속밥상",
@@ -18192,6 +18283,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F299711741"
   },
+
   {
     id: "toss-26856907",
     brand: "케어웰",
@@ -18212,6 +18304,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F26856907"
   },
+
   {
     id: "toss-157935969",
     brand: "갓지은",
@@ -18232,6 +18325,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F157935969"
   },
+
   {
     id: "toss-2667634185",
     brand: "99VITAL",
@@ -18252,6 +18346,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2667634185"
   },
+
   {
     id: "toss-1890661345",
     brand: "고기중독",
@@ -18272,6 +18367,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1890661345"
   },
+
   {
     id: "toss-113020767",
     brand: "뉴트리가든",
@@ -18292,6 +18388,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F113020767"
   },
+
   {
     id: "toss-1281403693",
     brand: "대원제약",
@@ -18312,6 +18409,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1281403693"
   },
+
   {
     id: "toss-2669954641",
     brand: "앤라인",
@@ -18332,6 +18430,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2669954641"
   },
+
   {
     id: "toss-2743492699",
     brand: "용대리",
@@ -18352,6 +18451,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2743492699"
   },
+
   {
     id: "toss-100690275",
     brand: "뉴트리가든",
@@ -18372,6 +18472,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F100690275"
   },
+
   {
     id: "toss-790558055",
     brand: "네이처바이",
@@ -18392,6 +18493,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F790558055"
   },
+
   {
     id: "toss-2649544695",
     brand: "GNM",
@@ -18412,6 +18514,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2649544695"
   },
+
   {
     id: "toss-2789779277",
     brand: "내츄럴플러스",
@@ -18432,6 +18535,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2789779277"
   },
+
   {
     id: "toss-968366511",
     brand: "바리스타룰스",
@@ -18452,6 +18556,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 역대가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F968366511"
   },
+
   {
     id: "toss-177782515",
     brand: "고궁",
@@ -18472,6 +18577,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F177782515"
   },
+
   {
     id: "toss-175414193",
     brand: "다림죽",
@@ -18492,6 +18598,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F175414193"
   },
+
   {
     id: "toss-2688218693",
     brand: "비브랜드",
@@ -18512,6 +18619,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2688218693"
   },
+
   {
     id: "toss-1165353867",
     brand: "이롬",
@@ -18532,6 +18640,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1165353867"
   },
+
   {
     id: "toss-456950263",
     brand: "못난이",
@@ -18552,6 +18661,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 역대가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F456950263"
   },
+
   {
     id: "toss-2685101729",
     brand: "통영",
@@ -18572,6 +18682,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2685101729"
   },
+
   {
     id: "toss-57989175",
     brand: "맥콜",
@@ -18592,6 +18703,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F57989175"
   },
+
   {
     id: "toss-2677194261",
     brand: "시래기",
@@ -18612,6 +18724,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2677194261"
   },
+
   {
     id: "toss-2617017017",
     brand: "홍주부",
@@ -18632,6 +18745,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2617017017"
   },
+
   {
     id: "toss-279140811",
     brand: "산과들에",
@@ -18652,6 +18766,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F279140811"
   },
+
   {
     id: "toss-1110661611",
     brand: "일양약품",
@@ -18672,6 +18787,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1110661611"
   },
+
   {
     id: "toss-2690703897",
     brand: "국내산",
@@ -18692,6 +18808,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 역대가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2690703897"
   },
+
   {
     id: "toss-10758575",
     brand: "14K",
@@ -18712,6 +18829,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F10758575"
   },
+
   {
     id: "toss-58537687",
     brand: "유한메디카",
@@ -18732,6 +18850,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F58537687"
   },
+
   {
     id: "toss-2782299115",
     brand: "제주",
@@ -18752,6 +18871,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 역대가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2782299115"
   },
+
   {
     id: "toss-83537893",
     brand: "베베앙",
@@ -18772,6 +18892,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F83537893"
   },
+
   {
     id: "toss-109067895",
     brand: "바른",
@@ -18792,6 +18913,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F109067895"
   },
+
   {
     id: "toss-2304313225",
     brand: "배추",
@@ -18812,6 +18934,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2304313225"
   },
+
   {
     id: "toss-2623365789",
     brand: "아스파시아",
@@ -18832,6 +18955,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2623365789"
   },
+
   {
     id: "toss-93614473",
     brand: "메디트리",
@@ -18852,6 +18976,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F93614473"
   },
+
   {
     id: "toss-2668371859",
     brand: "리프레쉬",
@@ -18872,6 +18997,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2668371859"
   },
+
   {
     id: "toss-83324999",
     brand: "INNERTEA",
@@ -18892,6 +19018,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F83324999"
   },
+
   {
     id: "toss-152966929",
     brand: "정녹삼",
@@ -18912,6 +19039,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F152966929"
   },
+
   {
     id: "toss-184557013",
     brand: "산기슭",
@@ -18932,6 +19060,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F184557013"
   },
+
   {
     id: "toss-2665148497",
     brand: "그린올린",
@@ -18952,6 +19081,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2665148497"
   },
+
   {
     id: "toss-841495825",
     brand: "별미촌",
@@ -18972,6 +19102,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F841495825"
   },
+
   {
     id: "toss-2271693969",
     brand: "수입산",
@@ -18992,6 +19123,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2271693969"
   },
+
   {
     id: "toss-2595914325",
     brand: "히알루론산",
@@ -19012,6 +19144,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2595914325"
   },
+
   {
     id: "toss-1237864053",
     brand: "구첩반찬",
@@ -19032,6 +19165,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1237864053"
   },
+
   {
     id: "toss-2463532061",
     brand: "리스코",
@@ -19052,6 +19186,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2463532061"
   },
+
   {
     id: "toss-2799321803",
     brand: "제주",
@@ -19072,6 +19207,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2799321803"
   },
+
   {
     id: "toss-81281513",
     brand: "앙쥬",
@@ -19092,6 +19228,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F81281513"
   },
+
   {
     id: "toss-2698146681",
     brand: "풍연",
@@ -19112,6 +19249,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2698146681"
   },
+
   {
     id: "toss-2802512209",
     brand: "ORB",
@@ -19132,6 +19270,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2802512209"
   },
+
   {
     id: "toss-2799931893",
     brand: "레이데이",
@@ -19152,6 +19291,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2799931893"
   },
+
   {
     id: "toss-206407793",
     brand: "쉬블림로브",
@@ -19172,6 +19312,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F206407793"
   },
+
   {
     id: "toss-2712667929",
     brand: "뉴클",
@@ -19192,6 +19333,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2712667929"
   },
+
   {
     id: "toss-2683605737",
     brand: "쫄깃한",
@@ -19212,6 +19354,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2683605737"
   },
+
   {
     id: "toss-24508491",
     brand: "가성비가브랜드다",
@@ -19232,6 +19375,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F24508491"
   },
+
   {
     id: "toss-2707402095",
     brand: "와이엔엠",
@@ -19252,6 +19396,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2707402095"
   },
+
   {
     id: "toss-849018015",
     brand: "모즈온",
@@ -19272,6 +19417,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F849018015"
   },
+
   {
     id: "toss-153739643",
     brand: "애플",
@@ -19292,6 +19438,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F153739643"
   },
+
   {
     id: "toss-2656582045",
     brand: "허니맘",
@@ -19312,6 +19459,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2656582045"
   },
+
   {
     id: "toss-2694121091",
     brand: "1등급",
@@ -19332,6 +19480,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2694121091"
   },
+
   {
     id: "toss-2668364679",
     brand: "애슐리",
@@ -19352,6 +19501,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2668364679"
   },
+
   {
     id: "toss-2692668411",
     brand: "대원PG",
@@ -19372,6 +19522,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2692668411"
   },
+
   {
     id: "toss-101094321",
     brand: "페페브루노",
@@ -19392,6 +19543,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F101094321"
   },
+
   {
     id: "toss-2708805259",
     brand: "전자레인지용",
@@ -19412,6 +19564,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2708805259"
   },
+
   {
     id: "toss-12906039",
     brand: "통영할매",
@@ -19432,6 +19585,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F12906039"
   },
+
   {
     id: "toss-206428585",
     brand: "쉬블림로브",
@@ -19452,6 +19606,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F206428585"
   },
+
   {
     id: "toss-2665137575",
     brand: "뉴클",
@@ -19472,6 +19627,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-01 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2665137575"
   },
+
   {
     id: "toss-2486517983",
     brand: "가치하누",
@@ -19492,6 +19648,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 47%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2486517983"
   },
+
   {
     id: "toss-2412729033",
     brand: "브리츠",
@@ -19512,6 +19669,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 50%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2412729033"
   },
+
   {
     id: "toss-2021955859",
     brand: "코튼클라우드",
@@ -19532,6 +19690,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 48%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2021955859"
   },
+
   {
     id: "toss-34732421",
     brand: "비브르",
@@ -19552,6 +19711,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 63%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F34732421"
   },
+
   {
     id: "toss-2571018553",
     brand: "혼스",
@@ -19572,6 +19732,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 67%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2571018553"
   },
+
   {
     id: "toss-184335937",
     brand: "한울",
@@ -19592,6 +19753,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 33%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F184335937"
   },
+
   {
     id: "toss-305230839",
     brand: "멕시카나",
@@ -19612,6 +19774,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 59%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F305230839"
   },
+
   {
     id: "toss-1207278011",
     brand: "완전두유",
@@ -19632,6 +19795,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 47%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1207278011"
   },
+
   {
     id: "toss-181023791",
     brand: "독일",
@@ -19652,6 +19816,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 79%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F181023791"
   },
+
   {
     id: "toss-11080801",
     brand: "테오푸드",
@@ -19672,6 +19837,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 62%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F11080801"
   },
+
   {
     id: "toss-175414175",
     brand: "다림죽",
@@ -19692,6 +19858,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 29%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F175414175"
   },
+
   {
     id: "toss-79772815",
     brand: "소노정",
@@ -19712,6 +19879,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 52%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F79772815"
   },
+
   {
     id: "toss-2321703123",
     brand: "행운드림",
@@ -19732,6 +19900,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 30%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2321703123"
   },
+
   {
     id: "toss-2275306349",
     brand: "구이삼",
@@ -19752,6 +19921,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 61%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2275306349"
   },
+
   {
     id: "toss-81758803",
     brand: "앙쥬",
@@ -19772,6 +19942,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 84%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F81758803"
   },
+
   {
     id: "toss-57470385",
     brand: "천연사이다",
@@ -19792,6 +19963,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 27%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F57470385"
   },
+
   {
     id: "toss-2119710843",
     brand: "파오리",
@@ -19812,6 +19984,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 51%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2119710843"
   },
+
   {
     id: "toss-162263167",
     brand: "하람떡방",
@@ -19832,6 +20005,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 61%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F162263167"
   },
+
   {
     id: "toss-1684661993",
     brand: "디지지",
@@ -19852,6 +20026,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 61%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1684661993"
   },
+
   {
     id: "toss-2530458671",
     brand: "퍼플리",
@@ -19872,6 +20047,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 36%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2530458671"
   },
+
   {
     id: "toss-2670227017",
     brand: "서문시장",
@@ -19892,6 +20068,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 34%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2670227017"
   },
+
   {
     id: "toss-162553243",
     brand: "풍연",
@@ -19912,6 +20089,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 51%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F162553243"
   },
+
   {
     id: "toss-179979005",
     brand: "횡재미가",
@@ -19932,6 +20110,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 58%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F179979005"
   },
+
   {
     id: "toss-420603909",
     brand: "불곰하사",
@@ -19952,6 +20131,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 24%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F420603909"
   },
+
   {
     id: "toss-2500654317",
     brand: "슬림떡볶이",
@@ -19972,6 +20152,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 54%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2500654317"
   },
+
   {
     id: "toss-2005260129",
     brand: "프리미엄",
@@ -19992,6 +20173,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 63%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2005260129"
   },
+
   {
     id: "toss-1786818427",
     brand: "클리어",
@@ -20012,6 +20194,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 50%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1786818427"
   },
+
   {
     id: "toss-1439781707",
     brand: "아우페",
@@ -20032,6 +20215,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 62%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1439781707"
   },
+
   {
     id: "toss-2570352881",
     brand: "하루한콩",
@@ -20052,6 +20236,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 20%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2570352881"
   },
+
   {
     id: "toss-101080363",
     brand: "국내산",
@@ -20072,6 +20257,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 55%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F101080363"
   },
+
   {
     id: "toss-8477329",
     brand: "달구벌",
@@ -20092,6 +20278,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 38%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F8477329"
   },
+
   {
     id: "toss-2752966243",
     brand: "탠디",
@@ -20112,6 +20299,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 역대가 — 랭킹박스 2027-01-01 10시 집계 (할인율 77%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2752966243"
   },
+
   {
     id: "toss-168785371",
     brand: "콜마운틴",
@@ -20132,6 +20320,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 역대가 — 랭킹박스 2027-01-01 10시 집계 (할인율 75%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F168785371"
   },
+
   {
     id: "toss-13574897",
     brand: "초임계",
@@ -20152,6 +20341,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 역대가 — 랭킹박스 2027-01-01 10시 집계 (할인율 77%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F13574897"
   },
+
   {
     id: "toss-2785624943",
     brand: "여성",
@@ -20172,6 +20362,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 역대가 — 랭킹박스 2027-01-01 10시 집계 (할인율 79%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2785624943"
   },
+
   {
     id: "toss-2702174407",
     brand: "나이키",
@@ -20192,6 +20383,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 역대가 — 랭킹박스 2027-01-01 10시 집계 (할인율 76%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2702174407"
   },
+
   {
     id: "toss-2590594895",
     brand: "도토",
@@ -20212,6 +20404,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 역대가 — 랭킹박스 2027-01-01 10시 집계 (할인율 46%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2590594895"
   },
+
   {
     id: "toss-2652913851",
     brand: "메쉬",
@@ -20232,6 +20425,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 역대가 — 랭킹박스 2027-01-01 10시 집계 (할인율 78%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2652913851"
   },
+
   {
     id: "toss-774595957",
     brand: "유라이크",
@@ -20252,6 +20446,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 36%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F774595957"
   },
+
   {
     id: "toss-25564055",
     brand: "할리스",
@@ -20272,6 +20467,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 60%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F25564055"
   },
+
   {
     id: "toss-2741278901",
     brand: "컴포어",
@@ -20292,6 +20488,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 42%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2741278901"
   },
+
   {
     id: "toss-2717352363",
     brand: "벌컥",
@@ -20312,6 +20509,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 46%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2717352363"
   },
+
   {
     id: "toss-875522093",
     brand: "강일건어물",
@@ -20332,6 +20530,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 31%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F875522093"
   },
+
   {
     id: "toss-211053817",
     brand: "파이토메이드",
@@ -20352,6 +20551,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 44%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F211053817"
   },
+
   {
     id: "toss-2003240033",
     brand: "내츄럴플러스",
@@ -20372,6 +20572,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 58%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2003240033"
   },
+
   {
     id: "toss-175414215",
     brand: "다림죽",
@@ -20392,6 +20593,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 36%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F175414215"
   },
+
   {
     id: "toss-385531111",
     brand: "국내산",
@@ -20412,6 +20614,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 39%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F385531111"
   },
+
   {
     id: "toss-10180085",
     brand: "청년들기름",
@@ -20432,6 +20635,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 36%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F10180085"
   },
+
   {
     id: "toss-81863867",
     brand: "해표",
@@ -20452,6 +20656,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 33%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F81863867"
   },
+
   {
     id: "toss-2246304483",
     brand: "올네스트",
@@ -20472,6 +20677,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 54%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2246304483"
   },
+
   {
     id: "toss-163395277",
     brand: "데일리",
@@ -20492,6 +20698,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 54%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F163395277"
   },
+
   {
     id: "toss-1041561511",
     brand: "드리온",
@@ -20512,6 +20719,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 17%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1041561511"
   },
+
   {
     id: "newper-30057846",
     brand: "셰프만두",
@@ -20532,6 +20740,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "뉴퍼마켓 TODAY BEST — 2027-01-01 10시 뉴퍼마켓 메인 노출 상품",
     affiliateUrl: "https://click.linkprice.com/click.php?m=newper&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.newpermarket.com%2FshopProduct%2F30057846"
   },
+
   {
     id: "newper-30041607",
     brand: "남원추어탕",
@@ -20552,6 +20761,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "뉴퍼마켓 TODAY BEST — 2027-01-01 10시 뉴퍼마켓 메인 노출 상품",
     affiliateUrl: "https://click.linkprice.com/click.php?m=newper&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.newpermarket.com%2FshopProduct%2F30041607"
   },
+
   {
     id: "newper-30057206",
     brand: "아소트",
@@ -20572,6 +20782,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "뉴퍼마켓 TODAY BEST — 2027-01-01 10시 뉴퍼마켓 메인 노출 상품",
     affiliateUrl: "https://click.linkprice.com/click.php?m=newper&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.newpermarket.com%2FshopProduct%2F30057206"
   },
+
   {
     id: "newper-30018755",
     brand: "보랄",
@@ -20592,6 +20803,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "뉴퍼마켓 TODAY BEST — 2027-01-01 10시 뉴퍼마켓 메인 노출 상품",
     affiliateUrl: "https://click.linkprice.com/click.php?m=newper&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.newpermarket.com%2FshopProduct%2F30018755"
   },
+
   {
     id: "newper-30051320",
     brand: "이노크아든",
@@ -20612,6 +20824,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "뉴퍼마켓 TODAY BEST — 2027-01-01 10시 뉴퍼마켓 메인 노출 상품",
     affiliateUrl: "https://click.linkprice.com/click.php?m=newper&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.newpermarket.com%2FshopProduct%2F30051320"
   },
+
   {
     id: "newper-30058495",
     brand: "매직쉐프",
@@ -20632,6 +20845,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "뉴퍼마켓 TODAY BEST — 2027-01-01 10시 뉴퍼마켓 메인 노출 상품",
     affiliateUrl: "https://click.linkprice.com/click.php?m=newper&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.newpermarket.com%2FshopProduct%2F30058495"
   },
+
   {
     id: "newper-30038533",
     brand: "쿠쿠",
@@ -20651,5 +20865,865 @@ window.PICKING_ITEMS = [
     note: "뉴퍼마켓 TODAY BEST · 할인율 40% · 뉴퍼마켓 · 2027-01-01 10시 확인 판매가 244,000원 · 정가 408,000원(40% 할인)",
     selectionBasis: "뉴퍼마켓 TODAY BEST — 2027-01-01 10시 뉴퍼마켓 메인 노출 상품",
     affiliateUrl: "https://click.linkprice.com/click.php?m=newper&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.newpermarket.com%2FshopProduct%2F30038533"
+  },
+  {
+    id: "gmarket-4627846467",
+    brand: "폴햄",
+    name: "(신세계의정부점)폴햄 26FW 신상 겨울 기모 트레이닝 팬츠 스트레이트/와이드 4종 택1",
+    spec: "기모 트레이닝 팬츠 · 4종 택1",
+    platform: "gmarket",
+    category: "fashion",
+    originalPrice: 23500,
+    salePrice: 17590,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "shirt",
+    tone: "noir",
+    image: "https://gdimg.gmarket.co.kr/4627846467/goodsimage?ver=39265601139",
+    note: "링크프라이스 인기상품 피드 (전체 10위 · 판매 147건) · G마켓 · 2027-01-01 14시 실제 판매가 17,590원 · 정가 23,500원(25% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 10위 · 판매량 147건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4627846467"
+  },
+  {
+    id: "gmarket-4147349857",
+    brand: "모나리자",
+    name: "모나리자 소프트리 미용티슈 230매 6입 2개 총12개 눈금창 각티슈",
+    spec: "230매 · 6입 × 2개 (총 12개)",
+    platform: "gmarket",
+    category: "living",
+    originalPrice: 18100,
+    salePrice: 15940,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "tissue",
+    tone: "sage",
+    image: "https://gdimg.gmarket.co.kr/4147349857/goodsimage?ver=39282275830",
+    note: "링크프라이스 인기상품 피드 (전체 15위 · 판매 126건) · G마켓 · 2027-01-01 14시 실제 판매가 15,940원 · 정가 18,100원(12% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 15위 · 판매량 126건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4147349857"
+  },
+  {
+    id: "gmarket-4875080451",
+    brand: "VXE",
+    name: "VXE R1 N 초경량 무선 게이밍 마우스 블루투스 PAW3395SE 520mah 재보고유",
+    spec: "무선 게이밍 마우스 · PAW3395SE",
+    platform: "gmarket",
+    category: "tech",
+    originalPrice: 26900,
+    salePrice: 23140,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "headphones",
+    tone: "slate",
+    image: "https://gdimg.gmarket.co.kr/4875080451/goodsimage",
+    note: "링크프라이스 인기상품 피드 (전체 25위 · 판매 113건) · G마켓 · 2027-01-01 14시 실제 판매가 23,140원 · 정가 26,900원(14% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 25위 · 판매량 113건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4875080451"
+  },
+  {
+    id: "gmarket-4441849180",
+    brand: "와이(WHY)",
+    name: "와이 액체세제 2.5L x 4개 세제 세탁세제 총10L 제조사 직접판매",
+    spec: "2.5L × 4개 (총 10L)",
+    platform: "gmarket",
+    category: "living",
+    originalPrice: 7560,
+    salePrice: 7040,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "oilbottle",
+    tone: "sage",
+    image: "https://gdimg.gmarket.co.kr/4441849180/goodsimage?ver=39290820352",
+    note: "링크프라이스 인기상품 피드 (전체 36위 · 판매 89건) · G마켓 · 2027-01-01 14시 실제 판매가 7,040원 · 정가 7,560원(7% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 36위 · 판매량 89건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4441849180"
+  },
+  {
+    id: "gmarket-4756673113",
+    brand: "오리온",
+    name: "오리온 초코파이 망고라씨맛 408g x 4개",
+    spec: "408g × 4개",
+    platform: "gmarket",
+    category: "food",
+    originalPrice: 25400,
+    salePrice: 16520,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "box",
+    tone: "cocoa",
+    image: "https://gdimg.gmarket.co.kr/4756673113/goodsimage?ver=38913096212",
+    note: "링크프라이스 인기상품 피드 (전체 39위 · 판매 85건) · G마켓 · 2027-01-01 14시 실제 판매가 16,520원 · 정가 25,400원(35% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 39위 · 판매량 85건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4756673113"
+  },
+  {
+    id: "gmarket-4237173337",
+    brand: "리얼",
+    name: "시리얼 리얼 그래놀라 오리지널 400g x 3개 + 괄사마사지볼",
+    spec: "400g × 3개 + 괄사마사지볼",
+    platform: "gmarket",
+    category: "food",
+    originalPrice: 17200,
+    salePrice: 14280,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "box",
+    tone: "ochre",
+    image: "https://gdimg.gmarket.co.kr/4237173337/goodsimage?ver=39276347733",
+    note: "링크프라이스 인기상품 피드 (전체 99위 · 판매 57건) · G마켓 · 2027-01-01 14시 실제 판매가 14,280원 · 정가 17,200원(17% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 99위 · 판매량 57건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4237173337"
+  },
+  {
+    id: "gmarket-4941009777",
+    brand: "하리보",
+    name: "하리보 골드베어 사우어 젤리 55개입870g 1개 대용량 곰젤리 원산지:독일 (소비기한 27년 3월)",
+    spec: "870g · 55개입",
+    platform: "gmarket",
+    category: "food",
+    originalPrice: 12200,
+    salePrice: 10620,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "box",
+    tone: "blush",
+    image: "https://gdimg.gmarket.co.kr/4941009777/goodsimage?ver=39236402386",
+    note: "링크프라이스 인기상품 피드 (전체 118위 · 판매 47건) · G마켓 · 2027-01-01 14시 실제 판매가 10,620원 · 정가 12,200원(13% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 118위 · 판매량 47건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4941009777"
+  },
+  {
+    id: "gmarket-4735786982",
+    brand: "BYC",
+    name: "BYC 본사 백색 민소매 런닝 OEW0009 - 3매입",
+    spec: "OEW0009 · 3매입",
+    platform: "gmarket",
+    category: "fashion",
+    originalPrice: 14400,
+    salePrice: 10810,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "shirt",
+    tone: "stone",
+    image: "https://gdimg.gmarket.co.kr/4735786982/goodsimage?ver=39290632088",
+    note: "링크프라이스 인기상품 피드 (전체 119위 · 판매 45건) · G마켓 · 2027-01-01 14시 실제 판매가 10,810원 · 정가 14,400원(25% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 119위 · 판매량 45건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4735786982"
+  },
+  {
+    id: "gmarket-3471973464",
+    brand: "더싱싱",
+    name: "반숙계란 반숙란 30구(대란)/염지반숙란",
+    spec: "30구 · 대란",
+    platform: "gmarket",
+    category: "food",
+    originalPrice: 15900,
+    salePrice: 13200,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "egg",
+    tone: "sand",
+    image: "https://gdimg.gmarket.co.kr/3471973464/goodsimage?ver=39165707471",
+    note: "링크프라이스 인기상품 피드 (전체 123위 · 판매 35건) · G마켓 · 2027-01-01 14시 실제 판매가 13,200원 · 정가 15,900원(17% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 123위 · 판매량 35건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3471973464"
+  },
+  {
+    id: "gmarket-4897612988",
+    brand: "송월우산",
+    name: "월간특가 20%+3%)송월우산 2026신모델 13종 장우산/3단우산/2단우산 기념우산인쇄 학생 암막 자외선차단",
+    spec: "2026 신모델 · 13종 택1",
+    platform: "gmarket",
+    category: "fashion",
+    originalPrice: 16900,
+    salePrice: 12910,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "scarf",
+    tone: "noir",
+    image: "https://gdimg.gmarket.co.kr/4897612988/goodsimage?ver=39292074953",
+    note: "링크프라이스 인기상품 피드 (전체 124위 · 판매 34건) · G마켓 · 2027-01-01 14시 실제 판매가 12,910원 · 정가 16,900원(24% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 124위 · 판매량 34건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4897612988"
+  },
+  {
+    id: "gmarket-4349954781",
+    brand: "제브라",
+    name: "각인 볼펜 제브라 블렌 위클래스 학교행사 문구 이름 인쇄",
+    spec: "각인 볼펜 · 이름 인쇄",
+    platform: "gmarket",
+    category: "fashion",
+    originalPrice: 2000,
+    salePrice: 1660,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "pouch",
+    tone: "stone",
+    image: "https://gdimg.gmarket.co.kr/4349954781/goodsimage",
+    note: "링크프라이스 인기상품 피드 (전체 125위 · 판매 34건) · G마켓 · 2027-01-01 14시 실제 판매가 1,660원 · 정가 2,000원(17% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 125위 · 판매량 34건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4349954781"
+  },
+  {
+    id: "gmarket-2250974317",
+    brand: "오리온",
+    name: "오리온 초코칩쿠키 256g X5개",
+    spec: "256g × 5개",
+    platform: "gmarket",
+    category: "food",
+    originalPrice: 19800,
+    salePrice: 12880,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "box",
+    tone: "cocoa",
+    image: "https://gdimg.gmarket.co.kr/2250974317/goodsimage",
+    note: "링크프라이스 인기상품 피드 (전체 126위 · 판매 33건) · G마켓 · 2027-01-01 14시 실제 판매가 12,880원 · 정가 19,800원(35% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 126위 · 판매량 33건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D2250974317"
+  },
+  {
+    id: "gmarket-4913423652",
+    brand: "StyleAreYou",
+    name: "2장세트 남성 겨울 기모 스트레이트 트레이닝팬츠 밴딩 일자핏 LP1176",
+    spec: "2장세트 · LP1176",
+    platform: "gmarket",
+    category: "fashion",
+    originalPrice: 25000,
+    salePrice: 20500,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "shirt",
+    tone: "slate",
+    image: "https://gdimg.gmarket.co.kr/4913423652/goodsimage?ver=39109090607",
+    note: "링크프라이스 인기상품 피드 (전체 127위 · 판매 33건) · G마켓 · 2027-01-01 14시 실제 판매가 20,500원 · 정가 25,000원(18% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 127위 · 판매량 33건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4913423652"
+  },
+  {
+    id: "gmarket-4849758845",
+    brand: "한미",
+    name: "한미 완전두유 64팩(검은콩 고칼슘 32팩+검은콩 17곡 고칼슘 32팩)",
+    spec: "64팩 (검은콩 32 + 검은콩17곡 32)",
+    platform: "gmarket",
+    category: "food",
+    originalPrice: 26510,
+    salePrice: 20210,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "box",
+    tone: "ochre",
+    image: "https://gdimg.gmarket.co.kr/4849758845/goodsimage?ver=38328872548",
+    note: "링크프라이스 인기상품 피드 (전체 130위 · 판매 30건) · G마켓 · 2027-01-01 14시 실제 판매가 20,210원 · 정가 26,510원(24% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 130위 · 판매량 30건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4849758845"
+  },
+  {
+    id: "gmarket-4890268413",
+    brand: "산지뜰",
+    name: "(맛없을시 환불) 제주 감귤 5kg 중과 특품 정품 A급 당도선별 최대 16Brix 새콤달콤",
+    spec: "5kg · 중과",
+    platform: "gmarket",
+    category: "food",
+    originalPrice: 10490,
+    salePrice: 9030,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "box",
+    tone: "ochre",
+    image: "https://gdimg.gmarket.co.kr/4890268413/goodsimage?ver=39290068003",
+    note: "링크프라이스 인기상품 피드 (전체 131위 · 판매 28건) · G마켓 · 2027-01-01 14시 실제 판매가 9,030원 · 정가 10,490원(14% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 131위 · 판매량 28건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4890268413"
+  },
+  {
+    id: "gmarket-4232476287",
+    brand: "첵스초코",
+    name: "시리얼 첵스초코 5종 1+1+1 총 3팩 골라담기(초코/딸기크런치/스노우초코볼/마시멜로/쿠키앤크림) + 120g",
+    spec: "5종 · 3팩 골라담기",
+    platform: "gmarket",
+    category: "food",
+    originalPrice: 17900,
+    salePrice: 14860,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "box",
+    tone: "cocoa",
+    image: "https://gdimg.gmarket.co.kr/4232476287/goodsimage?ver=39275344190",
+    note: "링크프라이스 인기상품 피드 (전체 133위 · 판매 26건) · G마켓 · 2027-01-01 14시 실제 판매가 14,860원 · 정가 17,900원(17% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 133위 · 판매량 26건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4232476287"
+  },
+  {
+    id: "gmarket-4920726046",
+    brand: "포레스트뉴",
+    name: "참삼겹살 500g X 6팩 총 3kg 유통직거래 맛은 기본 가성비 좋은 삼겹살 타임특가",
+    spec: "500g × 6팩 (총 3kg)",
+    platform: "gmarket",
+    category: "food",
+    originalPrice: 31900,
+    salePrice: 23580,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "G마켓 상품 페이지 표시가(쿠폰가 기준) 2027-01-01 14시 확인 · G마켓 실제 제휴 링크",
+    art: "meat",
+    tone: "blush",
+    image: "https://gdimg.gmarket.co.kr/4920726046/goodsimage?ver=39290417486",
+    note: "링크프라이스 인기상품 피드 (전체 134위 · 판매 26건) · G마켓 · 2027-01-01 14시 실제 판매가 23,580원 · 정가 31,900원(26% 할인)",
+    selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 134위 · 판매량 26건",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4920726046"
+  },
+  {
+    id: "ohou-2211392",
+    brand: "무타공마켓",
+    name: "무타공 부착식 수납형 칫솔꽂이 치약 면도기 걸이 거치대 3size 2colors",
+    spec: "3size · 2colors",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 9900,
+    salePrice: 8500,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "box",
+    tone: "stone",
+    image: "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-472288144818304.jpg?w=1080&h=1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 400위) · 오늘의집 · 2027-01-01 14시 확인 판매가 8,500원 · 정가 9,900원(14% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 400위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_2211392&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F2211392&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F2211392"
+  },
+  {
+    id: "ohou-2602298",
+    brand: "무타공마켓",
+    name: "모던감성 견고한 무타공 화장실 휴지걸이 덮개형 3colors",
+    spec: "덮개형 · 3colors",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 19000,
+    salePrice: 14900,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "box",
+    tone: "stone",
+    image: "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-207877171998784.jpg?w=1080&h=1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 405위) · 오늘의집 · 2027-01-01 14시 확인 판매가 14,900원 · 정가 19,000원(22% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 405위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_2602298&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F2602298&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F2602298"
+  },
+  {
+    id: "ohou-2734231",
+    brand: "살림공간",
+    name: "국내산 분리수거함 재활용 DIY",
+    spec: "DIY · 분리수거함",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 25000,
+    salePrice: 19900,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "box",
+    tone: "sage",
+    image: "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-353063409778752.jpg?w=1080&h=1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 408위) · 오늘의집 · 2027-01-01 14시 확인 판매가 19,900원 · 정가 25,000원(20% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 408위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_2734231&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F2734231&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F2734231"
+  },
+  {
+    id: "ohou-3390361",
+    brand: "스파이더락",
+    name: "무타공 심플 수건걸이 위 선반 스텐 거치대",
+    spec: "스텐 · 선반형 수건걸이",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 19900,
+    salePrice: 15900,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "box",
+    tone: "slate",
+    image: "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-343807359193216.jpg?w=1080&h=1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 409위) · 오늘의집 · 2027-01-01 14시 확인 판매가 15,900원 · 정가 19,900원(20% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 409위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_3390361&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F3390361&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F3390361"
+  },
+  {
+    id: "ohou-1312544",
+    brand: "스파이더락",
+    name: "무타공 조리도구걸이 6구 주방 수납걸이",
+    spec: "6구 · 주방 수납걸이",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 12500,
+    salePrice: 9900,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "pot",
+    tone: "slate",
+    image: "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-459974083235968.jpg?w=1080&h=1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 410위) · 오늘의집 · 2027-01-01 14시 확인 판매가 9,900원 · 정가 12,500원(21% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 410위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_1312544&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F1312544&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F1312544"
+  },
+  {
+    id: "ohou-3402052",
+    brand: "플레이트라벨",
+    name: "Pla 투명 냉장고 정리 트레이 냉장고 정리용기 High",
+    spec: "투명 트레이 · High",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 13000,
+    salePrice: 10500,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "box",
+    tone: "sand",
+    image: "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-356194186887296.jpg?w=1080&h=1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 411위) · 오늘의집 · 2027-01-01 14시 확인 판매가 10,500원 · 정가 13,000원(19% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 411위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_3402052&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F3402052&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F3402052"
+  },
+  {
+    id: "ohou-2485714",
+    brand: "플레이트라벨",
+    name: "Pla 비닐봉투 정리함 (지지대포함) 비닐봉지 정리함",
+    spec: "지지대 포함",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 2800,
+    salePrice: 2200,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "box",
+    tone: "stone",
+    image: "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-264153655218304.jpg?w=1080&h=1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 412위) · 오늘의집 · 2027-01-01 14시 확인 판매가 2,200원 · 정가 2,800원(21% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 412위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_2485714&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F2485714&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F2485714"
+  },
+  {
+    id: "ohou-1652864",
+    brand: "무타공마켓",
+    name: "스텐 심플 치약 칫솔꽂이 6구 2colors + 벽걸이 접착스티커 2매",
+    spec: "6구 · 2colors + 스티커 2매",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 12000,
+    salePrice: 9800,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "box",
+    tone: "sage",
+    image: "https://image.ohousecdn.com/image/central_crop/bucketplace-v2-development/uploads-productions-167211591517144556.jpg/1080/1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 416위) · 오늘의집 · 2027-01-01 14시 확인 판매가 9,800원 · 정가 12,000원(18% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 416위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_1652864&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F1652864&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F1652864"
+  },
+  {
+    id: "ohou-3586263",
+    brand: "헤이유드",
+    name: "[해외]미드센츄리 등받이 패브릭 식탁의자 블랙 인테리어의자 카페의자",
+    spec: "패브릭 식탁의자 · 블랙",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 210000,
+    salePrice: 174000,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "towel",
+    tone: "noir",
+    image: "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-385651167600768.jpg?w=1080&h=1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 420위) · 오늘의집 · 2027-01-01 14시 확인 판매가 174,000원 · 정가 210,000원(17% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 420위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_3586263&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F3586263&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F3586263"
+  },
+  {
+    id: "ohou-2242706",
+    brand: "에브리윅",
+    name: "304 스텐 물빠짐 사각 수저통 건조대 걸이형",
+    spec: "304 스텐 · 수저통 건조대",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 22330,
+    salePrice: 14960,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "pot",
+    tone: "stone",
+    image: "https://image.ohousecdn.com/image/central_crop/bucketplace-v2-development/uploads-productions-169087151145792178.jpg/1080/1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 422위) · 오늘의집 · 2027-01-01 14시 확인 판매가 14,960원 · 정가 22,330원(33% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 422위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_2242706&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F2242706&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F2242706"
+  },
+  {
+    id: "ohou-2099107",
+    brand: "무타공마켓",
+    name: "못 없이 부착하는 은회색 선반형 3in1 수건걸이 2size",
+    spec: "3in1 선반형 · 2size",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 16000,
+    salePrice: 14900,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "towel",
+    tone: "stone",
+    image: "https://image.ohousecdn.com/image/central_crop/bucketplace-v2-development/uploads-productions-168506556081728057.jpg/1080/1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 433위) · 오늘의집 · 2027-01-01 14시 확인 판매가 14,900원 · 정가 16,000원(7% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 433위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_2099107&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F2099107&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F2099107"
+  },
+  {
+    id: "ohou-1233083",
+    brand: "영이오브제",
+    name: "로맨틱 피치 조화 꽃다발 세트",
+    spec: "조화 꽃다발 세트",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 30000,
+    salePrice: 26300,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "pot",
+    tone: "blush",
+    image: "https://image.ohousecdn.com/image/central_crop/bucketplace-v2-development/uploads-productions-164670451295206499.jpg/1080/1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 436위) · 오늘의집 · 2027-01-01 14시 확인 판매가 26,300원 · 정가 30,000원(12% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 436위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_1233083&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F1233083&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F1233083"
+  },
+  {
+    id: "ohou-3376346",
+    brand: "제이엠",
+    name: "명품 티크 웨이브 플레이팅 손잡이 도마 핸드메이드 원목 우드 나무",
+    spec: "티크 원목 도마",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 31700,
+    salePrice: 28800,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "pot",
+    tone: "cocoa",
+    image: "https://image.ohousecdn.com/image/central_crop/bucketplace-v2-development/uploads-openapi-24717018-1739866316944.jpg/1080/1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 452위) · 오늘의집 · 2027-01-01 14시 확인 판매가 28,800원 · 정가 31,700원(9% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 452위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_3376346&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F3376346&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F3376346"
+  },
+  {
+    id: "ohou-3453386",
+    brand: "에브리윅",
+    name: "스텐 304 세숫대야 걸이 욕실 거치대 부착식 다라이 홀더 욕실 화장실",
+    spec: "304 스텐 · 세숫대야 걸이",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 3880,
+    salePrice: 2600,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "box",
+    tone: "slate",
+    image: "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-356948055674944.png?w=1080&h=1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 456위) · 오늘의집 · 2027-01-01 14시 확인 판매가 2,600원 · 정가 3,880원(33% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 456위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_3453386&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F3453386&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F3453386"
+  },
+  {
+    id: "ohou-2435537",
+    brand: "살림공간",
+    name: "실리콘 냄비받침대 주방 식탁보호 홈카페",
+    spec: "실리콘 냄비받침대",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 3500,
+    salePrice: 3280,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "pot",
+    tone: "clay",
+    image: "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-354397400133760.jpg?w=1080&h=1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 457위) · 오늘의집 · 2027-01-01 14시 확인 판매가 3,280원 · 정가 3,500원(6% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 457위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_2435537&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F2435537&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F2435537"
+  },
+  {
+    id: "ohou-2709702",
+    brand: "에브리윅",
+    name: "무타공 304 스텐 미니 자석 비누 걸이",
+    spec: "304 스텐 · 자석 비누 걸이",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 5940,
+    salePrice: 3980,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "box",
+    tone: "sage",
+    image: "https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-225311469903936.jpg?w=1080&h=1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 473위) · 오늘의집 · 2027-01-01 14시 확인 판매가 3,980원 · 정가 5,940원(33% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 473위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_2709702&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F2709702&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F2709702"
+  },
+  {
+    id: "ohou-807608",
+    brand: "살림공간",
+    name: "고급나무젓가락정리케이스 빨대정리함",
+    spec: "나무 · 젓가락 정리케이스",
+    platform: "ohou",
+    category: "living",
+    originalPrice: 2500,
+    salePrice: 1950,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "오늘의집 상품 페이지 판매가(sellingPrice) 2027-01-01 14시 확인 · 오늘의집 큐레이터 제휴 링크(회원번호 23311886)",
+    art: "box",
+    tone: "cocoa",
+    image: "https://image.ohousecdn.com/image/central_crop/bucketplace-v2-development/uploads-productions-161956948794887823.JPG/1080/1080",
+    note: "링크프라이스 인기상품 피드 인기 순 (전체 474위) · 오늘의집 · 2027-01-01 14시 확인 판매가 1,950원 · 정가 2,500원(22% 할인)",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 474위 (판매량 비공개 몰)",
+    affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_807608&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F807608&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F807608"
+  },
+  {
+    id: "himart-0053893709",
+    brand: "LG전자",
+    name: "디오스 포터블 1구 인덕션 전기레인지 HEI1V9E",
+    spec: "HEI1V9E · 1구 인덕션",
+    platform: "himart",
+    category: "tech",
+    originalPrice: 188000,
+    salePrice: 139000,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "롯데하이마트 상품 페이지 확인 2027-01-01 14시 (정가·정상가는 하이마트 페이지 표시 기준)",
+    art: "box",
+    tone: "slate",
+    image: "https://static1.e-himart.co.kr/contents/goods/00/53/89/37/09/0053893709__HEI1V9E.CKOR__M_640_640.jpg",
+    note: "링크프라이스 인기상품 피드 (전체 165위) · 롯데하이마트 상품 페이지 확인가 139,000원 (정상가 188,000원 · 26% 할인 · 2027-01-01 14시 확인).",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 165위",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=himart&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fgoods%2FgoodsDetail%3FgoodsNo%3D0053893709"
+  },
+  {
+    id: "himart-0021465170",
+    brand: "브라운",
+    name: "브라운 면도기 62-B1000S",
+    spec: "62-B1000S",
+    platform: "himart",
+    category: "tech",
+    originalPrice: 199000,
+    salePrice: 119000,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "롯데하이마트 상품 페이지 확인 2027-01-01 14시 (정가·정상가는 하이마트 페이지 표시 기준)",
+    art: "speaker",
+    tone: "noir",
+    image: "https://static2.e-himart.co.kr/contents/goods/00/21/46/51/70/0021465170__62-B1000S__M_640_640.jpg",
+    note: "링크프라이스 인기상품 피드 (전체 186위) · 롯데하이마트 상품 페이지 확인가 119,000원 (정상가 199,000원 · 40% 할인 · 2027-01-01 14시 확인).",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 186위",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=himart&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fgoods%2FgoodsDetail%3FgoodsNo%3D0021465170"
+  },
+  {
+    id: "himart-0018726897",
+    brand: "LG전자",
+    name: "LG 오브제 전자레인지 MWJ25E (25L,1000W ,절전기능)",
+    spec: "25L · 1000W · MWJ25E",
+    platform: "himart",
+    category: "tech",
+    originalPrice: 293000,
+    salePrice: 226000,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "롯데하이마트 상품 페이지 확인 2027-01-01 14시 (정가·정상가는 하이마트 페이지 표시 기준)",
+    art: "box",
+    tone: "stone",
+    image: "https://static2.e-himart.co.kr/contents/goods/00/18/72/68/97/0018726897__MWJ25E.CKOR__M_640_640.jpg",
+    note: "링크프라이스 인기상품 피드 (전체 188위) · 롯데하이마트 상품 페이지 확인가 226,000원 (정상가 293,000원 · 23% 할인 · 2027-01-01 14시 확인).",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 188위",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=himart&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fgoods%2FgoodsDetail%3FgoodsNo%3D0018726897"
+  },
+  {
+    id: "himart-0071730449",
+    brand: "앤커",
+    name: "[한정특가] 앤커 파워뱅크 20000mAh 87W C타입 케이블 일체형 A1118",
+    spec: "20000mAh · 87W · A1118",
+    platform: "himart",
+    category: "tech",
+    originalPrice: 99000,
+    salePrice: 57000,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "롯데하이마트 상품 페이지 확인 2027-01-01 14시 (정가·정상가는 하이마트 페이지 표시 기준)",
+    art: "speaker",
+    tone: "slate",
+    image: "https://static1.e-himart.co.kr/contents/goods/00/71/73/04/49/0071730449__ANKER_A1118H11__M_640_640.jpg",
+    note: "링크프라이스 인기상품 피드 (전체 198위) · 롯데하이마트 상품 페이지 확인가 57,000원 (정상가 99,000원 · 42% 할인 · 2027-01-01 14시 확인).",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 198위",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=himart&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fgoods%2FgoodsDetail%3FgoodsNo%3D0071730449"
+  },
+  {
+    id: "himart-0049455364",
+    brand: "LG전자",
+    name: "[1등급] 360플러스 22평형 2단 공기청정기 AS235DWSA (22평 74.7㎡) 크리미스노우",
+    spec: "22평형 · AS235DWSA",
+    platform: "himart",
+    category: "tech",
+    originalPrice: 1299000,
+    salePrice: 769000,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "롯데하이마트 상품 페이지 확인 2027-01-01 14시 (정가·정상가는 하이마트 페이지 표시 기준)",
+    art: "box",
+    tone: "blush",
+    image: "https://static2.e-himart.co.kr/contents/goods/00/49/45/53/64/0049455364__AS235DWSA.AKOR__M_640_640.jpg",
+    note: "링크프라이스 인기상품 피드 (전체 200위) · 롯데하이마트 상품 페이지 확인가 769,000원 (정상가 1,299,000원 · 41% 할인 · 2027-01-01 14시 확인).",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 200위",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=himart&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fgoods%2FgoodsDetail%3FgoodsNo%3D0049455364"
+  },
+  {
+    id: "himart-0062939144",
+    brand: "앤커",
+    name: "앤커 랩탑 파워뱅크25000mAh 165W 보조배터리 블랙 A1695",
+    spec: "25000mAh · 165W · A1695",
+    platform: "himart",
+    category: "tech",
+    originalPrice: 150000,
+    salePrice: 89000,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "롯데하이마트 상품 페이지 확인 2027-01-01 14시 (정가·정상가는 하이마트 페이지 표시 기준)",
+    art: "speaker",
+    tone: "noir",
+    image: "https://static1.e-himart.co.kr/contents/goods/00/62/93/91/44/0062939144__ANKER_A1695H11__M_640_640.jpg",
+    note: "링크프라이스 인기상품 피드 (전체 201위) · 롯데하이마트 상품 페이지 확인가 89,000원 (정상가 150,000원 · 41% 할인 · 2027-01-01 14시 확인).",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 201위",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=himart&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fgoods%2FgoodsDetail%3FgoodsNo%3D0062939144"
+  },
+  {
+    id: "himart-0071687215",
+    brand: "앤커",
+    name: "Anker 나노 22.5W 고속 충전 미니 도킹형 보조배터리 5000mAh 블랙 A1653",
+    spec: "5000mAh · 22.5W · A1653",
+    platform: "himart",
+    category: "tech",
+    originalPrice: 49900,
+    salePrice: 29900,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "롯데하이마트 상품 페이지 확인 2027-01-01 14시 (정가·정상가는 하이마트 페이지 표시 기준)",
+    art: "speaker",
+    tone: "slate",
+    image: "https://static2.e-himart.co.kr/contents/goods/00/71/68/72/15/0071687215__ANKER_A1653011__M_640_640.jpg",
+    note: "링크프라이스 인기상품 피드 (전체 202위) · 롯데하이마트 상품 페이지 확인가 29,900원 (정상가 49,900원 · 40% 할인 · 2027-01-01 14시 확인).",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 202위",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=himart&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fgoods%2FgoodsDetail%3FgoodsNo%3D0071687215"
+  },
+  {
+    id: "himart-0025192987",
+    brand: "필립스",
+    name: "필립스 세라믹 PTC히터 온풍기 CX-5120/11 [App연동/12시간타이머/5~35도 온도설정]",
+    spec: "CX-5120/11 · 세라믹 PTC 히터",
+    platform: "himart",
+    category: "tech",
+    originalPrice: 179000,
+    salePrice: 109000,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "롯데하이마트 상품 페이지 확인 2027-01-01 14시 (정가·정상가는 하이마트 페이지 표시 기준)",
+    art: "box",
+    tone: "ochre",
+    image: "https://static1.e-himart.co.kr/contents/goods/00/25/19/29/87/0025192987__CX-5120__M_640_640.jpg",
+    note: "링크프라이스 인기상품 피드 (전체 203위) · 롯데하이마트 상품 페이지 확인가 109,000원 (정상가 179,000원 · 39% 할인 · 2027-01-01 14시 확인).",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 203위",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=himart&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fgoods%2FgoodsDetail%3FgoodsNo%3D0025192987"
+  },
+  {
+    id: "himart-0053723460",
+    brand: "LG전자",
+    name: "[혜택가 92만원대] LG 코드제로 오브제컬렉션 A9S 청소기 스팀물걸레/침구 카밍베이지 AX958BWE",
+    spec: "AX958BWE · 스팀물걸레",
+    platform: "himart",
+    category: "tech",
+    originalPrice: 1610000,
+    salePrice: 1070000,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-01T15:10:00+09:00",
+    priceSource: "롯데하이마트 상품 페이지 확인 2027-01-01 14시 (정가·정상가는 하이마트 페이지 표시 기준)",
+    art: "box",
+    tone: "sand",
+    image: "https://static2.e-himart.co.kr/contents/goods/00/53/72/34/60/0053723460__AX958BWE.BKOR1__M_640_640.jpg",
+    note: "링크프라이스 인기상품 피드 (전체 204위) · 롯데하이마트 상품 페이지 확인가 1,070,000원 (정상가 1,610,000원 · 34% 할인 · 2027-01-01 14시 확인).",
+    selectionBasis: "인기순 — 링크프라이스 인기상품 피드 전체 204위",
+    affiliateUrl: "https://click.linkprice.com/click.php?m=himart&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.e-himart.co.kr%2Fapp%2Fgoods%2FgoodsDetail%3FgoodsNo%3D0053723460"
   }
 ];
