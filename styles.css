@@ -926,6 +926,28 @@ img, svg { display: block; }
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* 몰별 가격 안내 라벨 — 가격 아래 작은 한 줄 보조 라벨 (G마켓 쿠폰가 기준 · 하이마트 카드 최대혜택가 별도 · 토스쇼핑 앱에서 최종가 확인) */
+.price-guide {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: #6E6961;
+  white-space: nowrap;
+}
+.price-guide::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  flex: none;
+}
 .card__actions {
   margin-top: 10px;
   padding-top: 8px;
@@ -1347,6 +1369,8 @@ img, svg { display: block; }
 .modal__was { font-size: 15px; font-weight: 500; color: #6E6961; text-decoration: line-through; font-variant-numeric: tabular-nums; }
 .modal__price-sub { margin-top: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .modal__save { font-size: 14px; font-weight: 700; color: var(--burgundy); font-variant-numeric: tabular-nums; }
+.modal__price-guide { margin-top: 9px; font-size: 13px; line-height: 1.55; color: #6E6961; word-break: keep-all; }
+.modal__price-guide b { font-weight: 700; color: #2B2823; margin-right: 4px; }
 
 .history { margin-top: 16px; }
 .history__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -1828,6 +1852,7 @@ img, svg { display: block; }
   .price-now small { font-size: 13px; }
   .price-was { font-size: 13px; }
   .card__save { font-size: 13px; }
+  .price-guide { font-size: 11.5px; gap: 4px; }
   .card__actions { margin-top: 8px; padding-top: 7px; gap: 5px; }
   .act-btn { height: 40px; font-size: 13px; gap: 3px; padding: 0 2px; }
   .act-btn svg { width: 13px; height: 13px; }
@@ -2192,6 +2217,7 @@ body { background: #FFFFFF; }
   .price-now small { font-size: 11px; }
   .price-was { font-size: 11.5px; }
   .card__save { font-size: 11px; }
+  .price-guide { font-size: 10.5px; gap: 3px; }
   .badge { height: 20px; padding: 0 5px; font-size: 10px; }
   .rank-badge { min-width: 26px; height: 21px; font-size: 11.5px; padding: 0 4px; }
   .platform-tag { height: 18px; padding: 0 5px; font-size: 10px; }

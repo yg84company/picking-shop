@@ -1,5 +1,5 @@
 /* ============================================================
-   PICKING SHOP · 피킹샵 — 상품 데이터 (items.js) · 2027-01-01 20시 전 몰 점검 (14차 배치 · 신규 15개 · 제거 1개 · 총 1053개)
+   PICKING SHOP · 피킹샵 — 상품 데이터 (items.js) · 2027-01-01 23시 가격 감사 반영 (15차 배치/v21 · 가격 정정 6개 · 제거 2개 · 총 1051개)
    ※ 실제 상품 페이지·제휴 프로그램에서 확인한 상품만 수록했습니다.
    ※ 상품명·판매가·정가·할인율은 확인 시점 기준이며, 쇼핑몰 사정(쿠폰·타임딜·재고)에 따라 달라질 수 있습니다.
    ※ affiliateUrl: 쿠팡 파트너스 간편링크(원문 그대로) / 링크프라이스(계정 A100713321) 딥링크 / 오늘의집 큐레이터(회원번호 23311886).
@@ -41,6 +41,11 @@
       제외: 기존 상품과 같은 이미지의 용량·구성 변형 6건(스파클 생수 24개·꿀Brix 감귤 5kg·제주 감귤 10kg·피죤 락스세제·리프레쉬 오징어 300g·행복레시피 양말 1세트) · 토스 상품 페이지 판매 종료 후보 4건.
       링크프라이스 인기상품 피드(popularProducts API · 474개)는 오후 14시와 동일 목록(신규 0)이라 G마켓·오늘의집·하이마트 신규 없음.
       롯데온 28개는 403(Incapsula) 차단으로 가격 미확인(링크 302 정상) · 토스쇼핑 가격 미노출 · 쿠팡 23개 403 봇 차단.
+   ※ 15차 배치/v21(2027-01-01 23시 가격 전수 감사 반영 · 가격 정정 6개 · 제거 2개 · 총 1051개): 실페이지 가격 확인 300개 중 불일치 3개(G마켓) 정정 —
+      gmarket-4919595430 13,900→14,340원 · gmarket-3094789285 16,890→16,900원 · gmarket-4919756450 30,980→30,970원 (모두 실제 페이지 쿠폰가 기준).
+      토스쇼핑 집계 2곳 이상 일치 3개 정정 — toss-1993953571 9,600→17,450원 · toss-1315696129 17,980→14,454원 · toss-34732421 26,020→28,010원.
+      제거 2개: 랭킹박스 추적 404(기록 없음) coupang-8744029184 오리온 비쵸비 · coupang-9769599435 블랙야크 롱패딩 → 쿠팡 23→21개.
+      몰별 가격 안내 라벨 추가: G마켓 "쿠폰가 기준" · 하이마트 "카드 최대혜택가 별도" · 토스쇼핑 "앱에서 최종가 확인".
    ※ image: 쇼핑몰 공식 상품 사진 URL (쿠팡 CDN / 토스쇼핑 CDN / 오늘의집 CDN).
    ※ art / tone: 이미지 로드 실패 시 폴백으로 쓰는 오리지널 SVG 일러스트 종류와 색조.
    ============================================================ */
@@ -1060,15 +1065,15 @@ window.PICKING_ITEMS = [
     platform: "toss",
     category: "food",
     originalPrice: 27900,
-    salePrice: 9600,
+    salePrice: 17450,
     verifiedToday: true,
     isToday: true,
     collectedAt: "2026-12-29T02:10:00+09:00",
-    priceSource: "링크프라이스(계정 A100713321) 토스쇼핑 딥링크 · 가격·순위는 랭킹박스 토스쇼핑 베스트 랭킹 12월 29일 기준 · 상품명·이미지·판매 여부는 토스쇼핑 상품 페이지에서 확인",
+    priceSource: "링크프라이스(계정 A100713321) 토스쇼핑 딥링크 · 가격·순위는 랭킹박스 토스쇼핑 베스트 랭킹 12월 29일 기준 · 상품명·이미지·판매 여부는 토스쇼핑 상품 페이지에서 확인 · 2027-01-01 23시 집계 대조 정정(앱에서 최종가 확인) — 애드리띵 17,450원 · 투데모아 17,900원",
     art: "egg",
     tone: "noir",
     image: "https://shopping.toss.im/live/taca/ai/MDcwYWEw/QVBXL3pSdWM4OGpqQXRjaDIvTWN2aGpUeG5BNEE5SkxvYWxTeEMvWGVvNTA.png",
-    note: "토스쇼핑 베스트 랭킹 11위 (12월 29일 판매·인기순) · 리뷰 1,841개 · 식품 > 신선식품",
+    note: "토스쇼핑 베스트 랭킹 11위 (12월 29일 판매·인기순) · 리뷰 1,841개 · 식품 > 신선식품 · 2027-01-01 23시 집계 대조 정정(앱에서 최종가 확인) · 애드리띵 17,450원 · 투데모아 17,900원",
     selectionBasis: "판매·인기순 — 랭킹박스 토스쇼핑 전체 베스트 랭킹 11위 (12월 29일)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1993953571"
   },
@@ -2362,15 +2367,15 @@ window.PICKING_ITEMS = [
     platform: "toss",
     category: "food",
     originalPrice: 20000,
-    salePrice: 17980,
+    salePrice: 14454,
     verifiedToday: true,
     isToday: true,
     collectedAt: "2026-12-29T02:10:00+09:00",
-    priceSource: "링크프라이스(계정 A100713321) 토스쇼핑 딥링크 · 가격·순위는 랭킹박스 토스쇼핑 베스트 랭킹 12월 29일 기준 · 상품명·이미지·판매 여부는 토스쇼핑 상품 페이지에서 확인",
+    priceSource: "링크프라이스(계정 A100713321) 토스쇼핑 딥링크 · 가격·순위는 랭킹박스 토스쇼핑 베스트 랭킹 12월 29일 기준 · 상품명·이미지·판매 여부는 토스쇼핑 상품 페이지에서 확인 · 2027-01-01 23시 집계 대조 정정(앱에서 최종가 확인) — 애드리띵 14,454원 · 투데모아 15,257원",
     art: "box",
     tone: "sage",
     image: "https://shopping.toss.im/live/temp/2026-05-12/82e640e6-50d9-4ae2-b634-462123476bc0.jpeg",
-    note: "토스쇼핑 베스트 랭킹 83위 (12월 29일 판매·인기순) · 리뷰 19,531개 · 식품 > 가공/즉석식품",
+    note: "토스쇼핑 베스트 랭킹 83위 (12월 29일 판매·인기순) · 리뷰 19,531개 · 식품 > 가공/즉석식품 · 2027-01-01 23시 집계 대조 정정(앱에서 최종가 확인) · 애드리띵 14,454원 · 투데모아 15,257원",
     selectionBasis: "판매·인기순 — 랭킹박스 토스쇼핑 전체 베스트 랭킹 83위 (12월 29일)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1315696129"
   },
@@ -2677,15 +2682,15 @@ window.PICKING_ITEMS = [
     platform: "gmarket",
     category: "living",
     originalPrice: 19200,
-    salePrice: 16890,
+    salePrice: 16900,
     verifiedToday: true,
     isToday: true,
     collectedAt: "2026-12-29T02:10:00+09:00",
-    priceSource: "G마켓 상품 페이지 표시가 2027-01-01 10시 재확인 · G마켓 실제 제휴 링크",
+    priceSource: "G마켓 상품 페이지 쿠폰가 2027-01-01 23시 재확인(16,890→16,900원) · G마켓 실제 제휴 링크",
     art: "tissue",
     tone: "blush",
     image: "https://gdimg.gmarket.co.kr/3094789285/goodsimage?ver=39228559773",
-    note: "링크프라이스 인기상품 피드 판매량 순 (전체 14위 · 판매 124건) · G마켓 · 2027-01-01 10시 실제 판매가 16,890원 · 정가 19,200원(12% 할인)",
+    note: "링크프라이스 인기상품 피드 판매량 순 (전체 14위 · 판매 124건) · G마켓 · 2027-01-01 23시 실제 쿠폰가 16,900원 · 정가 19,200원(12% 할인)",
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 14위 · 판매량 124건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D3094789285"
   },
@@ -9094,26 +9099,6 @@ window.PICKING_ITEMS = [
     affiliateUrl: "https://link.coupang.com/a/jRRPaCKTh6"
   },
 
-  {
-    id: "coupang-8744029184",
-    brand: "오리온",
-    name: "오리온 비쵸비 비스켓, 125g, 3개",
-    spec: "125g · 3개",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 5430,
-    salePrice: 5430,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 살때(salttae.kr) 12월 28일 확인가 기준",
-    art: "box",
-    tone: "ochre",
-    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/140143762153152-8019c766-7088-4254-8f92-6ffe41dd3ddc.jpg",
-    note: "쿠팡 핫딜 · 살때 가격 추적 12월 28일 확인가 5,430원 · 정가 미표기",
-    selectionBasis: "판매·인기순 — 살때·핫딜닷쿨 쿠팡 가격 추적 (12월 28일)",
-    affiliateUrl: "https://link.coupang.com/a/jRRP8h1ZzE"
-  },
 
   {
     id: "coupang-218520566",
@@ -9178,26 +9163,6 @@ window.PICKING_ITEMS = [
     affiliateUrl: "https://link.coupang.com/a/jRRT5xaMbA"
   },
 
-  {
-    id: "coupang-9769599435",
-    brand: "블랙야크",
-    name: "블랙야크 P-CG 롱패딩 겨울 방한 패딩점퍼",
-    spec: "롱패딩 · 겨울 방한",
-    platform: "coupang",
-    category: "fashion",
-    originalPrice: 279000,
-    salePrice: 279000,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 핫딜닷쿨 쿠팡 일반가 추적 12월 29일 기준",
-    art: "sweater",
-    tone: "stone",
-    image: "https://thumbnail4.coupangcdn.com/thumbnails/remote/512x512ex/image/vendor_inventory/3914/19a8008d698970de8fb230e3d2426dd3eba12b8c58eb2c9c25c8d193f754.png",
-    note: "쿠팡 일반가 12월 29일 확인 · 정가 미표기 · 기록 기간 최저 159,000원(핫딜닷쿨)",
-    selectionBasis: "판매·인기순 — 핫딜닷쿨 쿠팡 랭킹 추적 (12월 29일, 카테고리 최고 2위)",
-    affiliateUrl: "https://link.coupang.com/a/jRRU5SoCn6"
-  },
 
   {
     id: "toss-2649101047",
@@ -12402,15 +12367,15 @@ window.PICKING_ITEMS = [
     platform: "gmarket",
     category: "food",
     originalPrice: 23900,
-    salePrice: 13900,
+    salePrice: 14340,
     verifiedToday: true,
     isToday: true,
     collectedAt: "2026-12-29T17:20:00+09:00",
-    priceSource: "G마켓 상품 페이지 표시가 2027-01-01 10시 재확인 · G마켓 실제 제휴 링크",
+    priceSource: "G마켓 상품 페이지 쿠폰가 2027-01-01 23시 재확인(13,900→14,340원) · G마켓 실제 제휴 링크",
     art: "box",
     tone: "sage",
     image: "https://gdimg.gmarket.co.kr/4919595430/still/300?ver=1798096877",
-    note: "G마켓 베스트(식품) 4위 (12월 29일) · 무료배송 · 2027-01-01 10시 실제 판매가 13,900원 · 정가 23,900원(42% 할인)",
+    note: "G마켓 베스트(식품) 4위 (12월 29일) · 무료배송 · 2027-01-01 23시 실제 쿠폰가 14,340원 · 정가 23,900원(40% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4919595430"
   },
 
@@ -12522,15 +12487,15 @@ window.PICKING_ITEMS = [
     platform: "gmarket",
     category: "food",
     originalPrice: 38710,
-    salePrice: 30980,
+    salePrice: 30970,
     verifiedToday: true,
     isToday: true,
     collectedAt: "2026-12-29T17:20:00+09:00",
-    priceSource: "G마켓 상품 페이지 표시가 2026-12-31 10시 재확인 · G마켓 실제 제휴 링크",
+    priceSource: "G마켓 상품 페이지 쿠폰가 2027-01-01 23시 재확인(30,980→30,970원) · G마켓 실제 제휴 링크",
     art: "meat",
     tone: "sand",
     image: "https://gdimg.gmarket.co.kr/4919756450/still/300?ver=1798445806",
-    note: "G마켓 베스트(식품) 20위 (12월 29일) · 쿠폰적용가 · 할인율 20% · 무료배송 · 2026-12-31 10시 실제 판매가 30,980원 · 정가 38,710원(20% 할인)",
+    note: "G마켓 베스트(식품) 20위 (12월 29일) · 쿠폰적용가 · 할인율 20% · 무료배송 · 2027-01-01 23시 실제 쿠폰가 30,970원 · 정가 38,710원(20% 할인)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=3&l_cd2=q&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4919756450"
   },
 
@@ -19684,16 +19649,16 @@ window.PICKING_ITEMS = [
     platform: "toss",
     category: "tech",
     originalPrice: 70000,
-    salePrice: 26020,
+    salePrice: 28010,
     verifiedToday: true,
     isToday: true,
     collectedAt: "2027-01-01T10:50:00+09:00",
-    priceSource: "링크프라이스(계정 A100713321) 토스쇼핑 딥링크 · 가격·정가는 2027년 1월 1일 10시 투데모아 토스쇼핑 집계 기준 · 상품명·이미지·판매 여부는 toss.shopping 상품 페이지에서 확인",
+    priceSource: "링크프라이스(계정 A100713321) 토스쇼핑 딥링크 · 가격·정가는 2027년 1월 1일 10시 투데모아 토스쇼핑 집계 기준 · 상품명·이미지·판매 여부는 toss.shopping 상품 페이지에서 확인 · 2027-01-01 23시 집계 대조 정정(앱에서 최종가 확인) — 애드리띵·랭킹박스 28,010원",
     art: "speaker",
     tone: "blush",
     image: "https://shopping.toss.im/live/temp/2025-12-12/9ff8c7ad-6b5a-4849-be26-e4c062f74c37.jpeg",
-    note: "토스쇼핑 인기 특가 · 정가 대비 63% 할인 · 무료배송 · 2027-01-01 10시 확인",
-    selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 10시 집계 (할인율 63%)",
+    note: "토스쇼핑 인기 특가 · 정가 대비 60% 할인 · 무료배송 · 2027-01-01 23시 집계 대조 정정(앱에서 최종가 확인) · 애드리띵·랭킹박스 28,010원",
+    selectionBasis: "토스쇼핑 신규 특가 — 2027-01-01 23시 집계 대조 정정 (할인율 60%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F34732421"
   },
 

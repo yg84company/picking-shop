@@ -24,6 +24,22 @@
   const rangeMap = new Map(CFG.discountRanges.map((r) => [r.id, r]));
   const priceRangeMap = new Map(CFG.priceRanges.map((r) => [r.id, r]));
 
+  /* 몰별 가격 안내 라벨 — 카드 가격 아래 작은 한 줄 보조 라벨 + 상세 모달 1줄 설명 */
+  const PRICE_GUIDE = {
+    gmarket: {
+      label: '쿠폰가 기준',
+      note: 'G마켓은 쿠폰을 받아 적용한 쿠폰가 기준입니다. 쿠폰을 적용하지 않으면 페이지의 판매가가 더 높게 보일 수 있어요.',
+    },
+    himart: {
+      label: '카드 최대혜택가 별도',
+      note: '하이마트 표시가는 총 합계금액 기준이며, 카드·간편결제 즉시할인을 적용한 최대혜택가는 결제 시 별도로 더 낮을 수 있어요.',
+    },
+    toss: {
+      label: '앱에서 최종가 확인',
+      note: '토스쇼핑은 웹에서 가격을 표시하지 않아요. 토스 앱에서 최종 결제 가격을 확인해 주세요.',
+    },
+  };
+
   const state = {
     view: 'top100',   // 'top100' = 홈(전체 300개) | 'rank100' = 인기·판매순위 TOP 100 | 'edit' = 오늘의 에디트
     mode: 'grid',     // 'grid' = 바둑판형 (기본) | 'list' = 리스트형
@@ -67,6 +83,8 @@
       dateLabel: collectedLabel(it.collectedAt),
       platformLabel: platformMap.get(it.platform) || it.platform,
       categoryLabel: categoryMap.get(it.category) || it.category,
+      priceLabel: (PRICE_GUIDE[it.platform] || {}).label || '',
+      priceGuideNote: (PRICE_GUIDE[it.platform] || {}).note || '',
       order: idx,
     };
   });
@@ -992,6 +1010,7 @@
             <span class="price-now">${fmt(it.salePrice)}<small>원</small></span>
             <span class="price-was">${fmt(it.originalPrice)}원</span>
             <span class="card__save">${fmt(it.saveAmount)}원 할인</span>
+            ${it.priceLabel ? `<span class="price-guide">${esc(it.priceLabel)}</span>` : ''}
           </div>
           <div class="card__actions">${actButtons(it)}</div>
         </div>
@@ -1035,6 +1054,7 @@
             <span class="price-was">${fmt(it.originalPrice)}원</span>
           </div>
           <span class="card__save">${fmt(it.saveAmount)}원 할인</span>
+          ${it.priceLabel ? `<span class="price-guide">${esc(it.priceLabel)}</span>` : ''}
           <div class="rank-row__actions">${actButtons(it)}</div>
         </div>
       </article>`;
@@ -1922,6 +1942,7 @@
           ${it.verifiedToday ? '<span class="badge badge--low">오늘 확인</span>' : ''}
           <span class="modal__save">정가 대비 ${fmt(it.saveAmount)}원 절약</span>
         </div>
+        ${it.priceLabel ? `<p class="modal__price-guide"><b>${esc(it.priceLabel)}</b> ${esc(it.priceGuideNote)}</p>` : ''}
       </div>
 
       ${historyBlock}
