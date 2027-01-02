@@ -1,5 +1,5 @@
 /* ============================================================
-   PICKING SHOP · 피킹샵 — 상품 데이터 (items.js) · 2027-01-02 10시 전 몰 점검 (16차 배치/v22 · 신규 115개 · 가격 정정 4개 · 총 1166개)
+   PICKING SHOP · 피킹샵 — 상품 데이터 (items.js) · 2027-01-02 쿠팡 전면 교체 (17차 배치/v23 · 쿠팡 21→37개 · 총 1182개)
    ※ 실제 상품 페이지·제휴 프로그램에서 확인한 상품만 수록했습니다.
    ※ 상품명·판매가·정가·할인율은 확인 시점 기준이며, 쇼핑몰 사정(쿠폰·타임딜·재고)에 따라 달라질 수 있습니다.
    ※ affiliateUrl: 쿠팡 파트너스 간편링크(원문 그대로) / 링크프라이스(계정 A100713321) 딥링크 / 오늘의집 큐레이터(회원번호 23311886).
@@ -52,230 +52,17 @@
       제외: 기존 상품의 용량·구성·색상 변형 15건(감귤 5kg·스파클 생수 24개·제주 감귤 10kg·제주 감귤 중대과·떡갈비 750g 3개·하루견과 20봉·라이크밀 2개·대원PG 왕족발 3개·김해 뒷고기 6팩·아이리버 화이트·그린올린 경기미 10kg·베베앙 물티슈 10팩·이씨네 총각김치 2kg·꿀이구마 약과 20개·라이크밀 3통) · 유사 중복 2건(꿀고구마·쿠션양말) · 후보 내 중복 2건(웅진 애사비 파인애플·로카 조거팬츠 네이비).
       링크프라이스 인기상품 피드(popularProducts API · 474개)는 2027-01-01 20시와 바이트 동일(신규 0)이라 G마켓·오늘의집·하이마트·뉴퍼마켓 신규 없음.
       롯데온 28개는 403(Incapsula) 차단으로 가격 미확인(링크 302 정상) · 토스쇼핑 가격 미노출 · 쿠팡 21개 403 봇 차단.
+   ※ 17차 배치/v23(2027-01-02 · 쿠팡 전면 교체 · 총 1182개): 기존 쿠팡 상품 21개를 전부 삭제하고, 영근님이 직접 발급해 전달한 쿠팡 파트너스 간편링크 37개(원문 그대로 보존)로 교체했습니다.
+      링크 37개 모두 link.coupang.com/a/… 리다이렉트에서 상품번호(productId·itemId)를 확인했고, 상품명·대표 이미지(쿠팡 CDN, HTTP 200 37/37)·가격·정가는
+      쿠팡 파트너스 API 가격 추적 서비스(바닥가·랭킹박스·로우차트·최저가·바이찬스)와 골드박스 집계(대한민국 초특가·로켓트루·핫딜위키)·쿠팡 상품 페이지로 확인했습니다.
+      쿠팡은 로봇 차단(403)으로 상품 페이지에 직접 접속할 수 없어, 가격은 쿠팡 파트너스 공식 API를 쓰는 공개 추적 서비스의 확인 시점 값을 priceSource·note에 그대로 적었습니다.
+      일부 상품은 와우회원가 기준(대전 아쿠아리움 입장권)이거나 전일 확인값(헤어센틱·해표 콩기름·CJ 맛밤·빼빼로 · 2027-01-01)이며, 오리온 왕꿈틀이 젤리(67g×8개)는 2026-12-15 마지막 확인값입니다.
+      정가는 확인된 상품만 표기했고(정가 미표기는 판매가와 같은 값으로 두고 note에 명시), 나머지 6개 몰(토스 817 · 뉴퍼 99 · G마켓 99 · 오늘의집 87 · 롯데온 28 · 하이마트 15 = 1,145개)은 변경하지 않았습니다.
+      최종: 토스쇼핑 817 · 뉴퍼마켓 99 · G마켓 99 · 오늘의집 87 · 쿠팡 37 · 롯데온 28 · 하이마트 15 = 1182개.
    ※ image: 쇼핑몰 공식 상품 사진 URL (쿠팡 CDN / 토스쇼핑 CDN / 오늘의집 CDN).
    ※ art / tone: 이미지 로드 실패 시 폴백으로 쓰는 오리지널 SVG 일러스트 종류와 색조.
    ============================================================ */
 window.PICKING_ITEMS = [
-
-  {
-    id: "coupang-9242914",
-    brand: "오랄비",
-    name: "오랄비 고탄력 초미세모 그린티 랜덤색상",
-    spec: "그린티 랜덤색상",
-    platform: "coupang",
-    category: "living",
-    originalPrice: 26200,
-    salePrice: 13500,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T01:20:00+09:00",
-    priceSource: "쿠팡 파트너스 링크 · 가격은 랭킹박스(쿠팡 파트너스 API 가격 추적) 12월 28일 확인",
-    art: "tube",
-    tone: "sage",
-    image: "https://image8.coupangcdn.com/image/retail/images/208019942026684-9d2dbe1c-401e-449c-b46b-321c3700024d.jpg",
-    note: "쿠팡 골드박스 특가 12월 28일 확인 · 정가 26,200원 · 추적 최저 12,250원",
-    affiliateUrl: "https://link.coupang.com/a/jQ4rzeODsq"
-  },
-
-  {
-    id: "coupang-7991324082",
-    brand: "이지엔",
-    name: "이지엔 EZn이지엔 위생장갑 플러스, 500개입, 1개",
-    spec: "500개입 · 1개",
-    platform: "coupang",
-    category: "living",
-    originalPrice: 22260,
-    salePrice: 12370,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T01:21:00+09:00",
-    priceSource: "쿠팡 파트너스 링크 · 가격은 랭킹박스(쿠팡 파트너스 API 가격 추적) 12월 28일 확인",
-    art: "pouch",
-    tone: "slate",
-    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/700x700ex/image/retail/images/5959831660056-6ec74f32-a549-491e-a62b-6e34a8b1635c.jpg",
-    note: "골드박스 특가 12월 28일 확인 · 정가 22,260원 · 리뷰 5,611개",
-    affiliateUrl: "https://link.coupang.com/a/jQ4kVoTCb6"
-  },
-
-  {
-    id: "coupang-7168704316",
-    brand: "파워에이드",
-    name: "파워에이드 제로",
-    spec: "제로",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 29400,
-    salePrice: 19600,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T01:22:00+09:00",
-    priceSource: "쿠팡 파트너스 링크 · 가격은 랭킹박스(쿠팡 파트너스 API 가격 추적) 12월 28일 확인",
-    art: "waterbottle",
-    tone: "slate",
-    image: "https://image7.coupangcdn.com/image/retail/images/5393230486688-34423626-75ea-47f7-b83c-bd0f3ca24d99.jpg",
-    note: "골드박스 특가 12월 28일 확인 · 정가 29,400원",
-    affiliateUrl: "https://link.coupang.com/a/jQ4mB2PbYO"
-  },
-
-  {
-    id: "coupang-1703093047",
-    brand: "스너글",
-    name: "스너글 초고농축 섬유유연제 오리지널 허거블 코튼 본품",
-    spec: "본품",
-    platform: "coupang",
-    category: "living",
-    originalPrice: 18900,
-    salePrice: 10320,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T01:23:00+09:00",
-    priceSource: "쿠팡 파트너스 링크 · 가격은 랭킹박스(쿠팡 파트너스 API 가격 추적) 12월 28일 확인",
-    art: "oilbottle",
-    tone: "blush",
-    image: "https://image7.coupangcdn.com/image/retail/images/2880720212916693-651639b0-11c5-4c0d-9de4-42b19ad80ecc.jpg",
-    note: "골드박스 특가 12월 28일 확인 · 정가 18,900원",
-    affiliateUrl: "https://link.coupang.com/a/jQ4nrYsBdQ"
-  },
-
-  {
-    id: "coupang-6795965704",
-    brand: "하림",
-    name: "하림 닭가슴살 블랙페퍼",
-    spec: "블랙페퍼",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 19900,
-    salePrice: 16950,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T01:24:00+09:00",
-    priceSource: "쿠팡 파트너스 링크 · 가격은 랭킹박스(쿠팡 파트너스 API 가격 추적) 12월 28일 확인",
-    art: "meat",
-    tone: "blush",
-    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/700x700ex/image/retail/images/244547432190960-a714eca1-b5f1-4e32-99f3-d98c8a66ac6a.jpg",
-    note: "골드박스 특가 12월 28일 확인 · 정가 19,900원",
-    affiliateUrl: "https://link.coupang.com/a/jQ4pNSy3vU"
-  },
-
-  {
-    id: "coupang-185917324",
-    brand: "곰곰",
-    name: "곰곰 새우 볶음밥 (냉동)",
-    spec: "냉동",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 21290,
-    salePrice: 13180,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T01:25:00+09:00",
-    priceSource: "쿠팡 파트너스 링크 · 가격은 랭킹박스(쿠팡 파트너스 API 가격 추적) 12월 28일 확인",
-    art: "box",
-    tone: "ochre",
-    image: "https://image13.coupangcdn.com/image/1025_amir_coupang_oct_80k/d11a/d888fc1a8172f2907da272efc342ce0d6ccafc08bd2b58208c58b3d44efd.jpg",
-    note: "골드박스 특가 12월 28일 확인 · 정가 21,290원 · 5일 기록 중 최저",
-    affiliateUrl: "https://link.coupang.com/a/jQ4qQAoPRc"
-  },
-
-  {
-    id: "coupang-8310482125",
-    brand: "코멧",
-    name: "코멧 천연펄프 미용티슈",
-    spec: "천연펄프",
-    platform: "coupang",
-    category: "living",
-    originalPrice: 16000,
-    salePrice: 8990,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T01:26:00+09:00",
-    priceSource: "쿠팡 파트너스 링크 · 가격은 랭킹박스(쿠팡 파트너스 API 가격 추적) 12월 28일 확인",
-    art: "tissue",
-    tone: "stone",
-    image: "https://img3a.coupangcdn.com/image/retail/images/497809742282-285447ff-e6c0-4a1f-9ec1-5f0c9b0bfa64.jpg",
-    note: "골드박스 특가 12월 28일 확인 · 정가 16,000원 · 15일 기록 중 최저",
-    affiliateUrl: "https://link.coupang.com/a/jQ4ujHM2AC"
-  },
-
-  {
-    id: "coupang-9725928327",
-    brand: "제주삼다수",
-    name: "제주삼다수 그린 무라벨",
-    spec: "그린 무라벨",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 10130,
-    salePrice: 5800,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T01:27:00+09:00",
-    priceSource: "쿠팡 파트너스 링크 · 가격은 랭킹박스(쿠팡 파트너스 API 가격 추적) 12월 28일 확인",
-    art: "waterbottle",
-    tone: "slate",
-    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/700x700ex/image/retail/images/71397957046745-099387ee-dc70-45a1-a05f-c87d648483f5.jpg",
-    note: "12월 28일 확인 · 정가 미표기 상품(추적 98일 평균가 10,130원을 정가로 표시) · 98일 기록 중 최저 · 옵션(용량·수량) 미확인",
-    affiliateUrl: "https://link.coupang.com/a/jQ4zOKgCQu"
-  },
-
-  {
-    id: "coupang-7689270513",
-    brand: "탐사",
-    name: "탐사 샘물",
-    spec: "샘물",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 15990,
-    salePrice: 11490,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T01:28:00+09:00",
-    priceSource: "쿠팡 파트너스 링크 · 가격은 랭킹박스 가격 추적 마지막 확인 12월 25일",
-    art: "waterbottle",
-    tone: "slate",
-    image: "https://img1a.coupangcdn.com/image/retail/images/98506532261218-4e4a00ef-9e41-48ae-9171-9624ed6114cd.jpg",
-    note: "마지막 확인 12월 25일 · 정가 미표기 상품(추적 최고가 15,990원을 정가로 표시) — 이후 가격 변동 가능",
-    affiliateUrl: "https://link.coupang.com/a/jQ4xVsnNCe"
-  },
-
-  {
-    id: "coupang-8002873546",
-    brand: "완전두유",
-    name: "완전두유 검은콩 검은참깨 고칼슘",
-    spec: "검은콩 검은참깨",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 15360,
-    salePrice: 10000,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T01:29:00+09:00",
-    priceSource: "쿠팡 파트너스 링크 · 가격은 랭킹박스 가격 추적 마지막 확인 12월 17일",
-    art: "box",
-    tone: "ochre",
-    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/700x700ex/image/retail/images/212495310701975-13f8840c-6774-4b1d-bea1-939c25cefa78.jpg",
-    note: "12월 17일 골드박스 특가 10,000원 마지막 확인(정가 15,360원) — 이후 가격 변동 가능",
-    affiliateUrl: "https://link.coupang.com/a/jQ4twOnLwa"
-  },
-
-  {
-    id: "coupang-8409693636",
-    brand: "르포스",
-    name: "르포스 남자 기모 레깅스 타이즈 내복 하의 2p",
-    spec: "2p",
-    platform: "coupang",
-    category: "fashion",
-    originalPrice: 49900,
-    salePrice: 15200,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T01:30:00+09:00",
-    priceSource: "쿠팡 파트너스 링크 · 가격은 랭킹박스 가격 추적 마지막 확인 12월 8일",
-    art: "sweater",
-    tone: "noir",
-    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/700x700ex/image/vendor_inventory/48e9/80c7a82a504c8722ae17f3356faa73eb5f9ec55ca5430ae2b44049b4ebd6.png",
-    note: "골드박스 특가 12월 8일 마지막 확인(정가 49,900원) — 이후 가격 변동 가능",
-    affiliateUrl: "https://link.coupang.com/a/jQ4oQnOyya"
-  },
 
   {
     id: "toss-116153501",
@@ -2784,6 +2571,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 82위 · 판매량 56건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4823233229"
   },
+
   {
     id: "gmarket-160930616",
     brand: "찹쌀떡",
@@ -8474,6 +8262,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "오늘의딜(포텐터짐) 특가 — 12월 29일 오늘의딜 페이지 오늘만 22% 상품",
     affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_4199775&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F4199775&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F4199775"
   },
+
   {
     id: "ohou-3776667",
     brand: "삼성전자",
@@ -8955,216 +8744,6 @@ window.PICKING_ITEMS = [
     note: "오늘의집 탄산음료 랭킹 상위 · 12월 29일 판매 중 확인 · 리뷰 726개(4.9) · 쿠폰·토스페이 결제 할인 적용 시 더 낮아질 수 있음",
     selectionBasis: "인기·특가 — 오늘의집 탄산음료 랭킹 상위 (12월 29일 확인)",
     affiliateUrl: "https://link.ohou.se/@ohouse/affiliate?channel=affiliate&sub_id_2=affiliate&sub_id_3=inorganic&campaign=brand_affiliate&term=20261229&ad_creative=53691&ad_group=23311886&content=Production_1659215&deeplink_url=ohouseapp%3A%2F%2Fstore.ohou.se%2Fgoods%2F1659215&fallback_desktop=https%3A%2F%2Fstore.ohou.se%2Fgoods%2F1659215"
-  },
-
-  {
-    id: "coupang-7708594893",
-    brand: "설향",
-    name: "설향 딸기 대과",
-    spec: "옵션·구성 상품 페이지 확인",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 12570,
-    salePrice: 12570,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 랭킹박스 쿠팡 가격 추적 12월 29일 확인",
-    art: "box",
-    tone: "sage",
-    image: "https://image1.coupangcdn.com/image/retail/images/63269731477129-2102c7f3-df7d-4026-a5d1-59bbdfc6bd78.jpg",
-    note: "랭킹박스 12월 29일 확인 가격 12,570원 · 정가 미표기(판매가 기준) · 최저 기록 8,990원보다 40% 비싼, 평소 가격대예요",
-    selectionBasis: "판매·인기순 — 랭킹박스 쿠팡 가격·랭킹 추적 12월 29일",
-    affiliateUrl: "https://link.coupang.com/a/jRRIcey0GX"
-  },
-
-  {
-    id: "coupang-8771465367",
-    brand: "르몽스",
-    name: "르몽스 먼지없는 알러지케어 차렵이불 세트",
-    spec: "옵션·구성 상품 페이지 확인",
-    platform: "coupang",
-    category: "living",
-    originalPrice: 72760,
-    salePrice: 57280,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 랭킹박스 쿠팡 가격 추적 12월 29일 확인",
-    art: "towel",
-    tone: "stone",
-    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/700x700ex/image/vendor_inventory/0a63/ade8d33594d4c2006c386488b003c2eb01650e7c808af38de8bcf57391e9.png",
-    note: "랭킹박스 12월 29일 확인 가격 57,280원 · 정가 72,760원 · 최저 기록 54,000원보다 6% 비싼, 평소 가격대예요",
-    selectionBasis: "판매·인기순 — 랭킹박스 쿠팡 가격·랭킹 추적 12월 29일",
-    affiliateUrl: "https://link.coupang.com/a/jRRI28iYI8"
-  },
-
-  {
-    id: "coupang-7863347721",
-    brand: "유랑캐리어",
-    name: "유랑캐리어 여행용 캐리어 독일소재PC 히노모토 바퀴 하드캐리어",
-    spec: "옵션·구성 상품 페이지 확인",
-    platform: "coupang",
-    category: "living",
-    originalPrice: 189000,
-    salePrice: 124730,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 랭킹박스 쿠팡 가격 추적 9월 2일 확인",
-    art: "box",
-    tone: "clay",
-    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/700x700ex/image/vendor_inventory/4442/15f51a5c94e05ae0e697b4280cdc73934cfa26ab3657ed12c001c4a921cd.jpg",
-    note: "랭킹박스 9월 2일 확인 가격 124,730원 · 정가 189,000원 · 유랑캐리어 여행용 캐리어 독일소재PC 히노모토 바퀴 하드캐리어 쿠팡 마지막 확인 가격 124,730원(9월 2일 기준, 지금 가격·재고와 다를 ",
-    selectionBasis: "판매·인기순 — 랭킹박스 쿠팡 가격·랭킹 추적 9월 2일",
-    affiliateUrl: "https://link.coupang.com/a/jRRJ7RgMHk"
-  },
-
-  {
-    id: "coupang-7655845941",
-    brand: "듀이트리",
-    name: "듀이트리 울트라 S4 인텐시브 스네일 크림, 80ml, 1개",
-    spec: "80ml · 1개",
-    platform: "coupang",
-    category: "beauty",
-    originalPrice: 38000,
-    salePrice: 9540,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 랭킹박스 쿠팡 가격 추적 12월 29일 확인",
-    art: "tube",
-    tone: "sage",
-    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/700x700ex/image/vendor_inventory/3491/95d8f37f22f441f92b8a3e09158fb75496ff5651d50bd85f28a6d17fcb8c.png",
-    note: "랭킹박스 12월 29일 확인 가격 9,540원 · 정가 38,000원 · 기록 2일차 — 최저 9,540원·최고 10,700원",
-    selectionBasis: "판매·인기순 — 랭킹박스 쿠팡 가격·랭킹 추적 12월 29일",
-    affiliateUrl: "https://link.coupang.com/a/jRRKQoFLIi"
-  },
-
-  {
-    id: "coupang-9225706227",
-    brand: "로켓프레시",
-    name: "[로켓프레시] 귤탐 당도선별 11Brix 감귤",
-    spec: "옵션·구성 상품 페이지 확인",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 20900,
-    salePrice: 12990,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 랭킹박스 쿠팡 가격 추적 12월 26일 확인",
-    art: "box",
-    tone: "clay",
-    image: "https://img1a.coupangcdn.com/image/retail/images/794109263576664-2ba8b398-7d86-4899-8769-06cf38ce61ba.jpg",
-    note: "랭킹박스 12월 26일 확인 가격 12,990원 · 정가 20,900원 · [로켓프레시] 귤탐 당도선별 11Brix 감귤 쿠팡 마지막 확인 가격 12,990원(12월 26일 기준, 지금 가격·재고와 다를 수 있어요) —",
-    selectionBasis: "판매·인기순 — 랭킹박스 쿠팡 가격·랭킹 추적 12월 26일",
-    affiliateUrl: "https://link.coupang.com/a/jRRLGN4YGi"
-  },
-
-  {
-    id: "coupang-1232968322",
-    brand: "곰곰",
-    name: "곰곰 신선한 1A 우유",
-    spec: "옵션·구성 상품 페이지 확인",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 2230,
-    salePrice: 2230,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 랭킹박스 쿠팡 가격 추적 12월 29일 확인",
-    art: "waterbottle",
-    tone: "blush",
-    image: "https://img2c.coupangcdn.com/image/retail/images/233351842351776-df7a26c5-d4b8-4870-8646-5751ecddce86.jpg",
-    note: "랭킹박스 12월 29일 확인 가격 2,230원 · 정가 미표기(판매가 기준) · 62일 기록 중 지금이 가장 싸요",
-    selectionBasis: "판매·인기순 — 랭킹박스 쿠팡 가격·랭킹 추적 12월 29일",
-    affiliateUrl: "https://link.coupang.com/a/jRRNkSfUFU"
-  },
-
-  {
-    id: "coupang-7869554357",
-    brand: "동원샘물",
-    name: "동원샘물 무라벨",
-    spec: "옵션·구성 상품 페이지 확인",
-    platform: "coupang",
-    category: "living",
-    originalPrice: 6330,
-    salePrice: 6330,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 랭킹박스 쿠팡 가격 추적 12월 23일 확인",
-    art: "box",
-    tone: "cocoa",
-    image: "https://img5c.coupangcdn.com/image/retail/images/72118911526235-307e16d6-4196-4c54-8ea0-c9a9d10fe1ab.png",
-    note: "랭킹박스 12월 23일 확인 가격 6,330원 · 정가 미표기(판매가 기준)",
-    selectionBasis: "판매·인기순 — 랭킹박스 쿠팡 가격·랭킹 추적 12월 23일",
-    affiliateUrl: "https://link.coupang.com/a/jRRPaCKTh6"
-  },
-
-  {
-    id: "coupang-218520566",
-    brand: "돌",
-    name: "돌 스위티오 바나나",
-    spec: "옵션·구성 상품 페이지 확인",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 5240,
-    salePrice: 4100,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 랭킹박스 쿠팡 가격 추적 12월 14일 확인",
-    art: "box",
-    tone: "sand",
-    image: "https://img1c.coupangcdn.com/image/retail/images/8649858122128038-12a782c6-705b-4dbd-816d-d4ef6bcc62d8.jpg",
-    note: "랭킹박스 12월 14일 확인 가격 4,100원 · 정가 5,240원 · 돌 스위티오 바나나 쿠팡 마지막 확인 가격 4,100원(12월 14일 기준, 지금 가격·재고와 다를 수 있어요) — 추적 최저 3,990원(8월",
-    selectionBasis: "판매·인기순 — 랭킹박스 쿠팡 가격·랭킹 추적 12월 14일",
-    affiliateUrl: "https://link.coupang.com/a/jRRQZnGmbI"
-  },
-
-  {
-    id: "coupang-1271113288",
-    brand: "곰곰",
-    name: "곰곰 무항생제 신선한 특란",
-    spec: "옵션·구성 상품 페이지 확인",
-    platform: "coupang",
-    category: "living",
-    originalPrice: 8080,
-    salePrice: 8080,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 랭킹박스 쿠팡 가격 추적 12월 29일 확인",
-    art: "box",
-    tone: "ochre",
-    image: "https://img2c.coupangcdn.com/image/retail/images/129407817975093-3f9348a3-4def-41a8-90d7-5750e75b2ef0.jpg",
-    note: "랭킹박스 12월 29일 확인 가격 8,080원 · 정가 미표기(판매가 기준) · 최저 기록 6,540원보다 24% 비싼, 평소 가격대예요",
-    selectionBasis: "판매·인기순 — 랭킹박스 쿠팡 가격·랭킹 추적 12월 29일",
-    affiliateUrl: "https://link.coupang.com/a/jRRSPFMBkj"
-  },
-
-  {
-    id: "coupang-4665612599",
-    brand: "로켓프레시",
-    name: "[로켓프레시] 친환경 국내산 팽이버섯",
-    spec: "옵션·구성 상품 페이지 확인",
-    platform: "coupang",
-    category: "food",
-    originalPrice: 1080,
-    salePrice: 1080,
-    verifiedToday: true,
-    isToday: true,
-    collectedAt: "2026-12-29T12:50:00+09:00",
-    priceSource: "쿠팡 파트너스 단축 링크(원문 보존) · 가격은 랭킹박스 쿠팡 가격 추적 12월 29일 확인",
-    art: "box",
-    tone: "sage",
-    image: "https://image15.coupangcdn.com/image/retail/images/1053590534676745-37ef4d09-b0ed-490c-a9f7-47031b6159a5.jpg",
-    note: "랭킹박스 12월 29일 확인 가격 1,080원 · 정가 미표기(판매가 기준) · 최저 기록 720원보다 50% 비싼, 평소 가격대예요",
-    selectionBasis: "판매·인기순 — 랭킹박스 쿠팡 가격·랭킹 추적 12월 29일",
-    affiliateUrl: "https://link.coupang.com/a/jRRT5xaMbA"
   },
 
   {
@@ -20819,6 +20398,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "뉴퍼마켓 TODAY BEST — 2027-01-01 10시 뉴퍼마켓 메인 노출 상품",
     affiliateUrl: "https://click.linkprice.com/click.php?m=newper&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fwww.newpermarket.com%2FshopProduct%2F30038533"
   },
+
   {
     id: "gmarket-4627846467",
     brand: "폴햄",
@@ -20839,6 +20419,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "판매량순 — 링크프라이스 인기상품 피드 전체 10위 · 판매량 147건",
     affiliateUrl: "https://click.linkprice.com/click.php?m=gmarket&a=A100713321&l=9999&l_cd1=D&l_cd2=H&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4627846467"
   },
+
   {
     id: "gmarket-4147349857",
     brand: "모나리자",
@@ -22035,6 +21616,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-01 20시 집계 (할인율 71%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F729865515"
   },
+
   {
     id: "toss-2666345865",
     brand: "GAP",
@@ -22055,6 +21637,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 역대가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2666345865"
   },
+
   {
     id: "toss-2794837029",
     brand: "숨",
@@ -22075,6 +21658,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 역대가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2794837029"
   },
+
   {
     id: "toss-2753230409",
     brand: "명식품",
@@ -22095,6 +21679,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 역대가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2753230409"
   },
+
   {
     id: "toss-2782265423",
     brand: "오즈랜드",
@@ -22115,6 +21700,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 역대가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2782265423"
   },
+
   {
     id: "toss-722180287",
     brand: "맛춤상회",
@@ -22135,6 +21721,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 44%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F722180287"
   },
+
   {
     id: "toss-2689714277",
     brand: "한돈",
@@ -22155,6 +21742,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 43%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2689714277"
   },
+
   {
     id: "toss-2274662771",
     brand: "소소락",
@@ -22175,6 +21763,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 51%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2274662771"
   },
+
   {
     id: "toss-40594131",
     brand: "올챌린지",
@@ -22195,6 +21784,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 60%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F40594131"
   },
+
   {
     id: "toss-132270601",
     brand: "푸드앳홈",
@@ -22215,6 +21805,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F132270601"
   },
+
   {
     id: "toss-2533875245",
     brand: "현대농산",
@@ -22235,6 +21826,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 37%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2533875245"
   },
+
   {
     id: "toss-168045229",
     brand: "이장네푸드",
@@ -22255,6 +21847,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 75%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F168045229"
   },
+
   {
     id: "toss-57988127",
     brand: "맥콜",
@@ -22275,6 +21868,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 34%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F57988127"
   },
+
   {
     id: "toss-279406863",
     brand: "리퀴드",
@@ -22295,6 +21889,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 40%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F279406863"
   },
+
   {
     id: "toss-1143620087",
     brand: "웅진식품",
@@ -22315,6 +21910,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 55%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1143620087"
   },
+
   {
     id: "toss-2354582647",
     brand: "아미고",
@@ -22335,6 +21931,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 19%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2354582647"
   },
+
   {
     id: "toss-1448871641",
     brand: "세브란스",
@@ -22355,6 +21952,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1448871641"
   },
+
   {
     id: "toss-185881845",
     brand: "클래파",
@@ -22375,6 +21973,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F185881845"
   },
+
   {
     id: "toss-18135239",
     brand: "소소락",
@@ -22395,6 +21994,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F18135239"
   },
+
   {
     id: "toss-2595969341",
     brand: "교동",
@@ -22415,6 +22015,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 55%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2595969341"
   },
+
   {
     id: "toss-63511625",
     brand: "칸타타",
@@ -22435,6 +22036,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 38%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F63511625"
   },
+
   {
     id: "toss-343434963",
     brand: "리퀴드",
@@ -22455,6 +22057,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 37%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F343434963"
   },
+
   {
     id: "toss-93164553",
     brand: "교동",
@@ -22475,6 +22078,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F93164553"
   },
+
   {
     id: "toss-2692600615",
     brand: "연세두유",
@@ -22495,6 +22099,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2692600615"
   },
+
   {
     id: "toss-2655106663",
     brand: "미스타셰프",
@@ -22515,6 +22120,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 59%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2655106663"
   },
+
   {
     id: "toss-2003735257",
     brand: "슈가로로",
@@ -22535,6 +22141,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2003735257"
   },
+
   {
     id: "toss-502495843",
     brand: "삼천포",
@@ -22555,6 +22162,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F502495843"
   },
+
   {
     id: "toss-2673469549",
     brand: "리프레쉬",
@@ -22575,6 +22183,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2673469549"
   },
+
   {
     id: "toss-2126944213",
     brand: "푸드앳홈",
@@ -22595,6 +22204,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2126944213"
   },
+
   {
     id: "toss-985622301",
     brand: "리퀴드",
@@ -22615,6 +22225,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 45%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F985622301"
   },
+
   {
     id: "toss-278265437",
     brand: "과일꾼",
@@ -22635,6 +22246,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 79%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F278265437"
   },
+
   {
     id: "toss-2665031223",
     brand: "정원삼",
@@ -22655,6 +22267,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2665031223"
   },
+
   {
     id: "toss-1293475551",
     brand: "김소형원방",
@@ -22675,6 +22288,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1293475551"
   },
+
   {
     id: "toss-183002581",
     brand: "찐보리굴비",
@@ -22695,6 +22309,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 47%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F183002581"
   },
+
   {
     id: "toss-41395365",
     brand: "올챌린지",
@@ -22715,6 +22330,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 62%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F41395365"
   },
+
   {
     id: "toss-2611442351",
     brand: "명작",
@@ -22735,6 +22351,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 57%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2611442351"
   },
+
   {
     id: "toss-182745165",
     brand: "광천파도김",
@@ -22755,6 +22372,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F182745165"
   },
+
   {
     id: "toss-848969441",
     brand: "포지타노",
@@ -22775,6 +22393,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F848969441"
   },
+
   {
     id: "toss-188661587",
     brand: "48W",
@@ -22795,6 +22414,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F188661587"
   },
+
   {
     id: "toss-388268127",
     brand: "광천김",
@@ -22815,6 +22435,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F388268127"
   },
+
   {
     id: "toss-82725141",
     brand: "키친아트",
@@ -22835,6 +22456,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F82725141"
   },
+
   {
     id: "toss-2657672943",
     brand: "일공공구",
@@ -22855,6 +22477,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2657672943"
   },
+
   {
     id: "toss-2701073441",
     brand: "남다른농수산",
@@ -22875,6 +22498,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 55%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2701073441"
   },
+
   {
     id: "toss-865569651",
     brand: "한미",
@@ -22895,6 +22519,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F865569651"
   },
+
   {
     id: "toss-2442447733",
     brand: "휴비딕",
@@ -22915,6 +22540,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2442447733"
   },
+
   {
     id: "toss-2623156101",
     brand: "미트프로젝트",
@@ -22935,6 +22561,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2623156101"
   },
+
   {
     id: "toss-827994525",
     brand: "전라도식",
@@ -22955,6 +22582,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F827994525"
   },
+
   {
     id: "toss-82741925",
     brand: "아미고",
@@ -22975,6 +22603,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F82741925"
   },
+
   {
     id: "toss-2784525595",
     brand: "포뷰트",
@@ -22995,6 +22624,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2784525595"
   },
+
   {
     id: "toss-2413955113",
     brand: "널담",
@@ -23015,6 +22645,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 50%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2413955113"
   },
+
   {
     id: "toss-58807681",
     brand: "배스킨라빈스",
@@ -23035,6 +22666,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 48%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F58807681"
   },
+
   {
     id: "toss-1346471159",
     brand: "유러피안샐러드",
@@ -23055,6 +22687,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 68%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1346471159"
   },
+
   {
     id: "toss-2674175663",
     brand: "베라",
@@ -23075,6 +22708,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 61%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2674175663"
   },
+
   {
     id: "toss-2564924423",
     brand: "해담옥",
@@ -23095,6 +22729,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2564924423"
   },
+
   {
     id: "toss-369779819",
     brand: "돌쇠네",
@@ -23115,6 +22750,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F369779819"
   },
+
   {
     id: "toss-296972181",
     brand: "어묵채",
@@ -23135,6 +22771,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 46%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F296972181"
   },
+
   {
     id: "toss-987064573",
     brand: "신풍제약",
@@ -23155,6 +22792,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F987064573"
   },
+
   {
     id: "toss-2701540325",
     brand: "맛장군",
@@ -23175,6 +22813,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2701540325"
   },
+
   {
     id: "toss-2545802155",
     brand: "이어맥",
@@ -23195,6 +22834,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2545802155"
   },
+
   {
     id: "toss-394294399",
     brand: "뉴트리디데이",
@@ -23215,6 +22855,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F394294399"
   },
+
   {
     id: "toss-872982291",
     brand: "레오파드",
@@ -23235,6 +22876,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F872982291"
   },
+
   {
     id: "toss-197608361",
     brand: "컴포어",
@@ -23255,6 +22897,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F197608361"
   },
+
   {
     id: "toss-2634909631",
     brand: "쫀득감자",
@@ -23275,6 +22918,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 57%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2634909631"
   },
+
   {
     id: "toss-206422083",
     brand: "쉬블림로브",
@@ -23295,6 +22939,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F206422083"
   },
+
   {
     id: "toss-2690308657",
     brand: "일양약품",
@@ -23315,6 +22960,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2690308657"
   },
+
   {
     id: "toss-2501405357",
     brand: "테팔",
@@ -23335,6 +22981,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 73%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2501405357"
   },
+
   {
     id: "toss-2662708295",
     brand: "쿠잉",
@@ -23355,6 +23002,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2662708295"
   },
+
   {
     id: "toss-2137123091",
     brand: "슈틸루스터",
@@ -23375,6 +23023,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 83%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2137123091"
   },
+
   {
     id: "toss-147135781",
     brand: "컴포어",
@@ -23395,6 +23044,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 61%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F147135781"
   },
+
   {
     id: "toss-2648823671",
     brand: "여성용",
@@ -23415,6 +23065,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2648823671"
   },
+
   {
     id: "toss-2711583485",
     brand: "여성",
@@ -23435,6 +23086,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2711583485"
   },
+
   {
     id: "toss-2564149521",
     brand: "아베스트",
@@ -23455,6 +23107,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2564149521"
   },
+
   {
     id: "toss-2786097705",
     brand: "가희담",
@@ -23475,6 +23128,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2786097705"
   },
+
   {
     id: "toss-179827087",
     brand: "올리아베",
@@ -23495,6 +23149,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F179827087"
   },
+
   {
     id: "toss-2671180045",
     brand: "인생쌀집",
@@ -23515,6 +23170,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2671180045"
   },
+
   {
     id: "toss-431675105",
     brand: "양주골호랑떡",
@@ -23535,6 +23191,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F431675105"
   },
+
   {
     id: "toss-783412089",
     brand: "여성",
@@ -23555,6 +23212,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F783412089"
   },
+
   {
     id: "toss-146300583",
     brand: "이롬",
@@ -23575,6 +23233,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F146300583"
   },
+
   {
     id: "toss-9942303",
     brand: "만능",
@@ -23595,6 +23254,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F9942303"
   },
+
   {
     id: "toss-194969467",
     brand: "슈틸루스터",
@@ -23615,6 +23275,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F194969467"
   },
+
   {
     id: "toss-8251479",
     brand: "바세린",
@@ -23635,6 +23296,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F8251479"
   },
+
   {
     id: "toss-2540593703",
     brand: "이어맥",
@@ -23655,6 +23317,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2540593703"
   },
+
   {
     id: "toss-2786240707",
     brand: "기모",
@@ -23675,6 +23338,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2786240707"
   },
+
   {
     id: "toss-662569909",
     brand: "빌트루",
@@ -23695,6 +23359,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F662569909"
   },
+
   {
     id: "toss-2676829719",
     brand: "이롬",
@@ -23715,6 +23380,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 54%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2676829719"
   },
+
   {
     id: "toss-2668784079",
     brand: "미니",
@@ -23735,6 +23401,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2668784079"
   },
+
   {
     id: "toss-2004633311",
     brand: "에코브릭",
@@ -23755,6 +23422,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2004633311"
   },
+
   {
     id: "toss-183136857",
     brand: "만능",
@@ -23775,6 +23443,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F183136857"
   },
+
   {
     id: "toss-2151563601",
     brand: "나우그린",
@@ -23795,6 +23464,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2151563601"
   },
+
   {
     id: "toss-731471065",
     brand: "메디트리",
@@ -23815,6 +23485,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F731471065"
   },
+
   {
     id: "toss-2692655995",
     brand: "스너글",
@@ -23835,6 +23506,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2692655995"
   },
+
   {
     id: "toss-84620471",
     brand: "당앤핏",
@@ -23855,6 +23527,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F84620471"
   },
+
   {
     id: "toss-2096204461",
     brand: "해담별",
@@ -23875,6 +23548,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2096204461"
   },
+
   {
     id: "toss-1966034081",
     brand: "모노케어",
@@ -23895,6 +23569,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1966034081"
   },
+
   {
     id: "toss-2718471005",
     brand: "로카",
@@ -23915,6 +23590,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2718471005"
   },
+
   {
     id: "toss-790249141",
     brand: "버브",
@@ -23935,6 +23611,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F790249141"
   },
+
   {
     id: "toss-1419281887",
     brand: "아잇팜",
@@ -23955,6 +23632,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F1419281887"
   },
+
   {
     id: "toss-2672489487",
     brand: "DrHaar",
@@ -23975,6 +23653,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2672489487"
   },
+
   {
     id: "toss-2486648583",
     brand: "1한우",
@@ -23995,6 +23674,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2486648583"
   },
+
   {
     id: "toss-145277065",
     brand: "축구화",
@@ -24015,6 +23695,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 하루특가 — 애드리띵 2027-01-02 10시 집계",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F145277065"
   },
+
   {
     id: "toss-102746235",
     brand: "참존",
@@ -24035,6 +23716,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 79%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F102746235"
   },
+
   {
     id: "toss-599586465",
     brand: "웅진식품",
@@ -24055,6 +23737,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 54%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F599586465"
   },
+
   {
     id: "toss-113758389",
     brand: "퍼니트",
@@ -24075,6 +23758,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 66%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F113758389"
   },
+
   {
     id: "toss-223027623",
     brand: "네츄럴바이오팜",
@@ -24095,6 +23779,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 50%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F223027623"
   },
+
   {
     id: "toss-2225044035",
     brand: "일소",
@@ -24115,6 +23800,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 19%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2225044035"
   },
+
   {
     id: "toss-143790195",
     brand: "교동",
@@ -24135,6 +23821,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 50%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F143790195"
   },
+
   {
     id: "toss-2712007831",
     brand: "만능",
@@ -24155,6 +23842,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 81%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2712007831"
   },
+
   {
     id: "toss-81269459",
     brand: "성분에디터",
@@ -24175,6 +23863,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 76%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F81269459"
   },
+
   {
     id: "toss-94670481",
     brand: "산과들에",
@@ -24195,6 +23884,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 26%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F94670481"
   },
+
   {
     id: "toss-131657633",
     brand: "배터지는",
@@ -24215,6 +23905,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 36%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F131657633"
   },
+
   {
     id: "toss-2473742219",
     brand: "에뛰드",
@@ -24235,6 +23926,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 32%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2473742219"
   },
+
   {
     id: "toss-2097577627",
     brand: "바세린",
@@ -24255,6 +23947,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 71%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2097577627"
   },
+
   {
     id: "toss-625565319",
     brand: "하니모아",
@@ -24275,6 +23968,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 82%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F625565319"
   },
+
   {
     id: "toss-2476735379",
     brand: "나래식품",
@@ -24295,6 +23989,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 51%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F2476735379"
   },
+
   {
     id: "toss-92239665",
     brand: "훈훈수산",
@@ -24315,6 +24010,7 @@ window.PICKING_ITEMS = [
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 42%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F92239665"
   },
+
   {
     id: "toss-157823215",
     brand: "진한",
@@ -24334,5 +24030,745 @@ window.PICKING_ITEMS = [
     note: "토스쇼핑 인기 특가 · 정가 대비 53% 할인 · 무료배송 · 2027-01-02 10시 확인",
     selectionBasis: "토스쇼핑 신규 특가 — 투데모아 2027-01-02 10시 집계 (할인율 53%)",
     affiliateUrl: "https://click.linkprice.com/click.php?m=tossshop&a=A100713321&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Ftoss.shopping%2Ft%2F157823215"
+  },
+
+  {
+    id: "coupang-8527004003",
+    brand: "피지",
+    name: "피지 모락셀라 냄새제거 세탁세제 코튼향",
+    spec: "2.1L · 본품",
+    platform: "coupang",
+    category: "living",
+    originalPrice: 30900,
+    salePrice: 15950,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격·정가는 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "oilbottle",
+    tone: "sage",
+    image: "https://image1.coupangcdn.com/image/retail/images/2026/04/06/16/1/1b23d043-ce1e-46e9-b7af-f803a16c6132.jpg",
+    note: "쿠팡 골드박스 특가 · 정가 30,900원 → 15,950원 · 와우회원가 12,300원 · 1월 2일 08:50 확인 · 추적 최저 11,800원(12월 18일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqkQOa6MK"
+  },
+
+  {
+    id: "coupang-1703093047",
+    brand: "스너글",
+    name: "스너글 초고농축 섬유유연제 오리지널 허거블 코튼 본품",
+    spec: "4L · 1개",
+    platform: "coupang",
+    category: "living",
+    originalPrice: 24900,
+    salePrice: 14650,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격·정가는 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "oilbottle",
+    tone: "blush",
+    image: "https://image7.coupangcdn.com/image/retail/images/2880720212916693-651639b0-11c5-4c0d-9de4-42b19ad80ecc.jpg",
+    note: "쿠팡 골드박스 특가 · 정가 24,900원 → 14,650원 · 와우회원가 12,890원 · 1월 2일 08:50 확인 · 추적 최저 12,750원(11월 5일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqm6OVoqG"
+  },
+
+  {
+    id: "coupang-9675498190",
+    brand: "키루에",
+    name: "키루에 스탠드 옷걸이 이동식 행거 바퀴형 수납 바구니 모자걸이 다용도 행거",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "living",
+    originalPrice: 54500,
+    salePrice: 27400,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 08:50 확인 · 정가·와우회원가는 대한민국 초특가·핫딜위키(쿠팡 파트너스 집계) 2027-01-02 07:32 대조 · 이미지는 쿠팡 CDN",
+    art: "box",
+    tone: "stone",
+    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/21a3/833e1f30efb612d870bb31a7a94979b973ba7a1dd8ad21a84650022b32a5.jpg",
+    note: "쿠팡 골드박스 특가 · 정가 54,500원 → 27,400원 · 와우회원가 27,000원 · 1월 2일 08:50 확인 · 추적 최저 27,000원(1월 2일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqnRFhp6G"
+  },
+
+  {
+    id: "coupang-10000011619691",
+    brand: "대전",
+    name: "[대전] 아쿠아리움 골드박스 한정 입장권 특가",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "living",
+    originalPrice: 27000,
+    salePrice: 13900,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격·정가는 대한민국 초특가·로켓트루(쿠팡 파트너스 골드박스 집계) 2027-01-02 07:32 확인 · 가격은 와우회원가 기준 · 이미지·상품명은 쿠팡트래블 상품 페이지(대표 이미지) 기준",
+    art: "box",
+    tone: "sand",
+    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/600x600ex/image/travel_reactor/travelSeller/common/A00668506/d2e9b091-e46a-4b5e-a06a-299373beabcf.jpg",
+    note: "쿠팡트래블 골드박스 한정 특가 · 정가 27,000원 → 와우회원가 13,900원 · 1월 2일 07:32 확인",
+    affiliateUrl: "https://link.coupang.com/a/jYqo6KXiGO"
+  },
+
+  {
+    id: "coupang-8187326904",
+    brand: "미닛메이드",
+    name: "미닛메이드 레몬에이드 탄산음료, 355ml, 24개",
+    spec: "355ml · 24개",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 16400,
+    salePrice: 12390,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격·정가는 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "waterbottle",
+    tone: "sage",
+    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/700x700ex/image/retail/images/2025/03/20/10/8/ff0ae358-aeaa-47bd-9ecf-d984bc25fac7.jpg",
+    note: "쿠팡 골드박스 특가 · 정가 16,400원 → 12,390원 · 와우회원가 9,910원 · 1월 2일 08:50 확인",
+    affiliateUrl: "https://link.coupang.com/a/jYqpIMtsES"
+  },
+
+  {
+    id: "coupang-8314804599",
+    brand: "블랑카우",
+    name: "블랑카우 BHA 여드름 기능성 바디워시",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "beauty",
+    originalPrice: 16250,
+    salePrice: 16250,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격·와우회원가는 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 정가 미표기 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "tube",
+    tone: "blush",
+    image: "https://image2.coupangcdn.com/image/retail/images/902765579439971-1dacdf25-4729-4691-9ef2-1b3e26bff16c.jpg",
+    note: "쿠팡 골드박스 특가 · 16,250원 · 와우회원가 12,180원 · 정가 미표기 · 1월 2일 08:50 확인 · 추적 최저 12,180원(12월 10일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqqNwvr5w"
+  },
+
+  {
+    id: "coupang-9612806766",
+    brand: "헤어센틱",
+    name: "헤어센틱 짱짱한 무매듭 여성 머리끈 500개+파우치 5개",
+    spec: "500개 + 파우치 5개",
+    platform: "coupang",
+    category: "fashion",
+    originalPrice: 8900,
+    salePrice: 8900,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-01 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "pouch",
+    tone: "cocoa",
+    image: "https://img4c.coupangcdn.com/image/vendor_inventory/2a6a/8030e6c86c4914fc31482f61f5a9e21af4a1b7d351635f3df0a2d4098e34.png",
+    note: "쿠팡 판매가 8,900원 · 1월 1일 20:11 확인 · 추적 최저 7,500원(10월 9일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqrm5af8u"
+  },
+
+  {
+    id: "coupang-8174334666",
+    brand: "라이프컴바인",
+    name: "라이프컴바인 1+1 남성벨트 남자 허리띠 정장 가죽",
+    spec: "1+1 (2개입)",
+    platform: "coupang",
+    category: "fashion",
+    originalPrice: 65000,
+    salePrice: 9800,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 08:23 확인 · 정가는 쿠팡 표시 정가(핫딜페이지·혜택체크 대조) · 이미지는 쿠팡 CDN",
+    art: "scarf",
+    tone: "noir",
+    image: "https://img1a.coupangcdn.com/image/vendor_inventory/3f3a/90d81af171a56de8d2ecb259f9cb4a3384dc4e9ac74afda4a1f836631a2d.jpg",
+    note: "쿠팡 판매가 9,800원 · 쿠팡 표시 정가 65,000원 · 1월 2일 08:23 확인 · 63일 기록 평균 9,781원·최저 9,500원(평소 가격대)",
+    affiliateUrl: "https://link.coupang.com/a/jYqr6suJK8"
+  },
+
+  {
+    id: "coupang-8354359389",
+    brand: "라세르",
+    name: "라세르 스마트폰 터치 기모 스포츠 방한 장갑",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "fashion",
+    originalPrice: 40000,
+    salePrice: 8900,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 07:30 확인 · 정가는 헤이딜 표기 기준 · 이미지는 쿠팡 CDN",
+    art: "scarf",
+    tone: "slate",
+    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/f9f6/ffcf227b951d903c20f1fe4d6a086e0d12c12a64775ca133932c55428161.png",
+    note: "쿠팡 판매가 8,900원 · 정가 40,000원 표기 · 1월 2일 07:30 확인 · 42일째 가격 변동 없음",
+    affiliateUrl: "https://link.coupang.com/a/jYqtfs0OWG"
+  },
+
+  {
+    id: "coupang-9794366097",
+    brand: "LANGDOO",
+    name: "LANGDOO 26구역 발열조끼 남녀공용 4구역 독립제어 3단계 온도조절 USB/DC 겸용",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "fashion",
+    originalPrice: 173900,
+    salePrice: 28310,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바이찬스·최저가(쿠팡 파트너스 API 가격 추적) 2027-01-02 06:53 확인 · 정가는 쿠팡 표시 정가(173,900원) 대조 · 이미지는 쿠팡 CDN",
+    art: "sweater",
+    tone: "noir",
+    image: "https://thumbnail7.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/0d94/0c1637196a65c2c7fa9e2264034ad355ce4b1ee2afee8b44e8379e3d70f2.png",
+    note: "쿠팡 판매가 28,310원(1월 2일 06:53 확인) · 쿠팡 표시 정가 173,900원 · 전일 최저 29,800원 · 평소 거래가 38,800~39,800원대",
+    affiliateUrl: "https://link.coupang.com/a/jYqtYQjFlc"
+  },
+
+  {
+    id: "coupang-8409323754",
+    brand: "타이탄워크",
+    name: "타이탄워크 에어홀 안면 방한마스크 김서림방지 기모",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "fashion",
+    originalPrice: 56900,
+    salePrice: 18900,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격·정가는 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "scarf",
+    tone: "slate",
+    image: "https://image8.coupangcdn.com/image/vendor_inventory/221b/7dfd6b83cc565abcfee40833ef1cfbc709c66ce548ec8d74c11130e90ca8.png",
+    note: "쿠팡 골드박스 특가 · 정가 56,900원 → 18,900원 · 1월 2일 08:23 확인 · 추적 최저 10,900원(12월 18일)",
+    affiliateUrl: "https://link.coupang.com/a/jYquDsbF12"
+  },
+
+  {
+    id: "coupang-9745916793",
+    brand: "내셔널지오그래픽",
+    name: "내셔널지오그래픽 남녀공용 카이만 프로 구스다운 롱패딩 겨울 점퍼 N244UDW160",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "fashion",
+    originalPrice: 339000,
+    salePrice: 197790,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격·정가는 바닥가(쿠팡 파트너스 API) 2027-01-02 05:27 확인 · 이미지·상품명은 쿠팡 상품 페이지 기준",
+    art: "sweater",
+    tone: "cocoa",
+    image: "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/7f3b/f23ab10d1d3918c8e337292195dc99af74370d516f782eda1a6114916fd0.png",
+    note: "쿠팡 판매가 197,790원 · 정가 339,000원 · 1월 2일 05:27 확인 · 추적 최저 192,160원(12월 28일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqvtZwgkC"
+  },
+
+  {
+    id: "coupang-6528172171",
+    brand: "로켓프레시",
+    name: "흙대파",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 2900,
+    salePrice: 2900,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "box",
+    tone: "sage",
+    image: "https://static.coupangcdn.com/image/retail/images/4063320789843989-2f070b18-3886-4b8c-871b-2403227cfec9.jpg",
+    note: "쿠팡 판매가 2,900원 · 1월 2일 06:48 확인 · 추적 최저 2,490원(10월 11일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqwhO8ssC"
+  },
+
+  {
+    id: "coupang-2233944989",
+    brand: "로켓프레시",
+    name: "국내산 알배기",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 1960,
+    salePrice: 1960,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "box",
+    tone: "sage",
+    image: "https://img5c.coupangcdn.com/image/retail/images/6843631065462347-75b36d8f-5b10-4b8e-a674-cd6e481ce214.png",
+    note: "쿠팡 판매가 1,960원 · 1월 2일 06:48 확인 · 추적 최저 1,870원(12월 3일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqwRZhWUe"
+  },
+
+  {
+    id: "coupang-7718451619",
+    brand: "풀무원",
+    name: "[로켓프레시] 풀무원 쌀 떡국떡",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 2500,
+    salePrice: 2500,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "box",
+    tone: "sand",
+    image: "https://img2c.coupangcdn.com/image/rs_quotation_api/0ochhrq7/8daa4a498ee346c1ab457b9165a222b1.jpg",
+    note: "쿠팡 판매가 2,500원 · 1월 2일 06:16 확인 · 추적 최저 2,500원(10월 14일 기록과 동일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqxrMjuCW"
+  },
+
+  {
+    id: "coupang-4665612599",
+    brand: "로켓프레시",
+    name: "[로켓프레시] 친환경 국내산 팽이버섯",
+    spec: "300g(150g×2개입) · 1개",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 1180,
+    salePrice: 1180,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 07:43 확인 · 옵션명은 로우차트(4665612599-19852973940) 대조 · 이미지는 쿠팡 CDN",
+    art: "box",
+    tone: "sage",
+    image: "https://image15.coupangcdn.com/image/retail/images/1053590534676745-37ef4d09-b0ed-490c-a9f7-47031b6159a5.jpg",
+    note: "쿠팡 판매가 1,180원(300g) · 1월 2일 07:43 확인 · 추적 최저 990원(11월 5일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqx8FizcW"
+  },
+
+  {
+    id: "coupang-1074470755",
+    brand: "로켓프레시",
+    name: "국내산 양파",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 3600,
+    salePrice: 3600,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "box",
+    tone: "ochre",
+    image: "https://image9.coupangcdn.com/image/retail/images/1729902560488915-32b55f7e-10fe-43de-bc99-c68510085f87.jpg",
+    note: "쿠팡 판매가 3,600원 · 1월 2일 06:48 확인 · 추적 최저 3,080원(10월 9일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqyIyf3qS"
+  },
+
+  {
+    id: "coupang-7708594893",
+    brand: "설향",
+    name: "설향 딸기 대과",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 12530,
+    salePrice: 12530,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "box",
+    tone: "clay",
+    image: "https://image1.coupangcdn.com/image/retail/images/63269731477129-2102c7f3-df7d-4026-a5d1-59bbdfc6bd78.jpg",
+    note: "쿠팡 판매가 12,530원 · 1월 2일 06:55 확인 · 추적 최저 8,990원(12월 12일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqAi9WCpF"
+  },
+
+  {
+    id: "coupang-130180913",
+    brand: "서울우유",
+    name: "서울우유 1급A우유",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 6980,
+    salePrice: 6980,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 06:04 확인 · 이미지·상품명은 쿠팡 상품 페이지 기준",
+    art: "waterbottle",
+    tone: "blush",
+    image: "https://image1.coupangcdn.com/image/retail/images/7197449759593237-d8f1e041-55dd-4b8d-89ff-39a695596261.jpg",
+    note: "쿠팡 판매가 6,980원 · 1월 2일 06:04 확인 · 추적 최저 5,300원(12월 7일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqBv1IU1s"
+  },
+
+  {
+    id: "coupang-8244112543",
+    brand: "아이시스",
+    name: "아이시스 생수 화이트캡 무라벨",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 12000,
+    salePrice: 7500,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격·정가는 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "waterbottle",
+    tone: "slate",
+    image: "https://image12.coupangcdn.com/image/vendor_inventory/eeaf/a803f57f5ab8a49f0a7f16f7ca947e7dc1f11caf52476b00a52e4ebc2105.png",
+    note: "쿠팡 판매가 7,500원 · 정가 12,000원 · 1월 2일 07:13 확인 · 추적 최저 6,190원(7월 15일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqB5u2B3s"
+  },
+
+  {
+    id: "coupang-1271113288",
+    brand: "곰곰",
+    name: "곰곰 무항생제 신선한 특란",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 6530,
+    salePrice: 6530,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 02:47 확인 · 이미지·상품명은 쿠팡 상품 페이지 기준",
+    art: "egg",
+    tone: "sand",
+    image: "https://img2c.coupangcdn.com/image/retail/images/129407817975093-3f9348a3-4def-41a8-90d7-5750e75b2ef0.jpg",
+    note: "쿠팡 판매가 6,530원 · 1월 2일 02:47 확인 · 40일 기록 최저 4,950원(10월 12일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqCU8TThc"
+  },
+
+  {
+    id: "coupang-487322",
+    brand: "해표",
+    name: "사조 해표 콩기름 식용유",
+    spec: "900ml · 1개",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 4480,
+    salePrice: 4480,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 로우차트(쿠팡 가격 추적) 2027-01-01 확인 · 옵션은 900ml×1개 · 이미지는 쿠팡 CDN",
+    art: "oilbottle",
+    tone: "ochre",
+    image: "https://static.coupangcdn.com/image/retail/images/1531959195853-193313a8-18f7-4a84-9c78-602f059cff1d.png",
+    note: "쿠팡 판매가 4,480원 · 1월 1일 확인 · 추적 최저 3,110원",
+    affiliateUrl: "https://link.coupang.com/a/jYqDra3CDI"
+  },
+
+  {
+    id: "coupang-4618503633",
+    brand: "로켓프레시",
+    name: "국내산 무",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 1580,
+    salePrice: 1580,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가·랭킹박스(쿠팡 파트너스 API 가격 추적) 2027-01-02 확인 · 상품명·이미지는 쿠팡 상품 페이지 기준",
+    art: "box",
+    tone: "sage",
+    image: "https://img1a.coupangcdn.com/image/retail/images/1482132093671966-acb44d46-3b28-4e28-925c-292da96e7ce1.jpg",
+    note: "쿠팡 판매가 1,580원 · 1월 2일 07:20 확인 · 추적 최저 1,290원(12월 11일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqDW5d97k"
+  },
+
+  {
+    id: "coupang-9716531366",
+    brand: "온종일화롯불",
+    name: "온종일화롯불 화롯불 포켓형 핫팩 100g",
+    spec: "100g",
+    platform: "coupang",
+    category: "living",
+    originalPrice: 5200,
+    salePrice: 5200,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 03:39 확인 · 이미지·상품명은 쿠팡 상품 페이지 기준",
+    art: "pouch",
+    tone: "clay",
+    image: "https://img1a.coupangcdn.com/image/retail/images/3808b2b6-b2c4-4feb-b71a-d727edb3e049223542188019510193.png",
+    note: "쿠팡 판매가 5,200원 · 1월 2일 03:39 확인",
+    affiliateUrl: "https://link.coupang.com/a/jYqEvVrAUS"
+  },
+
+  {
+    id: "coupang-7299719601",
+    brand: "탐사",
+    name: "탐사 실속형 배변패드",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "living",
+    originalPrice: 6190,
+    salePrice: 6190,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 06:10 확인 · 이미지·상품명은 쿠팡 상품 페이지 기준",
+    art: "tissue",
+    tone: "stone",
+    image: "https://image6.coupangcdn.com/image/retail/images/386688755640254-04f1dee4-b35d-4af8-8e71-816be4afdc13.jpg",
+    note: "쿠팡 판매가 6,190원 · 1월 2일 06:10 확인 · 추적 최저 5,990원(11월 2일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqFaJZxv2"
+  },
+
+  {
+    id: "coupang-8744029184",
+    brand: "오리온",
+    name: "오리온 비쵸비 비스켓",
+    spec: "125g · 2개",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 5430,
+    salePrice: 5430,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 04:40 확인 · 옵션·이미지는 꿀타임·로우차트 대조(125g×2개) · 이미지는 쿠팡 CDN",
+    art: "box",
+    tone: "cocoa",
+    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/25594429328344-23868f36-1a64-4015-b43c-0fed28f5a0b7.jpg",
+    note: "쿠팡 판매가 5,430원(125g×2개) · 1월 2일 04:40 확인 · 역대 최저 4,370원(11월 13일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqFYVJxjE"
+  },
+
+  {
+    id: "coupang-1195586864",
+    brand: "농심",
+    name: "신라면 큰사발면 114g",
+    spec: "114g · 40개",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 40310,
+    salePrice: 40310,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 로우차트(쿠팡 가격 추적) 2027-01-02 확인 · 옵션은 114g×40개(로우차트·또비 대조) · 이미지는 쿠팡 CDN",
+    art: "pot",
+    tone: "slate",
+    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/518824401533654-de56e888-3913-463e-985b-aa0035208ebd.png",
+    note: "쿠팡 판매가 40,310원(114g×40개) · 1월 2일 확인 · 역대 최저 39,810원 · 100g당 884원",
+    affiliateUrl: "https://link.coupang.com/a/jYqGzCQU5Q"
+  },
+
+  {
+    id: "coupang-4665612599-28465075602",
+    brand: "로켓프레시",
+    name: "친환경 국내산 팽이버섯",
+    spec: "150g · 1개",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 760,
+    salePrice: 680,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 06:48 확인 · 정가·옵션은 로우차트(4665612599-28465075602) 대조(150g×1개) · 이미지는 쿠팡 CDN(300g 옵션과 같은 대표 이미지의 다른 크기 파일)",
+    art: "box",
+    tone: "sage",
+    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/1053590534676745-37ef4d09-b0ed-490c-a9f7-47031b6159a5.jpg",
+    note: "쿠팡 판매가 680원(150g) · 정가 760원 · 1월 2일 06:48 확인 · 역대 최저",
+    affiliateUrl: "https://link.coupang.com/a/jYqHsUbIxo"
+  },
+
+  {
+    id: "coupang-191600841",
+    brand: "오리온",
+    name: "오리온 썬 오리지널 스낵",
+    spec: "80g · 3개",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 3600,
+    salePrice: 3600,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 로우차트(쿠팡 가격 추적) 2027-01-02 확인 · 옵션은 80g×3개 · 이미지는 쿠팡 CDN",
+    art: "box",
+    tone: "ochre",
+    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/230x230ex/image/vendor_inventory/2a4f/2ebaa5faa727df4b5be8f062d8522f5ac396b4ee3732c560bbfcd1de4d7c.jpg",
+    note: "쿠팡 판매가 3,600원(80g×3개) · 1월 2일 확인 · 역대 최저 2,620원",
+    affiliateUrl: "https://link.coupang.com/a/jYqHYX0Crc"
+  },
+
+  {
+    id: "coupang-1275124832",
+    brand: "곰곰",
+    name: "[로켓프레시] 곰곰 아삭한 콩나물",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 890,
+    salePrice: 890,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 06:48 확인 · 이미지·상품명은 쿠팡 상품 페이지 기준",
+    art: "box",
+    tone: "sage",
+    image: "https://image2.coupangcdn.com/image/retail/images/1052513687379823-df863522-e52c-4f82-8cc7-7a6af214e231.jpg",
+    note: "쿠팡 판매가 890원 · 1월 2일 06:48 확인 · 추적 최저 890원(12월 24일 기록과 동일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqIG4LGg0"
+  },
+
+  {
+    id: "coupang-6855917521",
+    brand: "CJ",
+    name: "CJ 맛밤",
+    spec: "42g · 1개",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 2580,
+    salePrice: 1400,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 로우차트(쿠팡 가격 추적) 2027-01-01 확인 · 정가 2,580원(로우차트 표기) · 옵션은 42g×1개 · 이미지는 쿠팡 CDN",
+    art: "pouch",
+    tone: "cocoa",
+    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/fe6f/a6d6c31ec439b9877e1601fd477f61f12d313a0c785a235e16726b229562.png",
+    note: "쿠팡 판매가 1,400원(42g×1개) · 정가 2,580원 · 1월 1일 확인 · 역대 최저 700원",
+    affiliateUrl: "https://link.coupang.com/a/jYqJnfGxYy"
+  },
+
+  {
+    id: "coupang-7138286338",
+    brand: "롯데웰푸드",
+    name: "빼빼로 오리지널",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 4480,
+    salePrice: 4480,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-01 21:49 확인 · 이미지·상품명은 쿠팡 상품 페이지 기준",
+    art: "box",
+    tone: "blush",
+    image: "https://image13.coupangcdn.com/image/retail/images/94582097948462-f7f8b365-8844-4243-a77c-b5f28d5f6172.png",
+    note: "쿠팡 판매가 4,480원 · 1월 1일 21:49 확인 · 5일 기록 최저 3,020원(12월 26~30일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqJYC3JTg"
+  },
+
+  {
+    id: "coupang-8402456448",
+    brand: "오레오",
+    name: "오레오 초콜릿 샌드위치 쿠키 화이트크림",
+    spec: "100g · 4개",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 4820,
+    salePrice: 4820,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 로우차트·다나와(쿠팡 가격 추적) 2027-01-02 확인 · 옵션은 100g×4개 · 이미지는 쿠팡 CDN",
+    art: "box",
+    tone: "cocoa",
+    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/526465160266719-f49c4f6f-bd5d-4da3-bcb1-c83a809a8d50.jpg",
+    note: "쿠팡 판매가 4,820원(100g×4개) · 1월 2일 확인 · 역대 최저 3,520원",
+    affiliateUrl: "https://link.coupang.com/a/jYqKM3d8km"
+  },
+
+  {
+    id: "coupang-8059560818",
+    brand: "오리온",
+    name: "오리온 왕꿈틀이 젤리",
+    spec: "67g · 8개",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 5940,
+    salePrice: 5940,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 로우차트(쿠팡 가격 추적) 2026-12-15 확인(최근 확인값) · 옵션은 67g×8개 · 이미지는 쿠팡 CDN",
+    art: "pouch",
+    tone: "blush",
+    image: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/514812914995714-f8a9e0b1-3eac-42b4-98da-21552a8d60d3.png",
+    note: "쿠팡 판매가 5,940원(67g×8개) · 12월 15일 마지막 확인 · 이후 가격 변동 가능 · 역대 최저 4,380원",
+    affiliateUrl: "https://link.coupang.com/a/jYqLwdyxc4"
+  },
+
+  {
+    id: "coupang-7216495213",
+    brand: "매일바이오",
+    name: "[로켓프레시] 매일바이오 락토프리 그릭요거트 무가당 플레인",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 3640,
+    salePrice: 3640,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 04:28 확인 · 이미지·상품명은 쿠팡 상품 페이지 기준",
+    art: "waterbottle",
+    tone: "sand",
+    image: "https://img1a.coupangcdn.com/image/retail/images/12635036967748-8e99e1d0-73e1-4fbb-ad91-86ddeb0a42d8.jpg",
+    note: "쿠팡 판매가 3,640원 · 1월 2일 04:28 확인 · 추적 최저 3,290원(10월 13일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqMavCGgC"
+  },
+
+  {
+    id: "coupang-7548941405",
+    brand: "로켓프레시",
+    name: "[로켓프레시] 국내산 깐마늘",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 1130,
+    salePrice: 1130,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 랭킹박스(쿠팡 파트너스 공식 API 가격 추적) 2027-01-01 확인 · 이미지·상품명은 쿠팡 상품 페이지 기준",
+    art: "box",
+    tone: "sand",
+    image: "https://img4a.coupangcdn.com/image/retail/images/1245521295790002-ba376a2f-873c-467a-937e-2d49dbbb8273.jpg",
+    note: "쿠팡 판매가 1,130원 · 1월 1일 확인",
+    affiliateUrl: "https://link.coupang.com/a/jYqMR0m7TU"
+  },
+
+  {
+    id: "coupang-6201953316",
+    brand: "로켓프레시",
+    name: "국내산 청양고추",
+    spec: "옵션·구성 상품 페이지 확인",
+    platform: "coupang",
+    category: "food",
+    originalPrice: 1950,
+    salePrice: 1950,
+    verifiedToday: true,
+    isToday: true,
+    collectedAt: "2027-01-02T11:40:00+09:00",
+    priceSource: "쿠팡 파트너스 간편링크(원문 보존) · 가격은 바닥가(쿠팡 파트너스 API) 2027-01-02 07:16 확인 · 이미지·상품명은 쿠팡 상품 페이지 기준",
+    art: "box",
+    tone: "clay",
+    image: "https://image12.coupangcdn.com/image/retail/images/4277012004459-c7710d73-f1c9-4fe3-bb5d-a9ca72f84383.jpg",
+    note: "쿠팡 판매가 1,950원 · 1월 2일 07:16 확인 · 추적 최저 980원(10월 15일)",
+    affiliateUrl: "https://link.coupang.com/a/jYqNuA6sto"
   }
 ];
